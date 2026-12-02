@@ -30,6 +30,7 @@ SyCert/
 │   ├── verify_certificates.py    # Offline replay of all 89 archived certificates (no SCIP/GPU)
 │   ├── build_paper_artifacts.py  # Regenerates all 8 LaTeX tables and 2 figures from results/
 │   ├── run_t13_n10k.py           # Reproduces N=10,000 T13 minimum-depth=3 certification
+│   ├── run_studyA_envelope_ablation.py # Study A Envelope-NoMaster isolation ablation (120 runs)
 │   ├── run_experiments.py        # CLI for Studies 0-T, A, B, C
 │   ├── run_study0t.py            # CLI for Study 0-T single-seed transcendental check
 │   ├── run_studyB_outliers.py    # CLI for Study B+ 5% +/-5.0 gross-outlier stress test
@@ -86,10 +87,10 @@ python scripts/run_t13_n10k.py
 python scripts/build_paper_artifacts.py
 ```
 
-5. **Compile the LaTeX manuscript** (requires TeX Live / `pdflatex` + `bibtex`):
+5. **Compile the LaTeX manuscript** (requires TeX Live with `xelatex` + `bibtex`, Times New Roman / TeX Gyre Termes Math, and TikZ):
 
 ```bash
-(cd paper && pdflatex sycert_joc.tex && bibtex sycert_joc && pdflatex sycert_joc.tex && pdflatex sycert_joc.tex)
+(cd paper && xelatex sycert_joc.tex && bibtex sycert_joc && xelatex sycert_joc.tex && xelatex sycert_joc.tex)
 ```
 
 ## Minimal Python Usage
@@ -137,10 +138,11 @@ python -m sycert.blind_benchmark data/frozen_blind
 python scripts/run_experiments.py --suite study0t_audit --workers 16 --output results/runs/study0t
 ```
 
-### 3. Study A (Full-Sample Certified Minimum Depth up to $N=10{,}000$, SCIP)
+### 3. Study A (Full-Sample Risk Certification and Master-Cut Isolation up to $N=10{,}000$)
 
 ```bash
 python scripts/run_experiments.py --suite certified_depth --bank data/frozen_blind --workers 16 --output results/runs/studyA
+python scripts/run_studyA_envelope_ablation.py --bank data/frozen_blind --workers 16 --output results/runs/studyA_env
 ```
 
 ### 4. Study B & B+ (Multi-Loss Certification & 5% $\pm 5.0$ Gross Outliers)

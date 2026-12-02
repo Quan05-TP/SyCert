@@ -74,20 +74,30 @@ def write_tab_studyA(res_dir: Path, tab_dir: Path) -> None:
         (r["cohort"], r["n"], r["method"]): r
         for r in json.load(open(res_dir / "studyA_table.json", encoding="utf-8"))
     }
+    env_p = res_dir / "studyA_envelope_nomaster_table.json"
+    if env_p.exists():
+        for r in json.load(open(env_p, encoding="utf-8")):
+            sa[(r["cohort"], r["n"], r["method"])] = r
     sad = json.load(open(res_dir / "studyA_audit_detail.json", encoding="utf-8"))
 
     rows = []
     method_labels = [
         ("Monolithic-DF", r"SCIP Primal-Oracle (\texttt{Mono-DF})"),
         ("Typed-Hull-Only", r"\texttt{SyCert} (Hull-Only)"),
+        ("Envelope-NoMaster", r"\texttt{SyCert} (Envelope-NoMaster)$^\ddagger$"),
         ("Typed-Benders-Certified", r"\texttt{SyCert} (Full Benders)"),
     ]
     for cohort, clabel in [("public", "Public (16)"), ("blind", "Blind (24)")]:
         for idx_n, n in enumerate((100, 1000, 10000)):
             for idx_m, (m, mlab) in enumerate(method_labels):
+                if (cohort, n, m) not in sa:
+                    continue
                 r = sa[(cohort, n, m)]
                 c = r["status_counts"].get("certified", 0)
-                bold_c = m == "Typed-Benders-Certified" and cohort == "public"
+                bold_c = (
+                    (cohort == "public" and n == 100 and m == "Envelope-NoMaster")
+                    or (cohort == "public" and n == 10000 and m == "Typed-Benders-Certified")
+                )
                 c_str = (
                     f"\\textbf{{{c}/{r['runs']} ({100*c/r['runs']:.1f}\\%)}}"
                     if bold_c
@@ -110,10 +120,10 @@ def write_tab_studyA(res_dir: Path, tab_dir: Path) -> None:
     tex = (
         r"""\begin{table}[t]
 \centering
-\caption{Full-Sample Depth Certification Across Sample Sizes $N \in \{100, 1{,}000, 10{,}000\}$ (24\,s Budget, 360/360 Certificates Replay-Valid). \texttt{Mono-DF} invokes monolithic SCIP as a primal-oracle baseline (\texttt{decision\_limit=0}); its internal numerical dual bound does not enter the exact rational proof ledger.}
+\caption{Full-Sample Global Risk Certification and Isolation Ablation Across $N \in \{100, 1{,}000, 10{,}000\}$ (24\,s Budget, 480/480 Certificates Replay-Valid). \texttt{Mono-DF} invokes monolithic SCIP as a primal-oracle baseline (\texttt{decision\_limit=0}); its numerical dual bound does not enter the exact rational ledger. $^\ddagger$\texttt{Envelope-NoMaster} keeps all Theorem~\ref{thm:benders} outer-envelope proofs while disabling SCIP master cuts (pure Python, 16 workers, identical frozen data and 24\,s cap).}
 \label{tab:studyA}
 \footnotesize
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3.8pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrlcccccc@{}}
 \toprule
@@ -498,14 +508,16 @@ Benchmark (Planned Runs) & Method & Scored/Planned & Exact Identity & Struct.\ T
 def make_manuscript_figures(res_dir: Path, fig_dir: Path) -> None:
     plt.rcParams.update(
         {
-            "font.size": 9.5,
-            "axes.titlesize": 10.5,
+            "font.family": "serif",
+            "font.serif": ["Times New Roman", "DejaVu Serif"],
+            "font.size": 9.2,
+            "axes.titlesize": 10.0,
             "axes.titleweight": "bold",
-            "axes.labelsize": 9.5,
-            "legend.fontsize": 8.0,
+            "axes.labelsize": 9.2,
+            "legend.fontsize": 7.6,
             "axes.spines.top": False,
             "axes.spines.right": False,
-            "figure.dpi": 240,
+            "figure.dpi": 260,
         }
     )
     s0 = {r["method"]: r for r in json.load(open(res_dir / "study0t_table.json", encoding="utf-8"))}
@@ -513,11 +525,123 @@ def make_manuscript_figures(res_dir: Path, fig_dir: Path) -> None:
         (r["cohort"], r["n"], r["method"]): r
         for r in json.load(open(res_dir / "studyA_table.json", encoding="utf-8"))
     }
-    sad = json.load(open(res_dir / "studyA_audit_detail.json", encoding="utf-8"))
+    env_tab_p = res_dir / "studyA_envelope_nomaster_table.json"
+    if env_tab_p.exists():
+        for r in json.load(open(env_tab_p, encoding="utf-8")):
+            sa[(r["cohort"], r["n"], r["method"])] = r
+    env_rows = json.load(open(res_dir / "studyA_envelope_nomaster_rows.json", encoding="utf-8"))
     go = json.load(open(res_dir / "studyB_gross_outlier_summary.json", encoding="utf-8"))
 
-    fig, axes = plt.subplots(2, 2, figsize=(12.6, 8.6))
+    fig, axes = plt.subplots(2, 2, figsize=(12.6, 8.5))
+
+    # Panel (a): 4-arm Study A isolation on 16 Public Transcendental Benchmarks
     ax = axes[0, 0]
+    sizes = [100, 1000, 10000]
+    arms = ["Monolithic-DF", "Typed-Hull-Only", "Envelope-NoMaster", "Typed-Benders-Certified"]
+    arm_labels = [
+        "Mono-DF (SCIP Oracle)",
+        "SyCert (Hull-Only)",
+        "SyCert (Envelope-NoMaster)",
+        "SyCert (Full Benders)",
+    ]
+    colors = ["#7f8c8d", "#d35400", "#2471a3", "#146b5e"]
+    x = np.arange(len(sizes))
+    w = 0.20
+    for idx, (arm, lab, col) in enumerate(zip(arms, arm_labels, colors)):
+        vals = [100 * sa[("public", n, arm)]["status_counts"].get("certified", 0) / 16.0 for n in sizes]
+        bars = ax.bar(x + (idx - 1.5) * w, vals, w, label=lab, color=col)
+        for bar, v in zip(bars, vals):
+            ax.text(
+                bar.get_x() + bar.get_width() / 2,
+                v + 1.4,
+                f"{v:.0f}%" if v in (0.0, 25.0, 50.0) else f"{v:.1f}%",
+                ha="center",
+                va="bottom",
+                fontsize=7.0,
+            )
+    ax.set_xticks(x)
+    ax.set_xticklabels(["N = 100", "N = 1,000", "N = 10,000"])
+    ax.set_ylim(0, 92)
+    ax.set_ylabel("Certified Minimum Depth (%)")
+    ax.set_title("(a) Study A Isolation: Outer-Envelopes vs. Master Cuts (16 Public)")
+    ax.legend(loc="upper right", frameon=True, ncol=2, fontsize=7.0)
+
+    # Panel (b): Depth-by-Depth Certified Risk Frontier L(B,d) & U(B,d) on 24 Blind Families
+    ax = axes[0, 1]
+    depths = np.arange(6)
+    b100 = [r for r in env_rows if r["cohort"] == "blind" and r["n"] == 100]
+    b10k = [r for r in env_rows if r["cohort"] == "blind" and r["n"] == 10000]
+
+    def _depth_stats(sub):
+        med_u, q25_u, q75_u, med_l, excl_cnt = [], [], [], [], []
+        for d in depths:
+            us, ls, ex = [], [], 0
+            for r in sub:
+                lvs = {lv["depth"]: lv for lv in r["per_depth"]}
+                if d in lvs:
+                    lv = lvs[d]
+                    if lv["upper"] is not None:
+                        us.append(max(1e-9, lv["upper"]))
+                    lv_l = lv["lower"]
+                    # Finite lower bound (infeasible depth-0 trees have lower=None -> +inf)
+                    ls.append(lv_l if lv_l is not None else 1.0)
+                    if lv["excluded"]:
+                        ex += 1
+            med_u.append(float(np.median(us)) if us else np.nan)
+            q25_u.append(float(np.quantile(us, 0.25)) if us else np.nan)
+            q75_u.append(float(np.quantile(us, 0.75)) if us else np.nan)
+            med_l.append(float(np.median(ls)) if ls else 0.0)
+            excl_cnt.append(ex)
+        return np.array(med_u), np.array(q25_u), np.array(q75_u), np.array(med_l), excl_cnt
+
+    u100, q25_100, q75_100, l100, ex100 = _depth_stats(b100)
+    u10k, _, _, l10k, ex10k = _depth_stats(b10k)
+    ax.fill_between(depths, q25_100, q75_100, color="#2471a3", alpha=0.14, label="U(13,d) IQR (N=100)")
+    ax.plot(depths, u100, "o-", color="#2471a3", lw=2.0, markersize=5.5, label="Median U(13,d), N=100")
+    ax.plot(depths, u10k, "s--", color="#1b365d", lw=1.7, markersize=5.0, label="Median U(13,d), N=10k")
+    # Plot positive median lower bounds (and mark L=0 honestly at bottom floor)
+    pos_100 = l100 > 0
+    ax.plot(
+        depths[pos_100],
+        l100[pos_100],
+        "^-",
+        color="#146b5e",
+        lw=2.1,
+        markersize=6.5,
+        label="Median L(13,d) > 0 (N=100)",
+    )
+    ax.plot(
+        depths[~pos_100],
+        np.full(np.sum(~pos_100), 1.5e-5),
+        "x",
+        color="#922b21",
+        markersize=6.5,
+        markeredgewidth=1.8,
+        label="Open levels: median L(13,d) = 0",
+    )
+    for d in depths:
+        if ex100[d] > 0:
+            ax.annotate(
+                f"excl:\n{ex100[d]}/24 (100)\n{ex10k[d]}/24 (10k)",
+                (d, max(l100[d], 1.5e-5)),
+                xytext=(-4, -52) if d == 0 else (26, -12),
+                textcoords="offset points",
+                fontsize=6.8,
+                color="#146b5e",
+                fontweight="bold",
+            )
+    ax.axhline(1e-8, color="#555555", ls=":", lw=1.0)
+    ax.set_yscale("log")
+    ax.set_xticks(depths)
+    ax.set_xticklabels([f"d = {d}" for d in depths])
+    ax.set_xlim(-0.25, 5.35)
+    ax.set_ylim(5e-6, 1.5)
+    ax.set_ylabel("Verified Risk Bound (log scale; × marks L = 0)")
+    ax.set_title("(b) Depth-by-Depth Risk Frontier L(13,d) vs. U(13,d) (24 Blind)")
+    ax.legend(loc="upper right", frameon=True, fontsize=6.9)
+
+    # Panel (c): Study 0-T Monolithic Transcendental Audit
+    ax = axes[1, 0]
     methods = ["Imp-FI", "Imp-FI-PU", "Imp-FI-DF", "Typed-Hull-SCIP"]
     labels = ["Imp-FI\n(Kim et al.)", "Imp-FI-PU\n(Pairwise)", "Imp-FI-DF\n(Dim-Flow)", "Typed-Hull\n(Monolithic)"]
     opt_rates = [100 * s0[m]["status_counts"].get("optimal", 0) / s0[m]["runs"] for m in methods]
@@ -525,85 +649,28 @@ def make_manuscript_figures(res_dir: Path, fig_dir: Path) -> None:
     nodes = [s0[m]["bnb_nodes"]["mean"] for m in methods]
     x = np.arange(len(methods))
     w = 0.34
-    b1 = ax.bar(x - w / 2, opt_rates, w, label="Proven Optimal (%)", color="#2b5c8f")
-    b2 = ax.bar(x + w / 2, feas_rates, w, label="Unit-Consistent (%)", color="#2e8b57", alpha=0.88)
+    b1 = ax.bar(x - w / 2, opt_rates, w, label="Proven Optimal (%)", color="#1b365d")
+    b2 = ax.bar(x + w / 2, feas_rates, w, label="Unit-Consistent (%)", color="#146b5e", alpha=0.88)
     ax2 = ax.twinx()
     ax2.spines["top"].set_visible(False)
-    ax2.plot(x, nodes, "o--", color="#c0392b", lw=2, markersize=6, label="Mean B&B Nodes")
-    ax2.set_ylabel("Mean SCIP B&B Nodes", color="#c0392b")
-    ax2.tick_params(axis="y", labelcolor="#c0392b")
+    ax2.plot(x, nodes, "o--", color="#a93226", lw=1.9, markersize=5.5, label="Mean B&B Nodes")
+    ax2.set_ylabel("Mean SCIP B&B Nodes", color="#a93226")
+    ax2.tick_params(axis="y", labelcolor="#a93226")
     ax2.set_ylim(0, 2150)
     for bar, v in zip(b1, opt_rates):
-        ax.text(bar.get_x() + bar.get_width() / 2, v + 2, f"{v:.1f}%", ha="center", va="bottom", fontsize=7.8)
+        ax.text(bar.get_x() + bar.get_width() / 2, v + 2, f"{v:.1f}%", ha="center", va="bottom", fontsize=7.5)
     for bar, v in zip(b2, feas_rates):
-        ax.text(bar.get_x() + bar.get_width() / 2, v + 2, f"{v:.0f}%", ha="center", va="bottom", fontsize=7.8)
+        ax.text(bar.get_x() + bar.get_width() / 2, v + 2, f"{v:.0f}%", ha="center", va="bottom", fontsize=7.5)
     ax.set_xticks(x)
-    ax.set_xticklabels(labels, fontsize=8.3)
-    ax.set_ylim(0, 118)
+    ax.set_xticklabels(labels, fontsize=8.0)
+    ax.set_ylim(0, 120)
     ax.set_ylabel("Percentage (%)")
-    ax.set_title("(a) Study 0-T Transcendental Audit (192 SCIP 10.0 Solves)")
+    ax.set_title("(c) Study 0-T Monolithic SCIP Audit (192 Solves)")
     h1, l1 = ax.get_legend_handles_labels()
     h2, l2 = ax2.get_legend_handles_labels()
-    ax.legend(h1 + h2, l1 + l2, loc="upper left", frameon=True)
+    ax.legend(h1 + h2, l1 + l2, loc="upper left", frameon=True, fontsize=7.2)
 
-    ax = axes[0, 1]
-    sizes = [100, 1000, 10000]
-    arms = ["Monolithic-DF", "Typed-Hull-Only", "Typed-Benders-Certified"]
-    arm_labels = ["Mono-DF (SCIP Oracle)", "SyCert (Hull-Only)", "SyCert (Full Benders)"]
-    colors = ["#7f8c8d", "#e67e22", "#16a085"]
-    x = np.arange(len(sizes))
-    w = 0.25
-    for idx, (arm, lab, col) in enumerate(zip(arms, arm_labels, colors)):
-        vals = [100 * sa[("public", n, arm)]["status_counts"].get("certified", 0) / 16.0 for n in sizes]
-        bars = ax.bar(x + (idx - 1) * w, vals, w, label=lab, color=col)
-        for bar, v in zip(bars, vals):
-            ax.text(bar.get_x() + bar.get_width() / 2, v + 1.5, f"{v:.1f}%", ha="center", va="bottom", fontsize=7.8)
-    ax.set_xticks(x)
-    ax.set_xticklabels(["N = 100", "N = 1,000", "N = 10,000"])
-    ax.set_ylim(0, 86)
-    ax.set_ylabel("Certified Minimum Depth (%)")
-    ax.set_title("(b) Study A: Public Transcendental Benchmarks (16 Families)")
-    ax.legend(loc="upper right", frameon=True)
-
-    ax = axes[1, 0]
-    keys = ["blind_N100", "blind_N1000", "blind_N10000"]
-    for arm, lab, col, mk in zip(arms, arm_labels, colors, ["s", "^", "o"]):
-        gaps = [sad["common_gap"][k]["common_mean_gap"][arm] for k in keys]
-        excl = [sad["common_gap"][k]["all_excluded_depths"][arm] for k in keys]
-        ax.plot(x, gaps, marker=mk, lw=2.2, markersize=6.5, color=col, label=lab)
-        for xi, g, ex in zip(x, gaps, excl):
-            dy = -25 if (arm == "Typed-Hull-Only" and xi == 2) else 9
-            ax.annotate(
-                f"gap={g:.2f}\nexcl={ex:.2f}",
-                (xi, g),
-                xytext=(0, dy),
-                textcoords="offset points",
-                ha="center",
-                fontsize=7.3,
-                color=col,
-                fontweight="bold",
-            )
-    ax.set_yscale("log")
-    ax.set_xticks(x)
-    n_c100 = sad["common_gap"]["blind_N100"]["common_finite_families"]
-    n_c1k = sad["common_gap"]["blind_N1000"]["common_finite_families"]
-    n_c10k = sad["common_gap"]["blind_N10000"]["common_finite_families"]
-    tot_b = sad["common_gap"]["blind_N10000"]["total_families"]
-    cg10k = sad["common_gap"]["blind_N10000"]["common_mean_gap"]
-    ratio_10k = cg10k["Monolithic-DF"] / cg10k["Typed-Benders-Certified"]
-    ax.set_xticklabels(
-        [
-            f"N = 100\n({n_c100}/{tot_b} common)",
-            f"N = 1,000\n({n_c1k}/{tot_b} common)",
-            f"N = 10,000\n({n_c10k}/{tot_b} common)",
-        ]
-    )
-    ax.set_xlim(-0.28, 2.28)
-    ax.set_ylim(0.015, 22)
-    ax.set_ylabel("Common-Subset Mean Gap U - L (log)")
-    ax.set_title(f"(c) Study A: 24 Blind Families Common-Subset Gap ({ratio_10k:.2f}x at N=10k)")
-    ax.legend(loc="lower right", frameon=True)
-
+    # Panel (d): Study B+ Gross-Outlier Incumbent Quality (note L_3 = 0 across all 72 open solves)
     ax = axes[1, 1]
     losses = ["mse", "l1", "huber"]
     p_l1 = go["l1_vs_mse_paired"]
@@ -617,21 +684,21 @@ def make_manuscript_figures(res_dir: Path, fig_dir: Path) -> None:
     med_p95 = [go[l]["median_tail_p95"] for l in losses]
     x = np.arange(len(losses))
     w = 0.34
-    b1 = ax.bar(x - w / 2, med_mse, w, label="Median Clean-Target MSE", color="#2b5c8f")
-    b2 = ax.bar(x + w / 2, [v / 10.0 for v in med_p95], w, label="Median 95% Tail Error (/10)", color="#c0392b", alpha=0.82)
+    b1 = ax.bar(x - w / 2, med_mse, w, label="Median Clean-Target MSE", color="#1b365d")
+    b2 = ax.bar(x + w / 2, [v / 10.0 for v in med_p95], w, label="Median 95% Tail Error (/10)", color="#a93226", alpha=0.82)
     for bar, v in zip(b1, med_mse):
-        ax.text(bar.get_x() + bar.get_width() / 2, v + 0.0008, f"{v:.4f}", ha="center", va="bottom", fontsize=8.0, fontweight="bold")
+        ax.text(bar.get_x() + bar.get_width() / 2, v + 0.0008, f"{v:.4f}", ha="center", va="bottom", fontsize=7.8, fontweight="bold")
     for bar, v in zip(b2, med_p95):
-        ax.text(bar.get_x() + bar.get_width() / 2, v / 10.0 + 0.0008, f"{v:.3f}", ha="center", va="bottom", fontsize=8.0)
+        ax.text(bar.get_x() + bar.get_width() / 2, v / 10.0 + 0.0008, f"{v:.3f}", ha="center", va="bottom", fontsize=7.8)
     ax.set_xticks(x)
-    ax.set_xticklabels(llabs, fontsize=8.3)
+    ax.set_xticklabels(llabs, fontsize=8.0)
     ax.set_ylim(0, 0.036)
     ax.set_ylabel("Held-Out Clean Error (lower is better)")
-    ax.set_title("(d) Study B+: 5% +/-5.0 Gross Outliers (72/72 Certificates Replayed)")
-    ax.legend(loc="upper right", frameon=True)
+    ax.set_title(r"(d) Study B+: 5% $\pm 5.0$ Gross Outliers (Incumbents; $L_3 = 0$)")
+    ax.legend(loc="upper right", frameon=True, fontsize=7.2)
 
     plt.tight_layout()
-    fig.savefig(fig_dir / "fig1_axis1_depth_multiloss.png", dpi=240)
+    fig.savefig(fig_dir / "fig1_axis1_depth_multiloss.png", dpi=260)
     plt.close(fig)
 
     bs = json.load(open(res_dir / "studyC_summary.json", encoding="utf-8"))["family_bootstrap"]

@@ -1,0 +1,126 @@
+\begin{tikzpicture}[
+  >=Stealth,
+  font=\footnotesize,
+  every node/.style={align=center},
+  box/.style={
+    rectangle, rounded corners=2.2pt, draw=jocnavy, line width=0.72pt,
+    fill=jocice, inner sep=5pt, minimum height=11mm
+  },
+  tealbox/.style={
+    rectangle, rounded corners=2.2pt, draw=jocteal, line width=0.8pt,
+    fill=joctealbg, inner sep=5pt, minimum height=11mm
+  },
+  optbox/.style={
+    rectangle, rounded corners=2.2pt, draw=jocslate, line width=0.68pt,
+    densely dashed, fill=jocgraybg, inner sep=4.5pt, minimum height=11mm
+  },
+  decision/.style={
+    diamond, aspect=2.1, draw=jocnavy, line width=0.72pt,
+    fill=white, inner sep=2pt, font=\scriptsize
+  },
+  arr/.style={->, line width=0.72pt, draw=jocnavy},
+  tarr/.style={->, line width=0.78pt, draw=jocteal},
+  darr/.style={->, line width=0.68pt, densely dashed, draw=jocslate},
+  lbl/.style={font=\scriptsize\itshape, text=jocslate, fill=white, inner sep=1.4pt}
+]
+
+% --- Stage 1: Problem Input & Typed Preorder Decomposition (y = 0) ---
+\node[box, text width=6.1cm] (input) at (0.35, 0) {%
+  \textbf{Problem Specification}\\
+  Binary64 $(X,y)\in\Q^{N\times p}\times\Q^N$, SI grammar $\cG$,\\
+  budget $(B,d)$, loss $\cL$, optional tolerance $\tau$
+};
+
+\node[box, text width=8.2cm] (dag) at (8.75, 0) {%
+  \textbf{Typed Preorder Decomposition (Theorem~\ref{thm:hull})}\\
+  Pruned preorder interval hypergraph $\cH_{B,d}(\cG)$ and integral\\
+  flow polytope $P(\cH_{B,d})$ \emph{(discrete master independent of $N$)}
+};
+
+\draw[arr] (input.east) -- (dag.west);
+
+% --- Stage 2 Container (generous top header strip & clean middle corridor) ---
+\draw[rounded corners=3pt, draw=jocnavy!50, line width=0.65pt, fill=white]
+  (-3.35, -1.55) rectangle (13.35, -9.20);
+\node[anchor=north west, font=\scriptsize\bfseries, text=jocnavy] at (-3.15, -1.70)
+  {Anytime Branch-and-Certify Engine (Algorithm~\ref{alg:sycert} \& Theorem~\ref{thm:benders})};
+
+% Row 2A: Core Loop (y = -3.70)
+\node[box, text width=3.45cm] (queue) at (-0.90, -3.70) {%
+  \textbf{Frontier Queue $\mathcal{Q}$}\\
+  Partial trees $(P_v,\Theta_v,\underline{b}_v,L_v)$\\
+  $L_d=\min(\mathcal{Q}\cup\mathcal{T}_{\mathrm{term}})$
+};
+
+\node[box, text width=5.65cm] (env) at (4.65, -3.70) {%
+  \textbf{Outer-Envelope \& Dual Witness}\\
+  Subspace/interval enclosure $\cV_{P_v,I}$ on block $I$;\\
+  exact rational QR, Fenchel ($\ell_1$/quantile/Huber),\\
+  log-variance, BIC, or pair-difference bound $b_v$
+};
+
+\node[decision] (prune) at (10.50, -3.70) {%
+  $b_v \ge U_d$\\or $b_v > \tau$?
+};
+
+% Row 2B: Optional Plug-in Modules + Branch Split (y = -7.05)
+\node[optbox, text width=4.65cm] (master) at (-0.30, -7.05) {%
+  \textbf{Optional SCIP Master $M_d$}\\
+  Benders cuts $\sum_{m\in\cM(I)} t_m \ge b_{P,I}(1-\Delta_P(z))$\\
+  proposes preferred edge set $E^\star$
+};
+
+\node[optbox, text width=4.85cm] (policy) at (5.10, -7.05) {%
+  \textbf{Optional Policy / \SyCertPD{} (Prop.~\ref{prop:soundness})}\\
+  Anonymous menus + \texttt{ProofActionValidator}\\
+  $\cH_{B,d}.\texttt{accepts}$ + exact interval check $\to U_d$
+};
+
+\node[box, text width=3.80cm] (branch) at (10.50, -7.05) {%
+  \textbf{Covering Branch Split}\\
+  Expand syntax hole $H(s)$ via $\delta^+(s)$\\
+  or bisect continuous box $\Theta_v$
+};
+
+% Stage 1 -> Stage 2 entry arrow
+\draw[arr] (dag.south) -- (8.75, -1.18) -| (queue.north);
+
+% Row 2A horizontal flow
+\draw[arr] (queue.east) -- (env.west);
+\draw[arr] (env.east) -- (prune.west);
+
+% Prune -> No -> Branch
+\draw[arr] (prune.south) -- node[right=2pt, lbl] {No} (branch.north);
+
+% Branch -> Queue return bus (dedicated bottom channel y = -8.65, left gutter x = -3.02)
+\draw[arr] (branch.south) -- (10.50, -8.65) -- (-3.02, -8.65) |- (queue.west);
+\node[lbl] at (3.85, -8.65) {child cells $(P_{v'}, \Theta_{v'}, b_v)$ returned to frontier $\mathcal{Q}$};
+
+% Clean non-crossing optional dashed links in the open corridor y in [-4.8, -6.1]
+\draw[darr] ($(env.south west)+(0.45,0)$) |- ($(master.north east)+(-0.20,0.62)$) -- ($(master.north east)+(-0.20,0)$);
+\node[lbl] at (1.55, -5.42) {Benders cuts};
+
+\draw[darr] ($(master.north)+(-0.60,0)$) -- node[left=2pt, lbl] {$E^\star$} ($(queue.south)$);
+
+\draw[darr] ($(policy.north)+(0.0,0)$) -- node[right=2pt, lbl] {menu choice / $U_d$} ($(env.south)+(0.45,0)$);
+
+% --- Stage 3: Offline Proof Archive & Independent Checker (y = -10.85) ---
+\node[tealbox, text width=6.60cm] (archive) at (0.60, -10.85) {%
+  \textbf{Compact JSON Proof Archive}\\
+  \texttt{data\_sha256}, pruned and open leaves $\mathcal{T}_{\mathrm{term}}\cup\mathcal{Q}$,\\
+  exact dual witnesses, incumbent $(T^\dagger,\theta^\dagger)$, \texttt{action\_log\_sha256}
+};
+
+\node[tealbox, text width=7.55cm] (checker) at (8.95, -10.85) {%
+  \textbf{Independent Offline Replay (Theorem~\ref{thm:cert})}\\
+  No SCIP or LLM: verifies data hash, split covers, rational duals,\\
+  and 160-bit outward dyadic sums $\implies$ \textbf{Certified $[L_d, U_d]$ \& $d^\star(\tau)$}
+};
+
+% Prune -> Yes -> Archive (dedicated right gutter x = 12.90, channel y = -9.68)
+\draw[tarr] (prune.east) -- (12.90, -3.70) -- node[pos=0.17, left=2pt, lbl] {Yes (prune)} (12.90, -9.68) -| (archive.north);
+
+% Archive -> Checker
+\draw[tarr] (archive.east) -- (checker.west);
+
+\end{tikzpicture}

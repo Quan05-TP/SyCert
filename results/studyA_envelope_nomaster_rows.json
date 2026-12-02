@@ -1,0 +1,7253 @@
+[
+  {
+    "cohort": "public",
+    "family": "T01_snell_I.26.2",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.013252297384097271,
+    "risk_lower": 0.0,
+    "gap": 0.013252297384097271,
+    "elapsed": 25.800345900002867,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.16612014112393564,
+        "upper": 0.2334698555078687,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.015000000013969839,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.009714636785463538,
+        "upper": 0.016785977547765518,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.7029999999795109,
+        "decisions": 4
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.013252297384097271,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 8.26600000000326,
+        "decisions": 49
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.013252297384097271,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.219000000040978,
+        "decisions": 10
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.013252297384097271,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 11.563000000023749,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T02_force_sin",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 5.064965867308627e-33,
+    "risk_lower": 0.0,
+    "gap": 5.064965867308627e-33,
+    "elapsed": 0.16678440000396222,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.0445711154797917,
+        "upper": 0.10304722638907808,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.01600000000325963,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0445711154797917,
+        "upper": 0.10304722638907808,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.125,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 5.064965867308627e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.031000000017229468,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T03_force_cos",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 2.3228945059008284e-33,
+    "risk_lower": 0.0,
+    "gap": 2.3228945059008284e-33,
+    "elapsed": 0.19259059999603778,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.5180406815737892,
+        "upper": 2.9479186789212792,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.01600000000325963,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.44629414349323265,
+        "upper": 0.5181613809901303,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.14100000000325963,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 2.3228945059008284e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.0470000000204891,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T04_boltzmann_exp",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 3.7092735039064254e-32,
+    "risk_lower": 0.0,
+    "gap": 3.7092735039064254e-32,
+    "elapsed": 0.13477579999016598,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 1.7401306844215791,
+        "upper": 1.7402072371753545,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 1.7401306844215791,
+        "upper": 1.7402072371753545,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.10999999998603016,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 3.7092735039064254e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.031000000017229468,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T05_entropy_log",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 3.8904538287479815e-32,
+    "risk_lower": 0.0,
+    "gap": 3.8904538287479815e-32,
+    "elapsed": 0.1567734000273049,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.8375484682595027,
+        "upper": 0.8993676174919771,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.03444930239265965,
+        "upper": 0.8993676174919771,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.125,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 3.8904538287479815e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.031000000017229468,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T06_harmonic_cos_wt",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 3.792759063449e-33,
+    "risk_lower": 0.0,
+    "gap": 3.792759063449e-33,
+    "elapsed": 0.10252489999402314,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.33843281755596955,
+        "upper": 1.1388707987821938,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.030999999959021807,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 3.792759063449e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.06300000002374873,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T07_harmonic_sin_wt",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 3.362619635831217e-33,
+    "risk_lower": 0.0,
+    "gap": 3.362619635831217e-33,
+    "elapsed": 0.08240649994695559,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.097584191605241,
+        "upper": 0.1905081664051247,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.046999999962281436,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 3.362619635831217e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.031000000017229468,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T08_log_vol_ratio",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 2.7996786132038408e-33,
+    "risk_lower": 0.0,
+    "gap": 2.7996786132038408e-33,
+    "elapsed": 0.3610196000081487,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.14748980495642106,
+        "upper": 1.0875009263842257,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.25,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 2.7996786132038408e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.11000000004423782,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T09_exp_len_ratio",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 3.2453392313090675e-33,
+    "risk_lower": 0.0,
+    "gap": 3.2453392313090675e-33,
+    "elapsed": 0.28758489998290315,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.15092033531290608,
+        "upper": 0.15136995280288362,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.25,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 3.2453392313090675e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.031000000017229468,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T10_sin_arc_ratio",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 1.1751824753156633e-33,
+    "risk_lower": 0.0,
+    "gap": 1.1751824753156633e-33,
+    "elapsed": 0.31478499999502674,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.002226402600245549,
+        "upper": 0.006653583056044094,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.2649999999557622,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 1.1751824753156633e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.0470000000204891,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T11_Feyn_I.18.12_torque",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 1.9103789678699298e-32,
+    "risk_lower": 0.0,
+    "gap": 1.9103789678699298e-32,
+    "elapsed": 0.06206450000172481,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.11439715720737884,
+        "upper": 0.3415079687340353,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.014999999955762178,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 1.9103789678699298e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.0470000000204891,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T12_Feyn_II.15.4_dipole",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.6901612701925628,
+    "risk_lower": 0.0,
+    "gap": 0.6901612701925628,
+    "elapsed": 24.191704600001685,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 1.614273899137792,
+        "upper": 9.584752680298001,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.01600000000325963,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 1.0423233374729466,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.438000000023749,
+        "decisions": 72
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.6901612701925628,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.967999999993481,
+        "decisions": 30
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.6901612701925628,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.125,
+        "decisions": 8
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.6901612701925628,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.530999999959022,
+        "decisions": 7
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T13_Feyn_I.44.4_work",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 3,
+    "certified_excluded_depths": 3,
+    "best_primal_upper": 3.067676685645903e-32,
+    "risk_lower": 0.0,
+    "gap": 3.067676685645903e-32,
+    "elapsed": 5.837319600046612,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 2.268163056934228,
+        "upper": 11.329253042152008,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 2.268163056934228,
+        "upper": 2.340844801624953,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.030999999959021807,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.31009729597489444,
+        "upper": 0.5624917917832715,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 5.547000000020489,
+        "decisions": 27
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 3.067676685645903e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.25,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T14_Feyn_III.15.12_cos",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 3,
+    "best_primal_upper": 0.6013965932372957,
+    "risk_lower": 0.0,
+    "gap": 0.6013965932372957,
+    "elapsed": 24.243361999979243,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 2.2871079075382834,
+        "upper": 3.727387467605604,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 2.2871079075382834,
+        "upper": 2.2992767228041577,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.030999999959021807,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.1507704103811532,
+        "upper": 0.6013965932372957,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 4.4060000000172295,
+        "decisions": 28
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.6013965932372957,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.782000000006519,
+        "decisions": 47
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.6013965932372957,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.375,
+        "decisions": 35
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.6013965932372957,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.453000000037719,
+        "decisions": 8
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T15_Feyn_III.17.37_beta",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.4069001066004413,
+    "risk_lower": 0.0,
+    "gap": 0.4069001066004413,
+    "elapsed": 24.687537399993744,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 1.5153310513865448,
+        "upper": 1.5193055685737342,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.5529447452106194,
+        "upper": 0.7565752729062489,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.28100000001722947,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.7565752729062489,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.938000000023749,
+        "decisions": 30
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.4069001066004413,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.655999999959022,
+        "decisions": 6
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.4069001066004413,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.922000000020489,
+        "decisions": 10
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.4069001066004413,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.842999999993481,
+        "decisions": 8
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T16_Feyn_I.6.20_gauss",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 3,
+    "best_primal_upper": 0.006116276896529425,
+    "risk_lower": 0.0,
+    "gap": 0.006116276896529425,
+    "elapsed": 29.610718299984,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.003530328775566626,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.21799999999348074,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0034738877325089347,
+        "upper": 0.022178242713658383,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 12.64100000000326,
+        "decisions": 6
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.006116276896529425,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.73399999999674,
+        "decisions": 15
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.006116276896529425,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 3.594000000040978,
+        "decisions": 1
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.006116276896529425,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 8.389999999955762,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T01_snell_I.26.2",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.013660760641993043,
+    "risk_lower": 0.0,
+    "gap": 0.013660760641993043,
+    "elapsed": 26.024857399985194,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.1590420490656177,
+        "upper": 0.2455116779403856,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.10999999998603016,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.014036514132148768,
+        "upper": 0.03296582490996035,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 3.187000000034459,
+        "decisions": 4
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.013660760641993043,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.2189999999827705,
+        "decisions": 5
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.013660760641993043,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.48399999999674,
+        "decisions": 5
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.013660760641993043,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 12.0,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T02_force_sin",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 7.238615544599129e-33,
+    "risk_lower": 0.0,
+    "gap": 7.238615544599129e-33,
+    "elapsed": 0.7580611000303179,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.051813461918872594,
+        "upper": 0.12398073611984807,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.06300000002374873,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.051813461918872594,
+        "upper": 0.12398073611984807,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.4529999999795109,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 7.238615544599129e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.23399999999674037,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T03_force_cos",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 2.9345564424803403e-33,
+    "risk_lower": 0.0,
+    "gap": 2.9345564424803403e-33,
+    "elapsed": 0.8816457000211813,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.6389993247984636,
+        "upper": 2.734860888709952,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0779999999795109,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.4560468568810983,
+        "upper": 0.7049181310986891,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.48499999998603016,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 2.9345564424803403e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.31200000003445894,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T04_boltzmann_exp",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 3.6504702964067005e-32,
+    "risk_lower": 0.0,
+    "gap": 3.6504702964067005e-32,
+    "elapsed": 0.7665409999899566,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 1.8976745743979848,
+        "upper": 2.1242930175475325,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0779999999795109,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 1.8976745743979848,
+        "upper": 2.1242930175475325,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.4529999999795109,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 3.6504702964067005e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.23500000004423782,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T05_entropy_log",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 3.299433655897222e-32,
+    "risk_lower": 0.0,
+    "gap": 3.299433655897222e-32,
+    "elapsed": 0.7223449999582954,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.7849921901384977,
+        "upper": 0.87907857509167,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0779999999795109,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0333741576995695,
+        "upper": 0.87907857509167,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.4380000000237487,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 3.299433655897222e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.2029999999795109,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T06_harmonic_cos_wt",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 3.6379331566375285e-33,
+    "risk_lower": 0.0,
+    "gap": 3.6379331566375285e-33,
+    "elapsed": 1.0985989000182599,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.01600000000325963,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.35772641437388514,
+        "upper": 1.1574603093151385,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.3440000000409782,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 3.6379331566375285e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.7339999999967404,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T07_harmonic_sin_wt",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 3.492634559277954e-33,
+    "risk_lower": 0.0,
+    "gap": 3.492634559277954e-33,
+    "elapsed": 0.752650199981872,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.07482569657754881,
+        "upper": 0.15061803146283306,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.3440000000409782,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 3.492634559277954e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.4059999999590218,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T08_log_vol_ratio",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 2.845694899652779e-33,
+    "risk_lower": 0.0,
+    "gap": 2.845694899652779e-33,
+    "elapsed": 1.6647978000110015,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.014999999955762178,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.19801620966531988,
+        "upper": 1.3124010531971362,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.6720000000204891,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 2.845694899652779e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.9849999999860302,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T09_exp_len_ratio",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 3.196357290237366e-33,
+    "risk_lower": 0.0,
+    "gap": 3.196357290237366e-33,
+    "elapsed": 1.1991584000061266,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.1615677046174389,
+        "upper": 0.16773223014681268,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.6720000000204891,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 3.196357290237366e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.5160000000032596,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T10_sin_arc_ratio",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 1.001122670057939e-33,
+    "risk_lower": 0.0,
+    "gap": 1.001122670057939e-33,
+    "elapsed": 1.015928300039377,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.01600000000325963,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0013991661828979068,
+        "upper": 0.004933192479119717,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.7029999999795109,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 1.001122670057939e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.2970000000204891,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T11_Feyn_I.18.12_torque",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 3.091976677183828e-32,
+    "risk_lower": 0.0,
+    "gap": 3.091976677183828e-32,
+    "elapsed": 0.6633400000282563,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.015000000013969839,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.143028711882834,
+        "upper": 0.3382356681958921,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.21899999998277053,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 3.091976677183828e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.4369999999762513,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T12_Feyn_II.15.4_dipole",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.8000556848644717,
+    "risk_lower": 0.0,
+    "gap": 0.8000556848644717,
+    "elapsed": 24.279022499977145,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.01600000000325963,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 1.6402361466765623,
+        "upper": 8.977169892756939,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.21899999998277053,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 1.0662190128221019,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.953000000037719,
+        "decisions": 14
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.8000556848644717,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.061999999976251,
+        "decisions": 4
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.8000556848644717,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.9689999999827705,
+        "decisions": 4
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.8000556848644717,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.0310000000172295,
+        "decisions": 4
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T13_Feyn_I.44.4_work",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 2.168529703219143e-32,
+    "risk_lower": 0.0,
+    "gap": 2.168529703219143e-32,
+    "elapsed": 8.924522100016475,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 1.7009288989140736,
+        "upper": 8.62405509015413,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0779999999795109,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 1.7009288989140736,
+        "upper": 1.7700031026972591,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.2190000000409782,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.35882636230439713,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.98399999999674,
+        "decisions": 12
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 2.168529703219143e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.6410000000032596,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 2.168529703219143e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.8439999999827705,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 2.168529703219143e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 1.1560000000172295,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T14_Feyn_III.15.12_cos",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.6140002664402402,
+    "risk_lower": 0.0,
+    "gap": 0.6140002664402402,
+    "elapsed": 25.728083199996036,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 2.514722435357583,
+        "upper": 4.227970645694296,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.09299999999348074,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 2.514722435357583,
+        "upper": 2.6307928403019534,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.23499999998603016,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.6140002664402402,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.922000000020489,
+        "decisions": 16
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.6140002664402402,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.952999999979511,
+        "decisions": 19
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.6140002664402402,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.89100000000326,
+        "decisions": 12
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.6140002664402402,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 7.577999999979511,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T15_Feyn_III.17.37_beta",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.39983089072443434,
+    "risk_lower": 0.0,
+    "gap": 0.39983089072443434,
+    "elapsed": 24.039852300018538,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 1.636410927219745,
+        "upper": 1.6937785508829284,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.09399999998277053,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.5475521455516341,
+        "upper": 0.9145775388630131,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.8130000000237487,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.9145775388630131,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.811999999976251,
+        "decisions": 10
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.39983089072443434,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.7810000000172295,
+        "decisions": 3
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.39983089072443434,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.782000000006519,
+        "decisions": 5
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.39983089072443434,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.75,
+        "decisions": 4
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T16_Feyn_I.6.20_gauss",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.005289671158701524,
+    "risk_lower": 0.0,
+    "gap": 0.005289671158701524,
+    "elapsed": 26.062721499998588,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.01600000000325963,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.002891667620324022,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.4380000000237487,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.0195534587628448,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.920999999972992,
+        "decisions": 4
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.005289671158701524,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.875,
+        "decisions": 13
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.005289671158701524,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.9060000000172295,
+        "decisions": 3
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.005289671158701524,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 7.85899999999674,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T01_snell_I.26.2",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 1,
+    "best_primal_upper": 0.013310497232958735,
+    "risk_lower": 0.0,
+    "gap": 0.013310497232958735,
+    "elapsed": 24.79684660001658,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.1758976146362685,
+        "upper": 0.2767807208128144,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.2030000000377186,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0,
+        "upper": 0.03500686176012375,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.577999999979511,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.013310497232958735,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.547000000020489,
+        "decisions": 3
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.013310497232958735,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.796999999962281,
+        "decisions": 1
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.013310497232958735,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.0,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.013310497232958735,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.64100000000326,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T02_force_sin",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 6.978077994249922e-33,
+    "risk_lower": 0.0,
+    "gap": 6.978077994249922e-33,
+    "elapsed": 7.680963499995414,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.05059753770141509,
+        "upper": 0.11954696067823858,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.7810000000172295,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.05059753770141509,
+        "upper": 0.11954696067823858,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 4.452999999979511,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 6.978077994249922e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 2.4070000000065193,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T03_force_cos",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 3.047979950519969e-33,
+    "risk_lower": 0.0,
+    "gap": 3.047979950519969e-33,
+    "elapsed": 8.527752300025895,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.6667040723921195,
+        "upper": 2.978206037214403,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.7970000000204891,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.444706157583561,
+        "upper": 0.7034182866144567,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 4.64100000000326,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 3.047979950519969e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 3.0619999999762513,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T04_boltzmann_exp",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 3.5218327849924843e-32,
+    "risk_lower": 0.0,
+    "gap": 3.5218327849924843e-32,
+    "elapsed": 7.3753470000228845,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 1.772767889971632,
+        "upper": 2.001606516536568,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.75,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 1.772767889971632,
+        "upper": 2.001606516536568,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 4.452999999979511,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 3.5218327849924843e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 2.125,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T05_entropy_log",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 3.2610719033314775e-32,
+    "risk_lower": 0.0,
+    "gap": 3.2610719033314775e-32,
+    "elapsed": 7.733336600009352,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.7920087269078206,
+        "upper": 0.8904837400924258,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.875,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.03271983439424596,
+        "upper": 0.8904837400924258,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 4.625,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 3.2610719033314775e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 2.202999999979511,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T06_harmonic_cos_wt",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.7267614219422632,
+    "risk_lower": 0.0,
+    "gap": 0.7267614219422632,
+    "elapsed": 25.802957899984904,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.07800000003771856,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.3489306827351322,
+        "upper": 1.1201760282684474,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 4.10899999999674,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.7267614219422632,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.98499999998603,
+        "decisions": 0
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.7267614219422632,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.5310000000172295,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.7267614219422632,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.139999999955762,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.7267614219422632,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.922000000020489,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T07_harmonic_sin_wt",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 3.7431755500844515e-33,
+    "risk_lower": 0.0,
+    "gap": 3.7431755500844515e-33,
+    "elapsed": 9.158275199995842,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0779999999795109,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0892657315067351,
+        "upper": 0.18006179316459908,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 4.202999999979511,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 3.7431755500844515e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 4.829000000027008,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T08_log_vol_ratio",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.7892343331178997,
+    "risk_lower": 0.0,
+    "gap": 0.7892343331178997,
+    "elapsed": 26.309269100020174,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.061999999976251274,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.1011799251812492,
+        "upper": 1.294133052507859,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 4.782000000006519,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.7892343331178997,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.687000000034459,
+        "decisions": 0
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.7892343331178997,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.702999999979511,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.7892343331178997,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.125,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.7892343331178997,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.907000000006519,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T09_exp_len_ratio",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 2.720410243285864e-33,
+    "risk_lower": 0.0,
+    "gap": 2.720410243285864e-33,
+    "elapsed": 20.83627820003312,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.07800000003771856,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.07766668958788385,
+        "upper": 0.1582330786255679,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 4.796999999962281,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.14169123985395368,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.844000000040978,
+        "decisions": 0
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 2.720410243285864e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 6.625,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 2.720410243285864e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 2.139999999955762,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 2.720410243285864e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 2.297000000020489,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T10_sin_arc_ratio",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 9.792479128698732e-34,
+    "risk_lower": 0.0,
+    "gap": 9.792479128698732e-34,
+    "elapsed": 9.334414999990258,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.10899999999674037,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0007585634540081099,
+        "upper": 0.005493334076701728,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 4.797000000020489,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 9.792479128698732e-34,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 4.39100000000326,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T11_Feyn_I.18.12_torque",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 3.0109071168577586e-32,
+    "risk_lower": 0.0,
+    "gap": 3.0109071168577586e-32,
+    "elapsed": 8.723117700021248,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.125,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.12751856930155117,
+        "upper": 0.3063503326953831,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 2.8439999999827705,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 3.0109071168577586e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 5.703000000037719,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T12_Feyn_II.15.4_dipole",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 1.8085346034516032,
+    "risk_lower": 0.0,
+    "gap": 1.8085346034516032,
+    "elapsed": 25.18449780001538,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.09399999998277053,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 1.6693360849891343,
+        "upper": 9.081511153319921,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 2.8130000000237487,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 1.8085346034516032,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.4060000000172295,
+        "decisions": 0
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 1.8085346034516032,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.452999999979511,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 1.8085346034516032,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.9060000000172295,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 1.8085346034516032,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.405999999959022,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T13_Feyn_I.44.4_work",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 2.468438832414242e-32,
+    "risk_lower": 0.0,
+    "gap": 2.468438832414242e-32,
+    "elapsed": 23.383522999996785,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 1.9151197922259346,
+        "upper": 8.998619396636537,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.1400000000139698,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 1.9151197922259346,
+        "upper": 2.0052901973906474,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 2.6880000000237487,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 2.0052901973906474,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.171999999962281,
+        "decisions": 0
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 2.468438832414242e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 7.23399999999674,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 2.468438832414242e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 3.3130000000237487,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 2.468438832414242e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 3.7810000000172295,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T14_Feyn_III.15.12_cos",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.5877088240659719,
+    "risk_lower": 0.0,
+    "gap": 0.5877088240659719,
+    "elapsed": 25.00860509998165,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 2.466826492577357,
+        "upper": 3.9730527105575555,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 2.466826492577357,
+        "upper": 2.5760603035550265,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 2.8589999999967404,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.5877088240659719,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.98399999999674,
+        "decisions": 0
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.5877088240659719,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.907000000006519,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.5877088240659719,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.48399999999674,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.5877088240659719,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.73399999999674,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T15_Feyn_III.17.37_beta",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.40078928192103264,
+    "risk_lower": 0.0,
+    "gap": 0.40078928192103264,
+    "elapsed": 24.281136700010393,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 1.72006843675234,
+        "upper": 1.8136346829995613,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.0309999999590218,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.19957811904771117,
+        "upper": 0.969895857079777,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 4.60899999999674,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.8671556413514162,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.64100000000326,
+        "decisions": 0
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.40078928192103264,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.4060000000172295,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.40078928192103264,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 3.6880000000237487,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.40078928192103264,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 3.8589999999967404,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "public",
+    "family": "T16_Feyn_I.6.20_gauss",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.23783643024391868,
+    "risk_lower": 0.0,
+    "gap": 0.23783643024391868,
+    "elapsed": 24.34120060002897,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.11000000004423782,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.002454203368805243,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 4.796999999962281,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.23783643024391868,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.7810000000172295,
+        "decisions": 0
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.23783643024391868,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.3439999999827705,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.23783643024391868,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.703000000037719,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.23783643024391868,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.561999999976251,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "073f67a5ccc4236f33fc",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.004224787450191223,
+    "risk_lower": 0.0,
+    "gap": 0.004224787450191223,
+    "elapsed": 28.361964499985334,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.0008815011430115996,
+        "upper": 0.13915571005493738,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.01600000000325963,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 5.2757471827674916e-05,
+        "upper": 0.006788809634399399,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.2650000000139698,
+        "decisions": 10
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.004224787450191223,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.813000000023749,
+        "decisions": 35
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.004224787450191223,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.704000000027008,
+        "decisions": 4
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.004224787450191223,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 15.53100000001723,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "0a5da0767b1d31d0bac9",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.020698425514312925,
+    "risk_lower": 0.0,
+    "gap": 0.020698425514312925,
+    "elapsed": 32.33034960000077,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.17682081680245657,
+        "upper": 11.034527314378053,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.01600000000325963,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0489623408641531,
+        "upper": 0.1477411768657901,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.202999999979511,
+        "decisions": 4
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.020698425514312925,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.937000000034459,
+        "decisions": 31
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.020698425514312925,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.671999999962281,
+        "decisions": 1
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.020698425514312925,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 8.26500000001397,
+        "decisions": 1
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.020698425514312925,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 11.202999999979511,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "0b2040f1ccc304bbcbaf",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.003987625173567992,
+    "risk_lower": 0.0,
+    "gap": 0.003987625173567992,
+    "elapsed": 36.024309600004926,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.019447488231145144,
+        "upper": 1.7576478488334093,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.01600000000325963,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0012739614367458596,
+        "upper": 0.011682571075607768,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.0929999999934807,
+        "decisions": 4
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.011682571075607768,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 7.577999999979511,
+        "decisions": 5
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.003987625173567992,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 11.28100000001723,
+        "decisions": 1
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.003987625173567992,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 16.03200000000652,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "20715df5412910483695",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.002156445626253307,
+    "risk_lower": 0.0,
+    "gap": 0.002156445626253307,
+    "elapsed": 35.620555499976035,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.001328127034875311,
+        "upper": 0.021394383787881676,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.03200000000651926,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0003769432081063447,
+        "upper": 0.005069150692398127,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.3280000000377186,
+        "decisions": 10
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.002156445626253307,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.796999999962281,
+        "decisions": 24
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.002156445626253307,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 15.40600000001723,
+        "decisions": 1
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.002156445626253307,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 13.01600000000326,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "24ce538fa94aa165d5a2",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.540514251635589,
+    "risk_lower": 0.0,
+    "gap": 0.540514251635589,
+    "elapsed": 27.490514100005385,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.05967549564323679,
+        "upper": 32.271145068389835,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0470000000204891,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.01529796520928275,
+        "upper": 5.281301735644902,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 3.797000000020489,
+        "decisions": 4
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.540514251635589,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.375,
+        "decisions": 4
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.540514251635589,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 8.35899999999674,
+        "decisions": 1
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.540514251635589,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 3.375,
+        "decisions": 8
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.540514251635589,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.514999999955762,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "2b2065614a94a0af3845",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.025442645636496255,
+    "risk_lower": 0.0,
+    "gap": 0.025442645636496255,
+    "elapsed": 29.540762599965092,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.09245906655212448,
+        "upper": 3.052813779054238,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.015000000013969839,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.013500031020095326,
+        "upper": 0.19411663810296925,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.7189999999827705,
+        "decisions": 4
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.025442645636496255,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.969000000040978,
+        "decisions": 48
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.025442645636496255,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.85899999999674,
+        "decisions": 7
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.025442645636496255,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 16.93699999997625,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "3c5312a0dc07cdabd338",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.006142358725770738,
+    "risk_lower": 0.0,
+    "gap": 0.006142358725770738,
+    "elapsed": 37.12604430003557,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.011166467643107959,
+        "upper": 0.017301238763739644,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.01600000000325963,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.002608925152520212,
+        "upper": 0.00832003198553557,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.8900000000139698,
+        "decisions": 10
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.006142358725770738,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.796999999962281,
+        "decisions": 49
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.006142358725770738,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.10899999999674,
+        "decisions": 7
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.006142358725770738,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 24.18800000002375,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "5630f408d5d563d022ba",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 2.1634952057636462e-31,
+    "risk_lower": 0.0,
+    "gap": 2.1634952057636462e-31,
+    "elapsed": 0.41443560004699975,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.06770821814811853,
+        "upper": 13.121448292803006,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.34399999998277053,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 2.1634952057636462e-31,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.062000000034458935,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "5e784a0c4c22cdaa2d43",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.03248450402325377,
+    "risk_lower": 0.0,
+    "gap": 0.03248450402325377,
+    "elapsed": 32.887989400012884,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.1019700805642654,
+        "upper": 0.3095067392259823,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0470000000204891,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.019022695894399484,
+        "upper": 0.11063310618362505,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 3.0,
+        "decisions": 10
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.03248450402325377,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 7.655999999959022,
+        "decisions": 5
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.03248450402325377,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.954000000027008,
+        "decisions": 1
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.03248450402325377,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 16.21799999999348,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "7385c9aca1501606b617",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.0066003037062972135,
+    "risk_lower": 0.0,
+    "gap": 0.0066003037062972135,
+    "elapsed": 26.463467800000217,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.011778378328610957,
+        "upper": 0.017856491897146994,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.01600000000325963,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.001573986240422882,
+        "upper": 0.017192512615631445,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.375,
+        "decisions": 10
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.0066003037062972135,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.8439999999827705,
+        "decisions": 36
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.0066003037062972135,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.687000000034459,
+        "decisions": 3
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.0066003037062972135,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 13.530999999959022,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "743073126fc4682f3d93",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.003319003594643312,
+    "risk_lower": 0.0,
+    "gap": 0.003319003594643312,
+    "elapsed": 30.45781499997247,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.0008231107636606315,
+        "upper": 0.06741204990002037,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.01600000000325963,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.00027459553632220294,
+        "upper": 0.014144230828673814,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.422000000020489,
+        "decisions": 10
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.003319003594643312,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.75,
+        "decisions": 33
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.003319003594643312,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.26600000000326,
+        "decisions": 1
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.003319003594643312,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 16.95299999997951,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "76cc6aa1772746c31c20",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.008973678367153083,
+    "risk_lower": 0.0,
+    "gap": 0.008973678367153083,
+    "elapsed": 24.207225899968762,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.01662955292707004,
+        "upper": 0.05704510229403368,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.4070000000065193,
+        "decisions": 7
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.008973678367153083,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.6560000000172295,
+        "decisions": 8
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.008973678367153083,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.311999999976251,
+        "decisions": 14
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.008973678367153083,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 10.78100000001723,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "7dc1a66067482006169e",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.06350728765922492,
+    "risk_lower": 0.0,
+    "gap": 0.06350728765922492,
+    "elapsed": 33.807024299982004,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.09500355762807794,
+        "upper": 0.10346994732053232,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.01600000000325963,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.04346338072162827,
+        "upper": 0.07792024243747075,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 3.062000000034459,
+        "decisions": 10
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.06350728765922492,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.875,
+        "decisions": 4
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.06350728765922492,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 11.577999999979511,
+        "decisions": 1
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.06350728765922492,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 13.26600000000326,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "94034de46ed25e9d579d",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 5.648586266810386e-32,
+    "risk_lower": 0.0,
+    "gap": 5.648586266810386e-32,
+    "elapsed": 1.1214141999953426,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.06860846158445832,
+        "upper": 1.1397118735038234,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.9839999999967404,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 5.648586266810386e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.125,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "967ceaac7be1dcb4944e",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 1.06939645416926e-33,
+    "risk_lower": 0.0,
+    "gap": 1.06939645416926e-33,
+    "elapsed": 0.378486699948553,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0001970343687787563,
+        "upper": 0.00031701272930775214,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.3279999999795109,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 1.06939645416926e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.0470000000204891,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "a386afe1d316b65573e0",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.02714347928158386,
+    "risk_lower": 0.0,
+    "gap": 0.02714347928158386,
+    "elapsed": 29.867176400031894,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.7366917299728837,
+        "upper": 19.304255521524855,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0639539034921966,
+        "upper": 9.317186284848017,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.7650000000139698,
+        "decisions": 4
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.02714347928158386,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.922000000020489,
+        "decisions": 49
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.02714347928158386,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.905999999959022,
+        "decisions": 7
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.02714347928158386,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 17.23399999999674,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "b095ea31d51d2add7e15",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.01162419370910779,
+    "risk_lower": 0.0,
+    "gap": 0.01162419370910779,
+    "elapsed": 35.87566850002622,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.002628201132905025,
+        "upper": 3.537878529382136,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0779999999795109,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0025500189339235932,
+        "upper": 0.2521427174638878,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 2.375,
+        "decisions": 4
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.01162419370910779,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 8.187000000034459,
+        "decisions": 5
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.01162419370910779,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 9.14100000000326,
+        "decisions": 1
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.01162419370910779,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 16.07799999997951,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "b34c3ae95e2881e32724",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 4.255448467553188e-33,
+    "risk_lower": 0.0,
+    "gap": 4.255448467553188e-33,
+    "elapsed": 10.340411400015,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.002556612037725435,
+        "upper": 0.021026574108917808,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.34299999999348074,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.01783847487259115,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.954000000027008,
+        "decisions": 9
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 4.255448467553188e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.39000000001396984,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 4.255448467553188e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 1.125,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 4.255448467553188e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 2.530999999959022,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "b3b397ee31cf5eefcfcd",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.00020715806894308763,
+    "risk_lower": 0.0,
+    "gap": 0.00020715806894308763,
+    "elapsed": 24.034301200008485,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0016822629148469637,
+        "upper": 0.004566761149539991,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.32800000003771856,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.004269389050610565,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.01600000000326,
+        "decisions": 8
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.00020715806894308763,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.655999999959022,
+        "decisions": 14
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.00020715806894308763,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 9.98499999998603,
+        "decisions": 1
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": null,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 0.9839999999967404,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "d6edf7a53a902b1df36a",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 7.341279421921536e-32,
+    "risk_lower": 0.0,
+    "gap": 7.341279421921536e-32,
+    "elapsed": 16.893865299993195,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.012047303245424641,
+        "upper": 3.808024297558578,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.32800000003771856,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.11815754531251055,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.921999999962281,
+        "decisions": 11
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 7.341279421921536e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.32800000003771856,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 7.341279421921536e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 3.139999999955762,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 7.341279421921536e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 7.172000000020489,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "d95fcaa3b5b58b57d3dd",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.010052088533829768,
+    "risk_lower": 0.0,
+    "gap": 0.010052088533829768,
+    "elapsed": 38.24843629996758,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.0021961824721766334,
+        "upper": 0.02078252148877945,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.01600000000325963,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0006678848642969042,
+        "upper": 0.02078252148877945,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.4380000000237487,
+        "decisions": 10
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.010052088533829768,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.64000000001397,
+        "decisions": 33
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.010052088533829768,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.671999999962281,
+        "decisions": 1
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.010052088533829768,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 25.45300000003772,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "e2a9c31d2cc5550a845f",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.003354110031221952,
+    "risk_lower": 0.0,
+    "gap": 0.003354110031221952,
+    "elapsed": 41.56714529998135,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.017106699867366508,
+        "upper": 0.5290394309072446,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.01600000000325963,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0029336960730891697,
+        "upper": 0.01848923459068082,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.8439999999827705,
+        "decisions": 10
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.003354110031221952,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.920999999972992,
+        "decisions": 48
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.003354110031221952,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.125,
+        "decisions": 7
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.003354110031221952,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 28.60899999999674,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "f6d4ae63f122971ce64d",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.0008262980387982437,
+    "risk_lower": 0.0,
+    "gap": 0.0008262980387982437,
+    "elapsed": 31.65294240001822,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.011296002182350226,
+        "upper": 0.41604991486003173,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.031000000017229468,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0005149744349057044,
+        "upper": 0.02565657464944564,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 2.6410000000032596,
+        "decisions": 10
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.0025139425620396556,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 7.4689999999827705,
+        "decisions": 5
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.0008262980387982437,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.0310000000172295,
+        "decisions": 1
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.0008262980387982437,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 16.46899999998277,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "fc772f97d05adcbabe1b",
+    "n": 100,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.0241332590778889,
+    "risk_lower": 0.0,
+    "gap": 0.0241332590778889,
+    "elapsed": 24.007545999949798,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.05721182801400043,
+        "upper": 0.6575516542326477,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.01924333288814014,
+        "upper": 0.0241332590778889,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.8910000000032596,
+        "decisions": 10
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.0241332590778889,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.9060000000172295,
+        "decisions": 31
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.0241332590778889,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 14.98399999999674,
+        "decisions": 1
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.0241332590778889,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 1.0940000000409782,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": null,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 1.0939999999827705,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "073f67a5ccc4236f33fc",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 1,
+    "best_primal_upper": 0.0036583401024685137,
+    "risk_lower": 0.0,
+    "gap": 0.0036583401024685137,
+    "elapsed": 24.113628599967342,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.0007738358966506171,
+        "upper": 0.1374140655251265,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.17099999997299165,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0,
+        "upper": 0.0076937619744729,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.813000000023749,
+        "decisions": 4
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.0036583401024685137,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.827999999979511,
+        "decisions": 4
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.0036583401024685137,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.5310000000172295,
+        "decisions": 1
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.0036583401024685137,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 8.76600000000326,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "0a5da0767b1d31d0bac9",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 1,
+    "best_primal_upper": 0.020360664017057963,
+    "risk_lower": 0.0,
+    "gap": 0.020360664017057963,
+    "elapsed": 30.534224000002723,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.18065678453111134,
+        "upper": 11.060065369554556,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.4529999999795109,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0,
+        "upper": 0.14410306823356384,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.860000000044238,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.020360664017057963,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.73399999999674,
+        "decisions": 3
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.020360664017057963,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.312999999965541,
+        "decisions": 1
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.020360664017057963,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 15.15600000001723,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "0b2040f1ccc304bbcbaf",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.003980687108209502,
+    "risk_lower": 0.0,
+    "gap": 0.003980687108209502,
+    "elapsed": 33.85294909996446,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.01796546341406691,
+        "upper": 1.760242464466737,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.125,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0011675480519476706,
+        "upper": 0.010474687445033722,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 3.5160000000032596,
+        "decisions": 4
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.010474687445033722,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.10899999999674,
+        "decisions": 4
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.003980687108209502,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 7.282000000006519,
+        "decisions": 1
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.003980687108209502,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 17.81199999997625,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "20715df5412910483695",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 1,
+    "best_primal_upper": 0.0021754273622505054,
+    "risk_lower": 0.0,
+    "gap": 0.0021754273622505054,
+    "elapsed": 31.516029899998102,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.0012658882913577781,
+        "upper": 0.020623838135001387,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.23499999998603016,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0,
+        "upper": 0.00510999724116476,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.76500000001397,
+        "decisions": 4
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.0021754273622505054,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.89100000000326,
+        "decisions": 4
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.0021754273622505054,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.625,
+        "decisions": 1
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.0021754273622505054,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 14.98399999999674,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "24ce538fa94aa165d5a2",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.535053183266224,
+    "risk_lower": 0.0,
+    "gap": 0.535053183266224,
+    "elapsed": 27.21316449996084,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.059275715610125346,
+        "upper": 32.733504237161995,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.15600000001722947,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.008287455044518872,
+        "upper": 5.310403346513027,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 4.8439999999827705,
+        "decisions": 4
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.535053183266224,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.953000000037719,
+        "decisions": 4
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.535053183266224,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.375,
+        "decisions": 1
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.535053183266224,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.530999999959022,
+        "decisions": 4
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.535053183266224,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 7.344000000040978,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "2b2065614a94a0af3845",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.0229439278538236,
+    "risk_lower": 0.0,
+    "gap": 0.0229439278538236,
+    "elapsed": 30.807866999995895,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.08782667320177122,
+        "upper": 3.0068153584261825,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.09399999998277053,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.01473474662356456,
+        "upper": 0.18220892654437768,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 2.7959999999729916,
+        "decisions": 4
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.0229439278538236,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.313000000023749,
+        "decisions": 4
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.0229439278538236,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.26600000000326,
+        "decisions": 2
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.0229439278538236,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 17.32799999997951,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "3c5312a0dc07cdabd338",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.007362163811282801,
+    "risk_lower": 0.0,
+    "gap": 0.007362163811282801,
+    "elapsed": 32.066978299990296,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.008912993971134243,
+        "upper": 0.014417340063278624,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.09399999998277053,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0030755150267030313,
+        "upper": 0.008453129529754985,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 4.26500000001397,
+        "decisions": 10
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.007362163811282801,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.9689999999827705,
+        "decisions": 4
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.007362163811282801,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.1560000000172295,
+        "decisions": 1
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.007362163811282801,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 17.54700000002049,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "5630f408d5d563d022ba",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 1.7624260522554609e-31,
+    "risk_lower": 0.0,
+    "gap": 1.7624260522554609e-31,
+    "elapsed": 1.2234216000069864,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.07416957508249811,
+        "upper": 12.442014098158564,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.7189999999827705,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 1.7624260522554609e-31,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.5,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "5e784a0c4c22cdaa2d43",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.0279395319022933,
+    "risk_lower": 0.0,
+    "gap": 0.0279395319022933,
+    "elapsed": 31.65216210001381,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.08857268140517677,
+        "upper": 0.2967154139357073,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0940000000409782,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.01642473672257019,
+        "upper": 0.09626332431334712,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 4.60999999998603,
+        "decisions": 10
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.0279395319022933,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.842999999993481,
+        "decisions": 4
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.0279395319022933,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.98499999998603,
+        "decisions": 1
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.0279395319022933,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 17.10899999999674,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "7385c9aca1501606b617",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 1,
+    "best_primal_upper": 0.007348824200747802,
+    "risk_lower": 0.0,
+    "gap": 0.007348824200747802,
+    "elapsed": 30.057847500022035,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.013761426484113359,
+        "upper": 0.017970870094064315,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.1559999999590218,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0,
+        "upper": 0.017970870094064315,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.7810000000172295,
+        "decisions": 5
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.007348824200747802,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.89100000000326,
+        "decisions": 4
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.007348824200747802,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.48399999999674,
+        "decisions": 1
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.007348824200747802,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 13.71899999998277,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "743073126fc4682f3d93",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 1,
+    "best_primal_upper": 0.002851543336412167,
+    "risk_lower": 0.0,
+    "gap": 0.002851543336412167,
+    "elapsed": 31.42606639995938,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.0007412881029587572,
+        "upper": 0.06807821521824671,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.20300000003771856,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0,
+        "upper": 0.014082498555071094,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.811999999976251,
+        "decisions": 4
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.002851543336412167,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.01600000000326,
+        "decisions": 4
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.002851543336412167,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.6560000000172295,
+        "decisions": 1
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.002851543336412167,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 14.71899999998277,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "76cc6aa1772746c31c20",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.007860804835397507,
+    "risk_lower": 0.0,
+    "gap": 0.007860804835397507,
+    "elapsed": 24.348623999976553,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.014069987849193078,
+        "upper": 0.05603462684220173,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 2.8910000000032596,
+        "decisions": 7
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.007860804835397507,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.296999999962281,
+        "decisions": 4
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.007860804835397507,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.2810000000172295,
+        "decisions": 3
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.007860804835397507,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 10.875,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "7dc1a66067482006169e",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 1,
+    "best_primal_upper": 0.06623124959001622,
+    "risk_lower": 0.0,
+    "gap": 0.06623124959001622,
+    "elapsed": 29.91200850001769,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.100875211321176,
+        "upper": 0.11518412422523071,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.17099999997299165,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0,
+        "upper": 0.08475269969447378,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.782000000006519,
+        "decisions": 4
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.06623124959001622,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.76500000001397,
+        "decisions": 4
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.06623124959001622,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.48499999998603,
+        "decisions": 1
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.06623124959001622,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 14.688000000023749,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "94034de46ed25e9d579d",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 5.783421618279702e-32,
+    "risk_lower": 0.0,
+    "gap": 5.783421618279702e-32,
+    "elapsed": 1.2198382000206038,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.01600000000325963,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.050264207403853706,
+        "upper": 1.1083374166808952,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.8900000000139698,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 5.783421618279702e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.31299999996554106,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "967ceaac7be1dcb4944e",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 1.0986090113890152e-33,
+    "risk_lower": 0.0,
+    "gap": 1.0986090113890152e-33,
+    "elapsed": 1.9846687000244856,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.061999999976251274,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.00019752691260674205,
+        "upper": 0.0003337057339432117,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.9070000000065193,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 1.0986090113890152e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 1.0,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "a386afe1d316b65573e0",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.02449892179244234,
+    "risk_lower": 0.0,
+    "gap": 0.02449892179244234,
+    "elapsed": 31.63475559995277,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.6384256812496513,
+        "upper": 19.040566352886806,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.07800000003771856,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.06496230851160305,
+        "upper": 9.108844790111036,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 2.780999999959022,
+        "decisions": 4
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.02449892179244234,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.328000000037719,
+        "decisions": 4
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.02449892179244234,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.26600000000326,
+        "decisions": 2
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.02449892179244234,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 18.155999999959022,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "b095ea31d51d2add7e15",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.013989890434228248,
+    "risk_lower": 0.0,
+    "gap": 0.013989890434228248,
+    "elapsed": 30.77178469998762,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.002796253800973894,
+        "upper": 3.427676786358744,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.10899999999674037,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0026694191463622926,
+        "upper": 0.23217713792441244,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 3.547000000020489,
+        "decisions": 4
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.013989890434228248,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.202999999979511,
+        "decisions": 4
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.013989890434228248,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.047000000020489,
+        "decisions": 3
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.013989890434228248,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 16.85999999998603,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "b34c3ae95e2881e32724",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 6.132561251326104e-33,
+    "risk_lower": 0.0,
+    "gap": 6.132561251326104e-33,
+    "elapsed": 12.5690375000122,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.03200000000651926,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0024137166843937207,
+        "upper": 0.019878964215960394,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 2.577999999979511,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.017673261302352306,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.4060000000172295,
+        "decisions": 4
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 6.132561251326104e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 1.0310000000172295,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 6.132561251326104e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 1.1559999999590218,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 6.132561251326104e-33,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 2.360000000044238,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "b3b397ee31cf5eefcfcd",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.00021840330290567425,
+    "risk_lower": 0.0,
+    "gap": 0.00021840330290567425,
+    "elapsed": 23.991641800035723,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.001585784214167729,
+        "upper": 0.0047478896771061905,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.0149999999557622,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.004472928037810126,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.844000000040978,
+        "decisions": 4
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.00021840330290567425,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.75,
+        "decisions": 3
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.00021840330290567425,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 10.76600000000326,
+        "decisions": 1
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": null,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 0.6089999999967404,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "d6edf7a53a902b1df36a",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 7.983679053033197e-32,
+    "risk_lower": 0.0,
+    "gap": 7.983679053033197e-32,
+    "elapsed": 12.035185100045055,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.01600000000325963,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.012461886161876792,
+        "upper": 3.818080596867806,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.9530000000377186,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.11627107754068891,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.764999999955762,
+        "decisions": 4
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 7.983679053033197e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 0.7970000000204891,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 7.983679053033197e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 1.5630000000237487,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 7.983679053033197e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 2.9369999999762513,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "d95fcaa3b5b58b57d3dd",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 1,
+    "best_primal_upper": 0.010644623339011791,
+    "risk_lower": 0.0,
+    "gap": 0.010644623339011791,
+    "elapsed": 30.068017999990843,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.0021732068581195897,
+        "upper": 0.019391113250281984,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.1559999999590218,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0,
+        "upper": 0.019391113250281984,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.813000000023749,
+        "decisions": 4
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.010644623339011791,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.797000000020489,
+        "decisions": 4
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.010644623339011791,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.311999999976251,
+        "decisions": 1
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.010644623339011791,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 13.98499999998603,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "e2a9c31d2cc5550a845f",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.003233051381812429,
+    "risk_lower": 0.0,
+    "gap": 0.003233051381812429,
+    "elapsed": 32.16956849995768,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.016560569034178196,
+        "upper": 0.5289808510481241,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.125,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0025319735478305815,
+        "upper": 0.018670704181212715,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 4.60999999998603,
+        "decisions": 10
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.003233051381812429,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.842999999993481,
+        "decisions": 4
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.003233051381812429,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.25,
+        "decisions": 1
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.003233051381812429,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 17.32900000002701,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "f6d4ae63f122971ce64d",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.000925516115456991,
+    "risk_lower": 0.0,
+    "gap": 0.000925516115456991,
+    "elapsed": 32.326987400010694,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.010706999213142228,
+        "upper": 0.411361253803107,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.125,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0004800768167726674,
+        "upper": 0.025287881275548287,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 4.389999999955762,
+        "decisions": 10
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.002405970797559807,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.922000000020489,
+        "decisions": 4
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.000925516115456991,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.313000000023749,
+        "decisions": 1
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.000925516115456991,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 17.57799999997951,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "fc772f97d05adcbabe1b",
+    "n": 1000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.0250131770252556,
+    "risk_lower": 0.0,
+    "gap": 0.0250131770252556,
+    "elapsed": 31.723887700005434,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.0487137522512176,
+        "upper": 0.6605127720179682,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.125,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.01813168730556457,
+        "upper": 0.0250131770252556,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 4.73399999999674,
+        "decisions": 10
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.0250131770252556,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.85899999999674,
+        "decisions": 4
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.0250131770252556,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.76600000000326,
+        "decisions": 3
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.0250131770252556,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 17.23399999999674,
+        "decisions": 1
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "073f67a5ccc4236f33fc",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 1,
+    "best_primal_upper": 0.004497155097547088,
+    "risk_lower": 0.0,
+    "gap": 0.004497155097547088,
+    "elapsed": 25.757003200007603,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.000773770139487656,
+        "upper": 0.13802296518017798,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 2.0,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0,
+        "upper": 0.011632151730382052,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.547000000020489,
+        "decisions": 0
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.007742858737860707,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.98399999999674,
+        "decisions": 0
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.004497155097547088,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.23399999999674,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.004497155097547088,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.827999999979511,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.004497155097547088,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.079000000027008,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "0a5da0767b1d31d0bac9",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 1,
+    "best_primal_upper": 0.02065260261424518,
+    "risk_lower": 0.0,
+    "gap": 0.02065260261424518,
+    "elapsed": 24.37379119999241,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.17892368667494768,
+        "upper": 11.353713688176187,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.625,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0,
+        "upper": 0.14347633594691933,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.51600000000326,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.02065260261424518,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.639999999955762,
+        "decisions": 0
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.02065260261424518,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.735000000044238,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.02065260261424518,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 3.9689999999827705,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.02065260261424518,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 3.827999999979511,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "0b2040f1ccc304bbcbaf",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 1,
+    "best_primal_upper": 0.010799388811370972,
+    "risk_lower": 0.0,
+    "gap": 0.010799388811370972,
+    "elapsed": 24.317436300043482,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.01850185246040047,
+        "upper": 1.7553044957216253,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.0939999999827705,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0,
+        "upper": 0.010799388811370972,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.578000000037719,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.010799388811370972,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.577999999979511,
+        "decisions": 3
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.010799388811370972,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.14100000000326,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.010799388811370972,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 3.9839999999967404,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.010799388811370972,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 3.8910000000032596,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "20715df5412910483695",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 1,
+    "best_primal_upper": 0.004533761373683276,
+    "risk_lower": 0.0,
+    "gap": 0.004533761373683276,
+    "elapsed": 24.93422759999521,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.001295160342248321,
+        "upper": 0.020180922345615193,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.9380000000237487,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0,
+        "upper": 0.005207057407752345,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.64000000001397,
+        "decisions": 0
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.004533761373683276,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.405999999959022,
+        "decisions": 0
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.004533761373683276,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.704000000027008,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.004533761373683276,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 2.7179999999934807,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.004533761373683276,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 2.4689999999827705,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "24ce538fa94aa165d5a2",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 1,
+    "best_primal_upper": 0.5386528430584073,
+    "risk_lower": 0.0,
+    "gap": 0.5386528430584073,
+    "elapsed": 24.673775700037368,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.0598758680955472,
+        "upper": 32.53973677628537,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.5940000000409782,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0,
+        "upper": 5.295404323273041,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.51600000000326,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.5498923594398678,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.655999999959022,
+        "decisions": 0
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.5386528430584073,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.01600000000326,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.5386528430584073,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.812000000034459,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.5386528430584073,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 2.9689999999827705,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "2b2065614a94a0af3845",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 1,
+    "best_primal_upper": 0.07107863090158746,
+    "risk_lower": 0.0,
+    "gap": 0.07107863090158746,
+    "elapsed": 24.002575399994384,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.08728571871710877,
+        "upper": 3.0241115592738406,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.1099999999860302,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0,
+        "upper": 0.18545878003087118,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.578000000037719,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.07107863090158746,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.202999999979511,
+        "decisions": 0
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.07107863090158746,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.952999999979511,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.07107863090158746,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.953000000037719,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": null,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 2.1089999999967404,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "3c5312a0dc07cdabd338",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 1,
+    "best_primal_upper": 0.007296542736054731,
+    "risk_lower": 0.0,
+    "gap": 0.007296542736054731,
+    "elapsed": 26.442182199971285,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.008509528577573923,
+        "upper": 0.014699391362958746,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.0469999999622814,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0,
+        "upper": 0.008097069558895007,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.592999999993481,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.007296542736054731,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.438000000023749,
+        "decisions": 0
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.007296542736054731,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.5310000000172295,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.007296542736054731,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.155999999959022,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.007296542736054731,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.579000000027008,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "5630f408d5d563d022ba",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 1.765332841881944e-31,
+    "risk_lower": 0.0,
+    "gap": 1.765332841881944e-31,
+    "elapsed": 9.760386500041932,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0940000000409782,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.031880262742044856,
+        "upper": 12.43986623624205,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 4.780999999959022,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 1.765332841881944e-31,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 4.797000000020489,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "5e784a0c4c22cdaa2d43",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 1,
+    "best_primal_upper": 0.10368131729460885,
+    "risk_lower": 0.0,
+    "gap": 0.10368131729460885,
+    "elapsed": 24.600457300024573,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.0940341483164513,
+        "upper": 0.31903388946825945,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.125,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0,
+        "upper": 0.10513653767229275,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.10899999999674,
+        "decisions": 0
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.10368131729460885,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.89100000000326,
+        "decisions": 0
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.10368131729460885,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.280999999959022,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.10368131729460885,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.5310000000172295,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.10368131729460885,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 3.60999999998603,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "7385c9aca1501606b617",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 1,
+    "best_primal_upper": 0.018255844403171944,
+    "risk_lower": 0.0,
+    "gap": 0.018255844403171944,
+    "elapsed": 24.786132099980023,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.014151355054793646,
+        "upper": 0.018255844403171944,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 2.0320000000065193,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0,
+        "upper": 0.018255844403171944,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.39000000001397,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.018255844403171944,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.407000000006519,
+        "decisions": 0
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.018255844403171944,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 3.89000000001397,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.018255844403171944,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 3.952999999979511,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.018255844403171944,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.047000000020489,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "743073126fc4682f3d93",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 1,
+    "best_primal_upper": 0.005479335841241776,
+    "risk_lower": 0.0,
+    "gap": 0.005479335841241776,
+    "elapsed": 25.651093600026798,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.0007512165472723556,
+        "upper": 0.06730058089365537,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.9839999999967404,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0,
+        "upper": 0.013980419396393837,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.438000000023749,
+        "decisions": 0
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.005479335841241776,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.672000000020489,
+        "decisions": 0
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.005479335841241776,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.9689999999827705,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.005479335841241776,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.920999999972992,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.005479335841241776,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 2.610000000044238,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "76cc6aa1772746c31c20",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 1,
+    "best_primal_upper": 0.01674863088729272,
+    "risk_lower": 0.0,
+    "gap": 0.01674863088729272,
+    "elapsed": 23.99046639999142,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.14100000000325963,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 2.953293828024421e-33,
+        "upper": 0.05610223479806274,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.7810000000172295,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.01674863088729272,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.577999999979511,
+        "decisions": 0
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.01674863088729272,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.9060000000172295,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.01674863088729272,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 3.10999999998603,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": null,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 2.437000000034459,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "7dc1a66067482006169e",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 1,
+    "best_primal_upper": 0.0807873527599604,
+    "risk_lower": 0.0,
+    "gap": 0.0807873527599604,
+    "elapsed": 24.99507799994899,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.10328367659967573,
+        "upper": 0.1135360064827119,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.6559999999590218,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0,
+        "upper": 0.08296822051789494,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.51600000000326,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.0807873527599604,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.312000000034459,
+        "decisions": 0
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.0807873527599604,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.8439999999827705,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.0807873527599604,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.4689999999827705,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.0807873527599604,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.14000000001397,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "94034de46ed25e9d579d",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "certified",
+    "minimum_depth": 2,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 5.913684889663377e-32,
+    "risk_lower": 0.0,
+    "gap": 5.913684889663377e-32,
+    "elapsed": 8.061304499977268,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.0940000000409782,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.021157710719040608,
+        "upper": 1.1362374112102531,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 4.780999999959022,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 5.913684889663377e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 3.094000000040978,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "967ceaac7be1dcb4944e",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.0003077991523968157,
+    "risk_lower": 0.0,
+    "gap": 0.0003077991523968157,
+    "elapsed": 24.58165360003477,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.09299999999348074,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 7.884969018487559e-05,
+        "upper": 0.0003077991523968157,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 4.782000000006519,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.0003077991523968157,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.73399999999674,
+        "decisions": 0
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.0003077991523968157,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.625,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.0003077991523968157,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.311999999976251,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.0003077991523968157,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 3.985000000044238,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "a386afe1d316b65573e0",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 1,
+    "best_primal_upper": 0.9579335224845273,
+    "risk_lower": 0.0,
+    "gap": 0.9579335224845273,
+    "elapsed": 24.000001800013706,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.6205091744161833,
+        "upper": 19.22484422380058,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.077999999979511,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0,
+        "upper": 9.198079668366422,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.579000000027008,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 1.152549719972778,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.14000000001397,
+        "decisions": 0
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.9579335224845273,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.421999999962281,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.9579335224845273,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 3.9380000000237487,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": null,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 1.75,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "b095ea31d51d2add7e15",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 1,
+    "best_primal_upper": 0.08320453849105652,
+    "risk_lower": 0.0,
+    "gap": 0.08320453849105652,
+    "elapsed": 24.002039100043476,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.002598909160816322,
+        "upper": 3.4622127818461683,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.0939999999827705,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0,
+        "upper": 0.23739599818084836,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.592999999993481,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.08320453849105652,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.469000000040978,
+        "decisions": 0
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.08320453849105652,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.2189999999827705,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.08320453849105652,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.577999999979511,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": null,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 2.0160000000032596,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "b34c3ae95e2881e32724",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.0189638226173695,
+    "risk_lower": 0.0,
+    "gap": 0.0189638226173695,
+    "elapsed": 24.6101208999753,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.10899999999674037,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0009927709868773433,
+        "upper": 0.0189638226173695,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 4.780999999959022,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.0189638226173695,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.704000000027008,
+        "decisions": 0
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.0189638226173695,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.795999999972992,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.0189638226173695,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 3.797000000020489,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.0189638226173695,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.375,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "b3b397ee31cf5eefcfcd",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 0.0046894774572590085,
+    "risk_lower": 0.0,
+    "gap": 0.0046894774572590085,
+    "elapsed": 23.99228549998952,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.10899999999674037,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0006829150831685233,
+        "upper": 0.0046894774572590085,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 4.797000000020489,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.0046894774572590085,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.5,
+        "decisions": 0
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.0046894774572590085,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.85999999998603,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.0046894774572590085,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.295999999972992,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": null,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 2.3910000000032596,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "d6edf7a53a902b1df36a",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 2,
+    "best_primal_upper": 7.819657539935247e-32,
+    "risk_lower": 0.0,
+    "gap": 7.819657539935247e-32,
+    "elapsed": 25.944425499998033,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": null,
+        "upper": null,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 0.10899999999674037,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.005085991390707242,
+        "upper": 3.8122028476633463,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 4.782000000006519,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.1174614328039854,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.203000000037719,
+        "decisions": 0
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 7.819657539935247e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 6.311999999976251,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 7.819657539935247e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 4.313000000023749,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 7.819657539935247e-32,
+        "excluded": false,
+        "certified_upper": true,
+        "elapsed": 5.171999999962281,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "d95fcaa3b5b58b57d3dd",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 1,
+    "best_primal_upper": 0.019193670901407153,
+    "risk_lower": 0.0,
+    "gap": 0.019193670901407153,
+    "elapsed": 24.862395900010597,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.002125641872279187,
+        "upper": 0.019193670901407153,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.625,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0,
+        "upper": 0.019193670901407153,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.5,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.019193670901407153,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.39000000001397,
+        "decisions": 0
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.019193670901407153,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 3.952999999979511,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.019193670901407153,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.079000000027008,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.019193670901407153,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.26500000001397,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "e2a9c31d2cc5550a845f",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 1,
+    "best_primal_upper": 0.003107740192573978,
+    "risk_lower": 0.0,
+    "gap": 0.003107740192573978,
+    "elapsed": 23.996815200021956,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.016247198504729395,
+        "upper": 0.5295634037344297,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.0309999999590218,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0,
+        "upper": 0.018259448097758608,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.594000000040978,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.003107740192573978,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.577999999979511,
+        "decisions": 2
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.003107740192573978,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.9689999999827705,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.003107740192573978,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.937000000034459,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": null,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 2.7969999999622814,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "f6d4ae63f122971ce64d",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 1,
+    "best_primal_upper": 0.0008848896024344271,
+    "risk_lower": 0.0,
+    "gap": 0.0008848896024344271,
+    "elapsed": 24.22157310001785,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.011047924647252957,
+        "upper": 0.4108061092108952,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.0929999999934807,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0,
+        "upper": 0.026366470669005444,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.577999999979511,
+        "decisions": 1
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.0025583964829737128,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.5,
+        "decisions": 0
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.0008848896024344271,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.922000000020489,
+        "decisions": 0
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.0008848896024344271,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 3.5,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.0008848896024344271,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 3.5619999999762513,
+        "decisions": 0
+      }
+    ]
+  },
+  {
+    "cohort": "blind",
+    "family": "fc772f97d05adcbabe1b",
+    "n": 10000,
+    "seed": 42,
+    "method": "Envelope-NoMaster",
+    "status": "open",
+    "minimum_depth": null,
+    "certified_excluded_depths": 1,
+    "best_primal_upper": 0.02507940147233063,
+    "risk_lower": 0.0,
+    "gap": 0.02507940147233063,
+    "elapsed": 24.480070999998134,
+    "replay_valid": true,
+    "per_depth": [
+      {
+        "depth": 0,
+        "lower": 0.04726655411820788,
+        "upper": 0.6651426728990015,
+        "excluded": true,
+        "certified_upper": false,
+        "elapsed": 1.0940000000409782,
+        "decisions": 1
+      },
+      {
+        "depth": 1,
+        "lower": 0.0,
+        "upper": 0.02507940147233063,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 5.296999999962281,
+        "decisions": 0
+      },
+      {
+        "depth": 2,
+        "lower": 0.0,
+        "upper": 0.02507940147233063,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 4.422000000020489,
+        "decisions": 3
+      },
+      {
+        "depth": 3,
+        "lower": 0.0,
+        "upper": 0.02507940147233063,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 6.76500000001397,
+        "decisions": 1
+      },
+      {
+        "depth": 4,
+        "lower": 0.0,
+        "upper": 0.02507940147233063,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 3.25,
+        "decisions": 0
+      },
+      {
+        "depth": 5,
+        "lower": 0.0,
+        "upper": 0.02507940147233063,
+        "excluded": false,
+        "certified_upper": false,
+        "elapsed": 3.5939999999827705,
+        "decisions": 0
+      }
+    ]
+  }
+]

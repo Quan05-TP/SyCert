@@ -1,0 +1,152 @@
+[
+  {
+    "cohort": "public",
+    "n": 100,
+    "method": "Envelope-NoMaster",
+    "runs": 16,
+    "status_counts": {
+      "certified": 11,
+      "open": 5
+    },
+    "certified_excluded_depths": {
+      "mean": 2.1875
+    },
+    "best_primal_upper": {
+      "observed": 16,
+      "mean": 0.10736415901943291
+    },
+    "gap": {
+      "observed": 16,
+      "mean": 0.10736415901943291
+    },
+    "elapsed": {
+      "mean": 8.51451858749715
+    },
+    "valid_replays": 16
+  },
+  {
+    "cohort": "public",
+    "n": 1000,
+    "method": "Envelope-NoMaster",
+    "runs": 16,
+    "status_counts": {
+      "certified": 10,
+      "open": 6
+    },
+    "certified_excluded_depths": {
+      "mean": 2.0
+    },
+    "best_primal_upper": {
+      "observed": 16,
+      "mean": 0.11455232961436505
+    },
+    "gap": {
+      "observed": 16,
+      "mean": 0.11455232961436505
+    },
+    "elapsed": {
+      "mean": 9.036382837504789
+    },
+    "valid_replays": 16
+  },
+  {
+    "cohort": "public",
+    "n": 10000,
+    "method": "Envelope-NoMaster",
+    "runs": 16,
+    "status_counts": {
+      "certified": 7,
+      "open": 9
+    },
+    "certified_excluded_depths": {
+      "mean": 1.9375
+    },
+    "best_primal_upper": {
+      "observed": 16,
+      "mean": 0.285260961998478
+    },
+    "gap": {
+      "observed": 16,
+      "mean": 0.285260961998478
+    },
+    "elapsed": {
+      "mean": 17.404845143759303
+    },
+    "valid_replays": 16
+  },
+  {
+    "cohort": "blind",
+    "n": 100,
+    "method": "Envelope-NoMaster",
+    "runs": 24,
+    "status_counts": {
+      "certified": 3,
+      "open": 21
+    },
+    "certified_excluded_depths": {
+      "mean": 2.0
+    },
+    "best_primal_upper": {
+      "observed": 24,
+      "mean": 0.0331413293272553
+    },
+    "gap": {
+      "observed": 24,
+      "mean": 0.0331413293272553
+    },
+    "elapsed": {
+      "mean": 26.196660495828837
+    },
+    "valid_replays": 24
+  },
+  {
+    "cohort": "blind",
+    "n": 1000,
+    "method": "Envelope-NoMaster",
+    "runs": 24,
+    "status_counts": {
+      "certified": 3,
+      "open": 21
+    },
+    "certified_excluded_depths": {
+      "mean": 1.7083333333333333
+    },
+    "best_primal_upper": {
+      "observed": 24,
+      "mean": 0.03276208044905404
+    },
+    "gap": {
+      "observed": 24,
+      "mean": 0.03276208044905404
+    },
+    "elapsed": {
+      "mean": 24.967514362496633
+    },
+    "valid_replays": 24
+  },
+  {
+    "cohort": "blind",
+    "n": 10000,
+    "method": "Envelope-NoMaster",
+    "runs": 24,
+    "status_counts": {
+      "certified": 2,
+      "open": 22
+    },
+    "certified_excluded_depths": {
+      "mean": 1.25
+    },
+    "best_primal_upper": {
+      "observed": 24,
+      "mean": 0.08315951117293864
+    },
+    "gap": {
+      "observed": 24,
+      "mean": 0.08315951117293864
+    },
+    "elapsed": {
+      "mean": 23.376553816672338
+    },
+    "valid_replays": 24
+  }
+]

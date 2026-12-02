@@ -1,15 +1,58 @@
-\documentclass[11pt]{article}
+% !TEX program = xelatex
+\documentclass[11pt,letterpaper]{article}
 
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=1in,headheight=14pt,headsep=12pt]{geometry}
+\usepackage{fontspec}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[math-style=ISO,bold-style=ISO]{unicode-math}
+\setmainfont{Times New Roman}
+\setmathfont{TeX Gyre Termes Math}
+\setmonofont[Scale=0.86]{Consolas}
+
+\usepackage{setspace}
+\setstretch{1.16}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 \usepackage[round,authoryear]{natbib}
-\usepackage{microtype}
 \usepackage{xcolor}
-\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage[colorlinks=true,linkcolor=jocnavy,citecolor=jocnavy,urlcolor=jocnavy]{hyperref}
+
+% INFORMS JoC restrained academic palette
+\definecolor{jocnavy}{HTML}{1B365D}
+\definecolor{jocteal}{HTML}{146B5E}
+\definecolor{jocslate}{HTML}{4A5D73}
+\definecolor{jocice}{HTML}{F3F6FA}
+\definecolor{joctealbg}{HTML}{EEF7F5}
+\definecolor{jocgraybg}{HTML}{F7F8FA}
+
+% INFORMS-style section formatting
+\titleformat{\section}{\large\bfseries\color{black}}{\thesection.}{0.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{black}}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{11pt plus 2pt minus 2pt}{4pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 1.5pt minus 1.5pt}{3pt plus 1pt}
+
+% INFORMS-style running headers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape SyCert: Certified Global Risk Bounds for Typed Symbolic Regression}
+\fancyhead[R]{\footnotesize\itshape Submitted to INFORMS Journal on Computing}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{firstpage}{
+  \fancyhf{}
+  \fancyhead[L]{\footnotesize\itshape Manuscript Submitted to INFORMS Journal on Computing}
+  \fancyhead[R]{\footnotesize\itshape Double-Blind Review Copy}
+  \fancyfoot[C]{\footnotesize\thepage}
+  \renewcommand{\headrulewidth}{0.4pt}
+}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -40,100 +83,101 @@
 \DeclareMathOperator{\conv}{conv}
 \DeclareMathOperator{\dom}{dom}
 
-\title{\textbf{Certifying Minimum Depth in Symbolic Regression with Typed Decomposition and Cross-Sample Loss Bounds}}
-
-\author{
-  Anonymous Authors\\
-  \small Manuscript Submitted to \emph{INFORMS Journal on Computing}
-}
-\date{}
-
 \begin{document}
-\maketitle
+\thispagestyle{firstpage}
 
+\begin{center}
+  {\Large\bfseries Certified Global Risk Bounds and Minimum-Depth Proofs\\[3pt]
+  for Typed Symbolic Regression}\\[10pt]
+  {\normalsize Anonymous Authors}\\[3pt]
+  {\small\itshape Manuscript Submitted to INFORMS Journal on Computing}
+\end{center}
+
+\vspace{2pt}
+\noindent\rule{\textwidth}{0.6pt}
+\vspace{-4pt}
 \begin{abstract}
-We derive verifiable lower bounds on the empirical risk of entire families of dimensionally admissible symbolic expressions and implement them in an exact branch-and-certify framework named \SyCert{}. A rational-unit typed preorder interval hypergraph characterizes the discrete grammar convex hull under an active-node budget $B$ and an adaptive depth limit $D$, removing fractional dimensional relaxations while keeping the discrete master size independent of sample size $N$. Recursive prediction-subspace outer-envelopes link partially specified trees to cross-sample risk lower bounds and logic-based Benders cuts across squared, $\ell_1$, quantile, Huber, relative, squared log-residual, and variance-floored BIC objectives. An anytime search emits compact JSON certificates verified offline by an independent rational-interval checker without invoking any optimization solver. We also formalize a verifiable policy interface (\SyCertPD{}) that allows a local language model to select branching actions and trigger grammar-filtered synthesis after certified depth exclusions while preserving policy-independent soundness. On 10{,}000 observations of the thermodynamic work relation $E\log(V/W)$, \SyCert{} certifies minimum depth equal to $3$ ($L_{\le 2}=9.074\times 10^{-4}>10^{-8}$, $U_3=2.468\times 10^{-32}$) across 28 replayed leaves. At $N=10{,}000$, automated search certifies minimum depth on $8/16$ public transcendental benchmarks and $2/24$ frozen anonymous families, versus $4/16$ and $2/24$ without Benders cuts. On the 24 anonymous families under a common 15\,s incumbent horizon with a local 7B language model, proof-triggered synthesis improves training upper bounds on $9$ families with $0$ losses ($p=0.0039$) and held-out clean MSE on $8$ families with $1$ loss ($p=0.0391$) relative to an untriggered counterpart, while maintaining $100\%$ physical admissibility compared with $6.2\%$ on physical-unit families for an unconstrained primal language-model baseline.
+\noindent Given observational data, a dimensionally typed operator grammar, and explicit limits on expression size $B$ and tree depth $d$, how well can any admissible symbolic expression fit the data? Heuristic and generative symbolic regression methods produce candidate formulas that establish only upper bounds on the attainable empirical risk $F^\star(B,d)$. We develop \SyCert{}, an exact branch-and-certify framework that computes independently replayable global lower bounds $L(B,d) \le F^\star(B,d)$ for entire classes of dimensionally consistent expressions with shared real parameters. First, a rational-unit preorder interval hypergraph characterizes the exact convex hull of valid syntax derivations with discrete master size independent of sample size $N$, removing fractional big-$M$ dimensional relaxations. Second, recursive prediction-subspace outer-envelopes preserve cross-sample parameter coupling on partially specified trees and yield verified dual lower bounds and logic-based Benders cuts across squared, $\ell_1$, quantile, Huber, relative, squared log-residual, and variance-floored BIC objectives. Third, an anytime search emits compact JSON certificates replayed offline over exact rational and outward-rounded 110-bit interval arithmetic without invoking any numerical optimization solver. When a shallower class satisfies $L(B,d-1) > \tau$ and a depth-$d$ witness satisfies $U(B,d) \le \tau$, the two certificates determine the minimum feasible depth $d^\star(\tau)=d$. On $N=10{,}000$ observations of the thermodynamic work law $E\log(V/W)$ with a supplied depth-3 witness, \SyCert{} certifies $L(13,2) = 9.074\times 10^{-4} > 10^{-8}$ and $U(13,3) \le 2.469\times 10^{-32}$ across 28 offline-replayed proof leaves. Across 480 full-sample solves up to $N=10{,}000$, an isolation ablation confirms that partial-tree outer-envelope proofs drive the primary certification gain ($7/16$ public benchmarks certified at $N=10{,}000$ without a SCIP master, versus $4/16$ for hull-only search and $8/16$ with master Benders cuts), while deeper parameterized blind families remain largely open ($2/24$ closed) with $100\%$ certified shallow exclusion at depth $0$. We also evaluate a verifiable plug-in interface (\SyCertPD{}) allowing a local 7B language model to propose grammar-filtered primal candidates after verified depth exclusions without compromising dual soundness.
 \end{abstract}
+\vspace{2pt}
+\noindent\textbf{Keywords:} symbolic regression; mixed-integer nonlinear programming; logic-based Benders decomposition; dimensional analysis; exact proof certificates; verifiable search policies.
 
-\noindent\textbf{Keywords:} symbolic regression; mixed-integer nonlinear programming; logic-based Benders decomposition; dimensional analysis; proof certificates; verifiable language-guided optimization.
+\vspace{2pt}
+\noindent\rule{\textwidth}{0.6pt}
+
+\vspace{4pt}
 
 % ==============================================================================
 \section{Introduction}
 \label{sec:intro}
 % ==============================================================================
 
-Given observational pairs $\{(x_i, y_i)\}_{i=1}^{N} \subset \R^p \times \R$ and a set of mathematical operators, symbolic regression seeks a concise closed-form expression $f(x;\theta)$ that explains the response. Evolutionary algorithms \citep{cranmer2023interpretable}, recursive physics-guided decomposition \citep{udrescu2020ai}, and language-model formula generators \citep{shojaee2025llmsr,yao2026symboliclm} find accurate candidate expressions on standard benchmarks \citep{lacava2021contemporary,matsubara2024rethinking}. None of these methods answers the complementary lower-bound question: \emph{can one prove that no admissible expression of depth strictly less than $D$ attains empirical risk at most $\tau$ over all $N$ observations?}
+Given observational pairs $\{(x_i, y_i)\}_{i=1}^{N} \subset \R^p \times \R$, a dimensionally typed operator grammar $\cG$, and explicit limits on active node count $B$ and tree depth $d$, \emph{how well can any admissible symbolic expression fit the observed data?} Any fitted formula $f_T(x;\theta)$ produced by genetic programming \citep{cranmer2023interpretable}, physics-guided decomposition \citep{udrescu2020ai}, or language-model synthesis \citep{shojaee2025llmsr,yao2026symboliclm} supplies an \emph{upper bound} $U(B,d) \ge F^\star(B,d)$ on the best attainable empirical risk. When search fails to reach a desired tolerance $\tau$, heuristics cannot distinguish a weak search run from a genuine approximation barrier. Only a verified \emph{lower bound} $L(B,d) \le F^\star(B,d)$ answers whether the complexity class itself is inadequate; whenever a shallower class satisfies $L(B,d-1) > \tau$ and a depth-$d$ witness achieves $U(B,d) \le \tau$, the two certificates together determine the minimum feasible depth $d^\star(\tau) = d$.
 
-Consider the thermodynamic work equation $y = E \log(V/W)$ (benchmark \texttt{T13\_Feyn\_I.44.4\_work}, where $E$ has energy dimensions and $V, W$ have volume dimensions) sampled at $N = 10{,}000$ observations with active-node budget $B=13$, dimensionless constants in $[-10,10]$, and mean squared error (MSE) threshold $\tau = 10^{-8}$. Every dimensionally consistent tree of edge depth at most $2$ spans at most $11$ structural directions, none of which captures the logarithmic ratio $\log(V/W)$. Projecting the first $32$ rows onto exact rational outer-envelopes, scaling by $32/10{,}000$, and invoking nonnegativity of squared error on the remaining $9{,}968$ rows proves that every admissible tree of depth $d \le 2$ incurs full-sample risk $L_{\le 2} \ge 9.074\times 10^{-4} > 10^{-8}$. Evaluating the depth-$3$ witness $E\log(V/W)$ across all $10{,}000$ rows yields $U_3 \le 2.469\times 10^{-32} \le 10^{-8}$. An independent checker verifies all $28$ proof leaves directly from the binary64 data without calling any solver, establishing that the minimum admissible depth is exactly $3$.
+Certifying the complexity--accuracy tradeoff is an established problem across mathematical optimization, scientific discovery, and program synthesis. \citet{virgolin2022symbolic} proved that threshold symbolic regression is NP-hard. In operations research, exact mixed-integer nonlinear programming (MINLP) formulations for symbolic regression minimize complexity under error constraints \citep{austel2017globally}, solve global MINLPs over expression trees \citep{cozad2018global}, apply generalized Benders decomposition to explicit surrogate discovery \citep{wei2020generalized}, and tighten tree encodings with implication cuts, symmetry breaking, pairwise unit cuts, and the restricted-MINLP heuristic \texttt{STreCH} \citep{kim2023learning}. Parallel lines bound best-in-class fit for optimal decision trees and sparse regression \citep{bertsimas2016best,bertsimas2017optimal}, compute absolute Pareto-optimal fronts for benchmarking symbolic regressors on standard suites \citep{lacava2021contemporary,fong2025pareto}, and perform exhaustive complexity-ordered model comparison in astrophysics \citep{bartlett2024exhaustive}. In formal synthesis, \citet{hu2019proving,hu2020exact} prove unrealizability over syntax grammars by overapproximating joint outputs on finite examples, and \citet{mell2024optimal} bound quantitative objectives over completions of partial programs with constants. Independently checkable rational proof certificates are likewise a core standard in exact mixed-integer programming \citep{steffy2013valid,cheung2017verifying,eifler2023safe}.
 
-Mixed-integer nonlinear programming (MINLP) offers a natural framework for exact symbolic regression \citep{austel2017globally,cozad2018global}. \citet{kim2023learning} strengthened binary expression-tree formulations with redundancy-eliminating constraints, implication cuts, symmetry breaking, pairwise unit-mismatch cuts, and the spatial-tree heuristic \texttt{STreCH}. Monolithic MINLP encodings nevertheless encounter three obstacles on large samples, deeper trees, and non-quadratic objectives:
+Existing global MINLP approaches for symbolic regression still face three computational obstacles when sample sizes reach $N \in \{1{,}000, 10{,}000\}$, expressions include transcendental operators under SI dimensional rules, or objectives depart from squared error:
 \begin{enumerate}
-  \item \emph{Exponential slot growth and weak big-$M$ dimensional relaxations.} Indexing trees over all $2^{D+1}-1$ slots of a complete binary tree expands the discrete encoding exponentially with depth $D$. Big-$M$ continuous dimensional-flow constraints admit fractional linear-programming (LP) solutions that mix dimensionally incompatible operators at the same node.
-  \item \emph{Sample-coupled spatial relaxations.} Replicating nonlinear operator constraints across all $N$ observations degrades model construction and spatial branch-and-bound performance at $N \in \{1{,}000, 10{,}000\}$, often leaving dual bounds near zero or failing to locate any feasible incumbent.
-  \item \emph{Quadratic objectives and unverified floating-point bounds.} Existing MINLP formulations focus on MSE and depend on solver floating-point tolerances. They neither certify robust losses ($\ell_1$, quantile, Huber) under gross outliers nor emit solver-independent proof transcripts.
+  \item \emph{Slot proliferation and weak big-$M$ dimensional relaxations.} Complete binary-tree encodings grow as $2^{D+1}-1$ slots, and big-$M$ continuous dimensional-flow constraints admit fractional linear-programming (LP) solutions mixing dimensionally incompatible operators.
+  \item \emph{Sample-coupled spatial relaxations.} Replicating nonlinear operator constraints across all $N$ observations degrades spatial branch-and-bound at $N=10{,}000$, often yielding near-zero dual bounds or missing feasible incumbents.
+  \item \emph{Quadratic focus and unverified floating-point bounds.} Standard spatial solvers target squared error and rely on floating-point tolerances without emitting solver-independent proof archives across robust ($\ell_1$, quantile, Huber) or penalized (BIC) objectives.
 \end{enumerate}
 
-A separate literature applies large language models (LLMs) as primal symbolic proposers through iterative residual feedback \citep{shojaee2025llmsr} or large-scale supervised and reinforcement post-training \citep{yao2026symboliclm}. While generative LLMs quickly find low-error fits, they supply no lower bounds and frequently violate dimensional consistency when variable semantics are withheld.
+To illustrate the certification target concretely, consider $N=10{,}000$ synthetic observations of the thermodynamic work relation $y = E\log(V/W)$ (\texttt{T13\_Feyn\_I.44.4\_work}, where $E$ carries energy units and $V,W$ carry volume units) under node budget $B=13$, dimensionless constants in $[-10,10]$, and MSE threshold $\tau = 10^{-8}$. With a supplied depth-$3$ witness $E\log(V/W)$, \SyCert{} evaluates all $10{,}000$ rows in outward-rounded interval arithmetic to certify $U(13,3) \le 2.469\times 10^{-32} \le 10^{-8}$, while automatically projecting the first $32$ rows onto exact rational outer-envelopes of all dimensionally consistent trees of depth $d \le 2$ (plus nonnegativity on the remaining $9{,}968$ rows) to certify $L(13,2) = 9.074\times 10^{-4} > 10^{-8}$. All $28$ proof leaves replay offline from the binary64 data without invoking any optimization solver, proving $d^\star(10^{-8}) = 3$ for the declared grammar.
 
-This paper develops \SyCert{} (\emph{Symbolic Regression Certification}), an exact decomposition and certification solver that also supports verifiable language-guided control (\SyCertPD{}). Specifically:
+This paper develops \SyCert{} (\emph{Symbolic Regression Certification}), synthesizing three methodological components together with a verifiable heuristic/LLM policy interface:
 \begin{itemize}
-  \item \emph{Typed Preorder Hypergraph Decomposition (Theorem~\ref{thm:hull}).} We formulate admissible trees of active-node budget $B$ and depth $D$ as unit flows on a pruned rational-unit preorder interval hypergraph $\cH_{B,D}$. Its LP relaxation is integral and defines the exact convex hull of valid typed derivations, removing fractional dimensional witnesses while keeping master size independent of $N$.
-  \item \emph{Cross-Sample Outer-Envelopes and Multi-Loss Benders Cuts (Theorem~\ref{thm:benders}).} Because a single parameter vector must explain all observations simultaneously, we construct recursive prediction-subspace and interval outer-envelopes over sample blocks for partially specified trees. Verified orthogonal projections, Fenchel--Rockafellar dual multipliers, pairwise log-variance identities, and $O(1)$ pair-difference inequalities produce valid cross-sample logic-based Benders cuts \citep{hooker2003logic} across MSE, $\ell_1$, quantile, Huber, relative, log, and variance-floored BIC objectives.
-  \item \emph{Anytime Branch-and-Certify with Offline Proof Replay (Theorem~\ref{thm:cert}).} Coupling grammar branching with continuous parameter-box refinement yields anytime global risk bounds $[L,U]$ and minimum-depth certificates up to $N=10{,}000$, independently replayed over exact rationals and 110-bit outward-rounded interval arithmetic.
-  \item \emph{Verifiable Policy Control and Proof-Triggered LLM Synthesis (Proposition~\ref{prop:soundness}).} A deterministic menu validator lets heuristics, gradient-boosted trees, or local LLMs guide search actions and trigger grammar-filtered synthesis strictly after certified depth exclusions ($L_{d-1}>\tau$). Policy errors can slow search but cannot invalidate any dual bound or certificate.
+  \item \emph{Typed Preorder Hypergraph Decomposition (Theorem~\ref{thm:hull}).} We represent $(B,D)$-admissible typed trees as unit flows on a pruned rational-unit preorder interval hypergraph $\cH_{B,D}(\cG)$. Following the discrete dynamic programming polyhedral framework of \citet{martin1990polyhedral}, its LP relaxation is integral on the syntax variables, eliminating fractional dimensional mixtures while keeping master size independent of $N$.
+  \item \emph{Cross-Sample Prediction-Subspace Outer-Envelopes and Multi-Loss Dual Cuts (Theorem~\ref{thm:benders}).} Our primary algorithmic contribution constructs recursive unions of exact rational linear subspaces (closed under addition, Hadamard bilinear products, and one-dimensional ray quotients) and interval boxes enclosing all completions of a partial tree across a sample block $I$. Because one parameter vector must fit all rows in $I$ simultaneously, verified rational orthogonal projections, Fenchel--Rockafellar dual multipliers, pairwise log-variance identities, monotone variance-floored BIC, and pair-difference inequalities yield valid cross-sample lower bounds and logic-based Benders cuts \citep{hooker2003logic} across seven objectives.
+  \item \emph{Anytime Branch-and-Certify and Solver-Independent Proof Replay (Theorem~\ref{thm:cert}).} Embedding Theorems~\ref{thm:hull} and~\ref{thm:benders} into an anytime search produces certified risk brackets $[L_d, U_d]$ and compact JSON archives replayed offline without SCIP, SciPy, or floating-point solver trust.
+  \item \emph{Verifiable Policy Interface (Computational Extension, Proposition~\ref{prop:soundness}).} A deterministic menu validator (\texttt{ProofActionValidator}) and grammar admission filter ($\cH_{B,d}.\texttt{accepts}$) allow external heuristics, gradient-boosted trees, or local LLMs (\SyCertPD{}) to guide search and propose candidates after verified depth exclusions without jeopardizing lower-bound soundness.
 \end{itemize}
 
-Section~\ref{sec:formulation} defines the typed symbolic regression problem, objectives, and certificate semantics. Section~\ref{sec:hull} proves the typed preorder convex hull (Theorem~\ref{thm:hull}) and analyzes a fractional big-$M$ counterexample. Section~\ref{sec:benders} establishes outer-envelope multi-loss lower bounds and cross-sample Benders cuts (Theorem~\ref{thm:benders}). Section~\ref{sec:search} presents the anytime search algorithm and independent replay proof (Theorem~\ref{thm:cert}). Section~\ref{sec:llm} formalizes verifiable search policies and proof-triggered LLM control (Proposition~\ref{prop:soundness}). Section~\ref{sec:experiments} reports computational studies across public transcendental laws, frozen anonymous families up to $N=10{,}000$, six loss functions under gross outliers, policy ablations, and monolithic formulation audits, followed by scope limits. Appendices~\ref{app:arith}--\ref{app:manifest} document exact arithmetic primitives, standalone primal matheuristic evaluations, and the offline certificate manifest.
+Section~\ref{sec:formulation} defines the typed grammar, supported risk functions, and witness-based minimum-depth semantics. Section~\ref{sec:hull} proves Theorem~\ref{thm:hull} and exhibits a big-$M$ fractional counterexample. Section~\ref{sec:benders} develops outer-envelopes and proves Theorem~\ref{thm:benders}. Section~\ref{sec:search} presents Algorithm~\ref{alg:sycert}, the \SyCert{} architecture flowchart, and Theorem~\ref{thm:cert}. Section~\ref{sec:llm} describes the verifiable policy extension (Proposition~\ref{prop:soundness}). Section~\ref{sec:experiments} reports computational studies across public transcendental laws, frozen anonymous families up to $N=10{,}000$ (including a four-arm isolation of outer-envelope proofs versus master Benders cuts and depth-by-depth risk frontiers), six loss functions under gross outliers, LLM policy ablations, and monolithic SCIP audits, followed by scope limits. Electronic Companion Sections~EC.1--EC.3 document arithmetic primitives, decoupled primal matheuristic evaluations, and the 89-certificate offline replay manifest.
 
 % ==============================================================================
 \section{Problem Formulation and Certificate Semantics}
 \label{sec:formulation}
 % ==============================================================================
 
-Let $X \in \Q^{N \times p}$ and $y \in \Q^{N}$ denote finite observations given by the exact rationals encoded in the binary64 input arrays, with row $i$ written $(x_i, y_i)$. Let $\mathcal{O} = \mathcal{O}_B \cup \mathcal{O}_U$ comprise binary operators $\mathcal{O}_B \subseteq \{+, -, \times, /\}$ and unary operators $\mathcal{O}_U \subseteq \{\mathrm{sqrt}, \mathrm{sq}, \exp, \log, \sin, \cos\}$, where $\mathrm{sq}(z)=z^2$. Leaf symbols belong to $\{x_0, \dots, x_{p-1}, \mathrm{cst}\}$.
+Let $X \in \Q^{N \times p}$ and $y \in \Q^{N}$ be the exact rational values encoded by finite binary64 input arrays, with row $i$ written $(x_i, y_i)$. Let $\mathcal{O} = \mathcal{O}_B \cup \mathcal{O}_U$ consist of binary operators $\mathcal{O}_B \subseteq \{+, -, \times, /\}$ and unary operators $\mathcal{O}_U \subseteq \{\mathrm{sqrt}, \mathrm{sq}, \exp, \log, \sin, \cos\}$ with $\mathrm{sq}(z) = z^2$. Terminal leaves belong to $\{x_0, \dots, x_{p-1}, \mathrm{cst}\}$.
 
-\subsection{Typed Grammar, Active-Node Budget, and Domain Semantics}
+\subsection{Typed Grammar, Complexity Budgets, and Domain Semantics}
 
-Dimensional analysis \citep{buckingham1914physically} assigns each input variable $x_j$ a rational exponent vector $u(x_j) \in \Q^K$ across $K$ base dimensions (such as the seven SI base units $\mathrm{kg}, \mathrm{m}, \mathrm{s}, \mathrm{A}, \mathrm{K}, \mathrm{mol}, \mathrm{cd}$, with $K=0$ for dimensionless problems), a target unit $u^\star \in \Q^K$, and dimensionless scalar constants $u(\mathrm{cst}) = \mathbf{0} \in \Q^K$. Rational exponents allow exact typing of $\mathrm{sqrt}$, which halves exponent vectors.
+Dimensional analysis \citep{buckingham1914physically} assigns each input $x_j$ a rational exponent vector $u(x_j) \in \Q^K$ across $K$ base units ($K=0$ for dimensionless problems), a target unit $u^\star \in \Q^K$, and dimensionless scalar constants $u(\mathrm{cst}) = \mathbf{0} \in \Q^K$. Rational exponents allow exact typing of $\mathrm{sqrt}$.
 
 \begin{definition}[Admissible Expression Tree]
 \label{def:admissible}
-Given grammar specification $\cG = (\mathcal{O}, \{u(x_j)\}_{j=0}^{p-1}, u^\star)$, active-node budget $B \in \N_{\ge 1}$, depth bound $D \in \N_{\ge 0}$, and constant interval $\Theta = [\underline{c}, \overline{c}] \subset \Q$, an ordered abstract syntax tree $T$ is \emph{$(B,D)$-admissible}, written $T \in \mathcal{T}_{B,D}(\cG)$, if:
-\begin{enumerate}
-  \item $|V(T)| \le B$ (active node count) and $\mathrm{depth}(T) \le D$ (maximum root-to-leaf edge count);
-  \item $T$ contains at least one variable leaf $x_j$;
-  \item every internal node satisfies the dimensional typing rule $\Phi_{\mathrm{op}}$:
-  \begin{equation}
-  \label{eq:typing}
-  \Phi_{\mathrm{op}}(u_1, u_2) =
-  \begin{cases}
-    u_1 & \text{if } \mathrm{op} \in \{+,-\} \text{ and } u_1 = u_2, \\
-    u_1 + u_2 & \text{if } \mathrm{op} = \times, \\
-    u_1 - u_2 & \text{if } \mathrm{op} = /, \\
-    2u_1 & \text{if } \mathrm{op} = \mathrm{sq}, \\
-    \frac{1}{2}u_1 & \text{if } \mathrm{op} = \mathrm{sqrt}, \\
-    \mathbf{0} & \text{if } \mathrm{op} \in \{\exp, \log, \sin, \cos\} \text{ and } u_1 = \mathbf{0},
-  \end{cases}
-  \end{equation}
-  is undefined otherwise, and the root carries unit $u^\star$.
-\end{enumerate}
-Let $k(T)$ count the \texttt{cst} leaves in $T$. Each \texttt{cst} leaf takes an independent scalar parameter $\theta_\ell \in \Theta$ shared across all $N$ rows. A pair $(T, \theta) \in \mathcal{T}_{B,D}(\cG) \times \Theta^{k(T)}$ is \emph{domain-feasible} on $X$ if evaluating $f_T(x_i; \theta)$ remains in the natural real domain for every $i \in \{1,\dots,N\}$: nonzero denominators, strictly positive $\log$ arguments, nonnegative $\mathrm{sqrt}$ arguments, and finite real values.
+Given grammar $\cG = (\mathcal{O}, \{u(x_j)\}_{j=0}^{p-1}, u^\star)$, active-node budget $B \in \N_{\ge 1}$, depth cap $D \in \N_{\ge 0}$, and constant box $\Theta = [\underline{c}, \overline{c}] \subset \Q$, an ordered abstract syntax tree $T$ is \emph{$(B,D)$-admissible}, written $T \in \mathcal{T}_{B,D}(\cG)$, if: (1) $|V(T)| \le B$ and $\mathrm{depth}(T) \le D$ (maximum root-to-leaf edge count); (2) $T$ contains at least one variable leaf $x_j$; and (3) every internal node satisfies
+\begin{equation}
+\label{eq:typing}
+\Phi_{\mathrm{op}}(u_1, u_2) =
+\begin{cases}
+  u_1 & \text{if } \mathrm{op} \in \{+,-\} \text{ and } u_1 = u_2, \\
+  u_1 + u_2 & \text{if } \mathrm{op} = \times, \\
+  u_1 - u_2 & \text{if } \mathrm{op} = /, \\
+  2u_1 & \text{if } \mathrm{op} = \mathrm{sq}, \\
+  \frac{1}{2}u_1 & \text{if } \mathrm{op} = \mathrm{sqrt}, \\
+  \mathbf{0} & \text{if } \mathrm{op} \in \{\exp, \log, \sin, \cos\} \text{ and } u_1 = \mathbf{0},
+\end{cases}
+\end{equation}
+and is undefined otherwise, with the root carrying unit $u^\star$. Let $k(T)$ count the \texttt{cst} leaves of $T$. Each \texttt{cst} leaf takes an independent scalar $\theta_\ell \in \Theta$ shared across all $N$ rows. A pair $(T,\theta) \in \mathcal{T}_{B,D}(\cG) \times \Theta^{k(T)}$ is \emph{domain-feasible} on $X$, written $(T,\theta) \in \mathcal{D}_{B,D}(X)$, if evaluating $f_T(x_i;\theta)$ stays in the natural real domain for every $i \in \{1,\dots,N\}$ (nonzero denominators, positive $\log$ arguments, nonnegative $\mathrm{sqrt}$ arguments, finite real outputs).
 \end{definition}
 
 \subsection{Supported Loss Functions and Risk Objectives}
 
-Given positive row scales $s \in \Q_{>0}^{N}$ (with $s_i = 1$ for unscaled losses and $s_i = \max(|y_i|, \tau_s)$ with $\tau_s > 0$ for relative losses), define scaled residuals $r_i(T, \theta) = (f_T(x_i; \theta) - y_i)/s_i$ for standard losses and $r_i^{\log}(T, \theta) = (\log f_T(x_i; \theta) - \log y_i)/s_i$ for squared log-residual (defined when $y_i > 0$ and $f_T(x_i;\theta) > 0$ for all $i$). For domain-feasible $(T, \theta)$, the empirical risk is
+Given positive row scales $s \in \Q_{>0}^N$ ($s_i = 1$ for unscaled losses; $s_i = \max(|y_i|, \tau_s)$ with $\tau_s > 0$ for relative losses), define $r_i(T,\theta) = (f_T(x_i;\theta)-y_i)/s_i$ and $r_i^{\log}(T,\theta) = (\log f_T(x_i;\theta) - \log y_i)/s_i$ (when $y_i > 0$ and $f_T(x_i;\theta) > 0$ for all $i$). For $(T,\theta) \in \mathcal{D}_{B,D}(X)$, the empirical risk is
 \begin{equation}
 \label{eq:risk}
-R_{\cL}(T, \theta) = \frac{1}{N} \sum_{i=1}^{N} \ell_{\cL}\bigl(r_i(T, \theta)\bigr),
+R_{\cL}(T,\theta) = \frac{1}{N} \sum_{i=1}^{N} \ell_{\cL}\bigl(r_i(T,\theta)\bigr),
 \end{equation}
-and $R_{\cL}(T, \theta) = +\infty$ whenever $(T,\theta)$ leaves the natural domain on any row. Table~\ref{tab:losses} lists the supported per-sample kernels $\ell_{\cL}$, together with the shifted profiled Gaussian BIC \citep{schwarz1978estimating} under a predeclared variance floor $v_{\min} > 0$:
+and $R_{\cL}(T,\theta) = +\infty$ otherwise. Table~\ref{tab:losses} lists all supported loss kernels $\ell_{\cL}$ together with shifted profiled Gaussian BIC \citep{schwarz1978estimating} under a predeclared variance floor $v_{\min} > 0$:
 \begin{equation}
 \label{eq:bic}
-F_{\mathrm{BIC}}(T, \theta) = N \left(\log\frac{v}{v_{\min}} + \frac{R_{\mathrm{MSE}}(T, \theta)}{v}\right) + k(T) \log N,
-\qquad v = \max\!\bigl(R_{\mathrm{MSE}}(T, \theta), v_{\min}\bigr).
+F_{\mathrm{BIC}}(T,\theta) = N\left(\log\frac{v}{v_{\min}} + \frac{R_{\mathrm{MSE}}(T,\theta)}{v}\right) + k(T)\log N,
+\qquad v = \max\!\bigl(R_{\mathrm{MSE}}(T,\theta), v_{\min}\bigr).
 \end{equation}
-Omitting the constant $N\log v_{\min}$ preserves exact ranking while keeping $F_{\mathrm{BIC}}(T,\theta) \ge 0$ for every admissible pair.
+Subtracting the common constant $N\log v_{\min}$ preserves exact model ranking while keeping $F_{\mathrm{BIC}} \ge 0$.
 
 \begin{table}[t]
 \centering
@@ -155,54 +199,46 @@ Objective $\cL$ & Residual & Per-Sample Loss $\ell_{\cL}(r)$ & Parameters / Cond
 \end{tabular}
 \end{table}
 
-\subsection{Optimization Tasks and Certificate Outcomes}
+\subsection{Certified Risk Bounds and Witness-Based Minimum Depth}
 
-Let $F^\star(d) = \inf \{ F_{\cL}(T, \theta) : T \in \mathcal{T}_{B,d}(\cG),\ \theta \in \Theta^{k(T)} \}$ denote the optimal objective at depth bound $d$, where $F_{\cL}$ equals $R_{\cL}$ for pure risks and $F_{\mathrm{BIC}}$ for BIC. We consider two problems:
+Let $F^\star(B,d) = \inf \{ F_{\cL}(T,\theta) : (T,\theta) \in \mathcal{D}_{B,d}(X) \}$ denote the optimal objective for complexity budget $(B,d)$ (abbreviated $F^\star(d)$ when $B$ is fixed). \SyCert{} targets two linked tasks:
 \begin{enumerate}
-  \item \emph{Certified risk minimization} at fixed depth $D$: emit a verified bracket $[L_D, U_D]$ satisfying $L_D \le F^\star(D) \le U_D$ along with a domain-feasible witness $(T^\dagger, \theta^\dagger)$ attaining $F_{\cL}(T^\dagger, \theta^\dagger) \le U_D$.
-  \item \emph{Certified minimum depth} for risk threshold $\tau \ge 0$ and depth cap $D_{\max}$: determine
+  \item \emph{Certified global risk bounds} at complexity budget $(B,D)$: compute a verified bracket $[L_D, U_D]$ satisfying $L_D \le F^\star(B,D) \le U_D$ together with a domain-feasible witness $(T^\dagger,\theta^\dagger) \in \mathcal{D}_{B,D}(X)$ attaining $F_{\cL}(T^\dagger,\theta^\dagger) \le U_D$.
+  \item \emph{Witness-based minimum feasible depth} for tolerance $\tau \ge 0$ and cap $D_{\max}$: determine
   \begin{equation}
   \label{eq:mindepth}
-  d^\star(\tau) = \min \bigl\{ d \in \{0, \dots, D_{\max}\} : F^\star(d) \le \tau \bigr\},
+  d^\star(\tau) = \min \bigl\{ d \in \{0, \dots, D_{\max}\} : \exists\, (T,\theta) \in \mathcal{D}_{B,d}(X) \text{ with } F_{\cL}(T,\theta) \le \tau \bigr\},
   \end{equation}
-  or certify $F^\star(D_{\max}) > \tau$.
+  or certify that no admissible pair of depth at most $D_{\max}$ attains risk at most $\tau$.
 \end{enumerate}
 
-Every solve terminates in one of three formally distinguishable outcomes:
-\begin{itemize}
-  \item \emph{Full minimum-depth closure}: $L_k > \tau$ for all $k \in \{0, \dots, d-1\}$ and $U_d \le \tau$ via an explicit witness, proving $d^\star(\tau) = d$; or $L_{D_{\max}} > \tau$, proving no admissible tree of depth $\le D_{\max}$ achieves risk $\le \tau$.
-  \item \emph{Certified depth exclusion}: $L_k > \tau$ for all $k < d_0$, proving $d^\star(\tau) \ge d_0$ while depth $d_0$ remains open at the time limit.
-  \item \emph{Certified open risk interval}: a valid full-sample bracket $[L_D, U_D]$ with $L_D \le F^\star(D) \le U_D$.
-\end{itemize}
+\begin{remark}[Attainment Versus Infimum Under Open Domain Constraints]
+\label{rem:attainment}
+Because division and $\log$ impose open domain conditions, $F^\star(B,d) \le \tau$ does not always imply attainment at equality: for example, on $x = (0,1,2,3,4,5)$, $y = (1,0,0,0,0,0)$, $\mathcal{O}=\{+,/\}$, $B=5$, $d=2$, and $\tau=0$, the legal tree $c_1/(x+c_2)$ with $c_1=c_2=\epsilon \to 0^+$ drives MSE to $0$, yet no domain-feasible depth-$2$ rational function can have five positive roots and value $1$ at $0$. Defining $d^\star(\tau)$ by witness existence in \eqref{eq:mindepth} avoids this boundary ambiguity: a strict verified lower bound $L_k > \tau$ guarantees $F_{\cL}(T,\theta) \ge L_k > \tau$ for all $(T,\theta) \in \mathcal{D}_{B,k}(X)$ (a sufficient exclusion certificate), while an explicit witness with $U_d \le \tau$ certifies attainment at depth $d$.
+\end{remark}
+
+Every solve terminates in one of three formally distinguishable outcomes: \emph{full minimum-depth closure} ($L_k > \tau$ for all $k < d$ and explicit $U_d \le \tau$, proving $d^\star(\tau)=d$, or $L_{D_{\max}} > \tau$), \emph{certified shallow exclusion} ($L_k > \tau$ for $k < d_0$, proving $d^\star(\tau) \ge d_0$ while depth $d_0$ stays open), or a \emph{certified open risk interval} $[L_D, U_D]$.
 
 % ==============================================================================
 \section{Typed Preorder Decomposition}
 \label{sec:hull}
 % ==============================================================================
 
-Representing variable-shape, dimensionally consistent syntax trees without complete-tree slot proliferation or weak big-$M$ relaxations is achieved by indexing subtrees over contiguous intervals of a preorder traversal.
-
-\subsection{The Rational-Unit Preorder Interval Hypergraph}
-
-Any ordered syntax tree $T$ with $m = |V(T)| \le B$ active nodes admits a unique preorder numbering $\{0, 1, \dots, m-1\}$. Every subtree rooted at preorder index $a$ with $m'$ active nodes covers the contiguous interval $[a, a + m' - 1]$. A unary operator places its child on $[a+1, a+m'-1]$; a binary operator partitions $[a+1, a+m'-1]$ into $[a+1, a+k]$ and $[a+k+1, a+m'-1]$ for a unique left-subtree size $k \in \{1, \dots, m'-2\}$.
+Any ordered syntax tree $T$ with $m = |V(T)| \le B$ active nodes admits a unique preorder numbering $\{0,\dots,m-1\}$. Every subtree rooted at preorder index $a$ with $m'$ nodes covers the contiguous interval $[a, a+m'-1]$: a unary operator places its child on $[a+1, a+m'-1]$, and a binary operator splits $[a+1, a+m'-1]$ into $[a+1, a+k]$ and $[a+k+1, a+m'-1]$ for a unique $k \in \{1,\dots,m'-2\}$.
 
 \begin{definition}[Typed Preorder Hypergraph $\cH_{B,D}(\cG)$]
 \label{def:hypergraph}
-For fixed $(B, D, \cG)$, define the directed acyclic hypergraph $\cH_{B,D}(\cG) = (\cV, \mathcal{E})$ whose non-root vertices are five-tuple states
-\[
-s = (a, m, d, u, f),
-\]
-where $a \in \{0, \dots, B-1\}$ is the preorder start index, $m \in \{1, \dots, B-a\}$ is the active node count, $d \in \{0, \dots, D\}$ is the remaining depth budget, $u \in \Q^K$ is the rational dimension vector, and $f \in \{0, 1\}$ indicates whether the subtree contains at least one variable leaf. Let $\rho$ be an auxiliary super-root. The hyperedges $e = (p(e), \mathrm{op}(e), C(e)) \in \mathcal{E}$ are:
+For fixed $(B,D,\cG)$, define the directed acyclic hypergraph $\cH_{B,D}(\cG) = (\cV, \mathcal{E})$ whose non-root vertices are five-tuple states $s = (a, m, d, u, f)$ with preorder start $a \in \{0,\dots,B-1\}$, active size $m \in \{1,\dots,B-a\}$, remaining depth $d \in \{0,\dots,D\}$, rational dimension $u \in \Q^K$, and variable-presence flag $f \in \{0,1\}$, plus an auxiliary super-root $\rho$. Its hyperedges $e = (p(e), \mathrm{op}(e), C(e)) \in \mathcal{E}$ are:
 \begin{itemize}
-  \item \emph{Super-root selections}: $e = (\rho, \mathrm{root}, (s_0))$ for each reachable root state $s_0 = (0, m, D, u^\star, 1)$ with $1 \le m \le \min(B, 2^{D+1}-1)$.
-  \item \emph{Terminal productions} ($m=1$): $e = ((a,1,d,u(x_j),1), x_j, ())$ for $j \in \{0,\dots,p-1\}$, and $e = ((a,1,d,\mathbf{0},0), \mathrm{cst}, ())$.
-  \item \emph{Unary productions} ($m \ge 2, d \ge 1$): $e = (s, \mathrm{op}, (s_1))$ for $\mathrm{op} \in \mathcal{O}_U$ with $s_1 = (a+1, m-1, d-1, u_1, f)$ and $\Phi_{\mathrm{op}}(u_1) = u$.
-  \item \emph{Binary productions} ($m \ge 3, d \ge 1$): $e = (s, \mathrm{op}, (s_1, s_2))$ for $\mathrm{op} \in \mathcal{O}_B$, $k \in \{1,\dots,m-2\}$, $s_1 = (a+1, k, d-1, u_1, f_1)$, $s_2 = (a+1+k, m-1-k, d-1, u_2, f_2)$, $\Phi_{\mathrm{op}}(u_1, u_2) = u$, and $f = \max(f_1, f_2)$.
+  \item \emph{Super-root edges}: $(\rho, \mathrm{root}, (s_0))$ for each reachable root state $s_0 = (0, m, D, u^\star, 1)$ with $1 \le m \le \min(B, 2^{D+1}-1)$.
+  \item \emph{Terminal productions} ($m=1$): $((a,1,d,u(x_j),1), x_j, ())$ for $j\in\{0,\dots,p-1\}$ and $((a,1,d,\mathbf{0},0), \mathrm{cst}, ())$.
+  \item \emph{Unary productions} ($m \ge 2, d \ge 1$): $(s, \mathrm{op}, (s_1))$ for $\mathrm{op} \in \mathcal{O}_U$, $s_1 = (a+1, m-1, d-1, u_1, f)$, and $\Phi_{\mathrm{op}}(u_1) = u$.
+  \item \emph{Binary productions} ($m \ge 3, d \ge 1$): $(s, \mathrm{op}, (s_1, s_2))$ for $\mathrm{op} \in \mathcal{O}_B$, $k \in \{1,\dots,m-2\}$, $s_1 = (a+1, k, d-1, u_1, f_1)$, $s_2 = (a+1+k, m-1-k, d-1, u_2, f_2)$, $\Phi_{\mathrm{op}}(u_1,u_2) = u$, and $f = \max(f_1, f_2)$.
 \end{itemize}
-Bottom-up reachability followed by top-down reachability from $\rho$ prunes $\cH_{B,D}(\cG)$ to states and hyperedges participating in at least one valid tree in $\mathcal{T}_{B,D}(\cG)$.
+Bottom-up and top-down reachability from $\rho$ prunes $\cH_{B,D}(\cG)$ to states and hyperedges participating in at least one tree in $\mathcal{T}_{B,D}(\cG)$.
 \end{definition}
 
-Let $\delta^+(s) = \{e \in \mathcal{E} : p(e) = s\}$ and $\delta^-(s) = \{e \in \mathcal{E} : s \in C(e)\}$. Assigning flow variable $z_e \in [0,1]$ to each hyperedge $e \in \mathcal{E}$ yields the \emph{typed preorder flow polytope}
+Let $\delta^+(s) = \{e \in \mathcal{E} : p(e) = s\}$ and $\delta^-(s) = \{e \in \mathcal{E} : s \in C(e)\}$. Assigning flow variable $z_e \in [0,1]$ to each hyperedge yields the \emph{typed preorder flow polytope}
 \begin{equation}
 \label{eq:flow_polytope}
 P(\cH_{B,D}) = \left\{ z \in [0,1]^{|\mathcal{E}|} : \sum_{e \in \delta^+(s)} z_e = \mathbf{1}_{s=\rho} + \sum_{e \in \delta^-(s)} z_e \quad \forall s \in \cV \right\}.
@@ -210,76 +246,55 @@ P(\cH_{B,D}) = \left\{ z \in [0,1]^{|\mathcal{E}|} : \sum_{e \in \delta^+(s)} z_
 
 \begin{theorem}[Exact Convex Hull of Typed Derivation Trees]
 \label{thm:hull}
-There is a bijection between the binary points $P(\cH_{B,D}) \cap \{0,1\}^{|\mathcal{E}|}$ and the typed $(B,D)$-admissible derivation trees $\mathcal{T}_{B,D}(\cG)$, and $P(\cH_{B,D})$ is integral:
+There is a bijection between the binary points $P(\cH_{B,D}) \cap \{0,1\}^{|\mathcal{E}|}$ and the typed $(B,D)$-admissible trees $\mathcal{T}_{B,D}(\cG)$, and $P(\cH_{B,D})$ is integral:
 \[
 P(\cH_{B,D}) = \conv\!\bigl(P(\cH_{B,D}) \cap \{0,1\}^{|\mathcal{E}|}\bigr).
 \]
 \end{theorem}
 
 \begin{proof}
-\emph{Part 1 (Bijection).} Each tree $T \in \mathcal{T}_{B,D}(\cG)$ has a unique preorder numbering of its $|V(T)|=m \le B$ active nodes, which uniquely fixes the interval $[a, a+m'-1]$, remaining depth $d$, rational unit $u$ via \eqref{eq:typing}, and variable flag $f$ at every node. Setting $z_e = 1$ on the super-root edge and the unique production edge at each visited state (and $0$ elsewhere) satisfies \eqref{eq:flow_polytope}. Conversely, take any $z \in P(\cH_{B,D}) \cap \{0,1\}^{|\mathcal{E}|}$. Because $\sum_{e\in\delta^+(\rho)} z_e = 1$, a unique root state $s_0 = (0, m, D, u^\star, 1)$ receives unit inflow. Every non-root state $s=(a,m',d',u',f')$ has strictly smaller active node count $m'$ than any parent state in $\delta^-(s)$. Proceeding in decreasing order of $m'$, each state with unit inflow selects a unique outgoing hyperedge $e \in \delta^+(s)$, passing unit flow to each child in $C(e)$. Because sibling children occupy pairwise disjoint sub-intervals strictly contained in $[a, a+m'-1]$, no state is visited twice, all terminals have $m'=1$, and the selected edges decode uniquely to a tree in $\mathcal{T}_{B,D}(\cG)$.
+\emph{Part 1 (Bijection).} Each tree $T \in \mathcal{T}_{B,D}(\cG)$ has a unique preorder numbering of its $|V(T)| = m \le B$ active nodes, fixing $[a, a+m'-1]$, remaining depth $d$, unit $u$ via \eqref{eq:typing}, and variable flag $f$ at every node; setting $z_e = 1$ along the super-root and visited production edges satisfies \eqref{eq:flow_polytope}. Conversely, for any $z \in P(\cH_{B,D}) \cap \{0,1\}^{|\mathcal{E}|}$, $\sum_{e\in\delta^+(\rho)} z_e = 1$ selects a unique root $s_0 = (0, m, D, u^\star, 1)$. Because every non-root state has strictly smaller active size $m'$ than any parent in $\delta^-(s)$, processing states in decreasing order of $m'$ routes unit flow through a unique outgoing hyperedge $e \in \delta^+(s)$ onto disjoint child intervals strictly inside $[a, a+m'-1]$, terminating at $m'=1$ leaves and decoding uniquely to a tree in $\mathcal{T}_{B,D}(\cG)$.
 
-\emph{Part 2 (Integrality).} We express an arbitrary $z \in P(\cH_{B,D})$ as a convex combination of indicator vectors of trees in $\mathcal{T}_{B,D}(\cG)$, giving a direct proof aligned with the discrete dynamic programming polyhedral theorem of \citet{martin1990polyhedral}. For each non-root state $s \in \cV$, let $\alpha(s) = \sum_{e \in \delta^-(s)} z_e = \sum_{e \in \delta^+(s)} z_e$. Because $\cH_{B,D}$ is acyclic and topologically ordered by decreasing $m$ (with $\rho$ first), define a top-down random tree draw as follows. Sample a super-root edge $e_0 = (\rho, \mathrm{root}, (s_0))$ with probability $z_{e_0}$ (summing to $1$ over $\delta^+(\rho)$). Whenever a state $s$ is reached with $\alpha(s) > 0$, sample one outgoing edge $e \in \delta^+(s)$ with conditional probability $z_e / \alpha(s)$ and recurse independently on each child $c \in C(e)$. Since children occupy disjoint preorder intervals, no state is visited twice in any realization. Let $\pi(T)$ denote the probability of generating tree $T$ and $\chi(T) \in \{0,1\}^{|\mathcal{E}|}$ its edge indicator vector.
-
-We show by strong induction on reverse topological order that $\Pr[\text{state } s \text{ is reached}] = \alpha(s)$ and $\Pr[\text{edge } e \text{ is selected}] = z_e$. For $\rho$, $\Pr[\rho \text{ reached}] = 1$, so $\Pr[e_0 \text{ selected}] = z_{e_0}$. Assume the claim holds for all states preceding $s$. Any two distinct hyperedges in $\delta^-(s)$ correspond to mutually exclusive parent derivations covering the same preorder interval $[a, a+m'-1]$, so at most one edge in $\delta^-(s)$ can be selected in any realization. By additivity over disjoint events,
-\[
-\Pr[s \text{ is reached}] = \sum_{e \in \delta^-(s)} \Pr[e \text{ is selected}] = \sum_{e \in \delta^-(s)} z_e = \alpha(s).
-\]
-Hence for every $e \in \delta^+(s)$, if $\alpha(s) > 0$ then
-\[
-\Pr[e \text{ is selected}] = \Pr[s \text{ is reached}] \cdot \frac{z_e}{\alpha(s)} = \alpha(s)\cdot\frac{z_e}{\alpha(s)} = z_e,
-\]
-while if $\alpha(s) = 0$ then $z_e = 0 = \Pr[e \text{ selected}]$. Therefore $z = \sum_{T} \pi(T) \chi(T)$ with $\pi(T) \ge 0$ and $\sum_T \pi(T) = 1$, so $P(\cH_{B,D}) \subseteq \conv(P(\cH_{B,D}) \cap \{0,1\}^{|\mathcal{E}|})$. The reverse inclusion holds because $P(\cH_{B,D})$ is convex.
+\emph{Part 2 (Integrality).} Following the discrete dynamic programming polyhedral characterization of \citet{martin1990polyhedral}, let $z \in P(\cH_{B,D})$ and $\alpha(s) = \sum_{e\in\delta^-(s)} z_e = \sum_{e\in\delta^+(s)} z_e$ for $s \neq \rho$. Define a top-down random tree draw: sample $e_0 = (\rho, \mathrm{root}, (s_0))$ with probability $z_{e_0}$; whenever a state $s$ with $\alpha(s) > 0$ is reached, sample one edge $e \in \delta^+(s)$ with conditional probability $z_e/\alpha(s)$ and recurse independently on each child $c \in C(e)$. Disjoint child intervals guarantee that no state is visited twice in any realization. Let $\pi(T)$ be the probability of drawing $T$ and $\chi(T) \in \{0,1\}^{|\mathcal{E}|}$ its edge indicator vector. By strong induction on decreasing $m'$ (with $\rho$ first), $\Pr[\rho \text{ reached}] = 1$ gives $\Pr[e_0 \text{ selected}] = z_{e_0}$. Assuming the claim precedes state $s$, distinct edges in $\delta^-(s)$ represent mutually exclusive parent derivations over $[a,a+m'-1]$, so at most one is drawn in any realization. Hence $\Pr[s \text{ reached}] = \sum_{e\in\delta^-(s)} \Pr[e \text{ selected}] = \sum_{e\in\delta^-(s)} z_e = \alpha(s)$, and for each $e \in \delta^+(s)$, $\Pr[e \text{ selected}] = \alpha(s)\cdot (z_e/\alpha(s)) = z_e$ (or $0=z_e$ when $\alpha(s)=0$). Thus $z = \sum_T \pi(T)\chi(T)$ with $\pi(T)\ge 0$ and $\sum_T \pi(T)=1$.
 \end{proof}
 
 \begin{remark}[Monolithic Heap-Slot Disaggregation]
 \label{rem:heap}
-For direct comparison against monolithic spatial branch-and-bound on the same grammar, one can lift the flow variables by complete-tree heap position $h \in \{1, \dots, 2^{D+1}-1\}$ (mapping binary children to $2h, 2h+1$ and unary children to $2h+1$) and couple them to standard node-operator binaries via $y_{h,\mathrm{op}} = \sum_{e:\,p(e)\text{ at }h,\,\mathrm{op}(e)=\mathrm{op}} z_{h,e}$. Section~\ref{sec:experiments} audits this monolithic encoding under the name \texttt{Typed-Hull-SCIP}.
+Theorem~\ref{thm:hull} guarantees integrality on the syntax variables alone; coupling syntax directly to sample-wise nonlinear expressions remains nonconvex. For direct monolithic comparison in Section~\ref{sec:experiments} (\texttt{Typed-Hull-SCIP}), we also lift flow variables by complete-tree heap slot $h \in \{1,\dots,2^{D+1}-1\}$ and project onto node-operator binaries via $y_{h,\mathrm{op}} = \sum_{e:\,p(e)\text{ at }h,\,\mathrm{op}(e)=\mathrm{op}} z_{h,e}$.
 \end{remark}
 
 \begin{example}[Exclusion of Big-$M$ Fractional Dimensional Witnesses]
 \label{ex:t08}
-Consider the dimensionless volume-ratio law $y = \log(V_2 / V_1)$ (\texttt{T08\_log\_vol\_ratio}) at depth $D=2$, where $u(V_1)=u(V_2)=\mathrm{m}^3$ (length exponent $3$) and $u^\star = 0$. In a big-$M$ dimensional-flow MINLP (\texttt{Imp-FI-DF}), node $3$ (the right child of a root $\log$) must satisfy $u_3 = 0$, while its children at heap slots $6$ and $7$ can be leaves $V_1, V_2$ with $u_6 = u_7 = 3$. In the LP relaxation, setting $y_{3,+} = y_{3,/} = 0.5$ yields $u_3 = 0$ and $u_6 = u_7 = 3$: the addition constraint $|u_3 - u_6| \le 2 U_{\max}(1 - y_{3,+})$ reduces to $3 \le U_{\max}$ and the division constraint $|u_3 - (u_6 - u_7)| \le 3 U_{\max}(1 - y_{3,/})$ reduces to $0 \le 1.5 U_{\max}$, both feasible for any $U_{\max} \ge 3$. In $P(\cH_{B,2})$, no hyperedge labeled $+$ maps $(u_6, u_7)=(3,3)$ to $u_3 = 0$, so every fractional relaxation point projecting onto $y_{3,+}=y_{3,/}=0.5$ is eliminated.
+On the volume-ratio law $y = \log(V_2 / V_1)$ (\texttt{T08\_log\_vol\_ratio}) at $D=2$ with $u(V_1)=u(V_2)=\mathrm{m}^3$ (length exponent $3$) and $u^\star=0$, a big-$M$ dimensional-flow MINLP (\texttt{Imp-FI-DF}) requires $u_3 = 0$ at the right child of root $\log$ while allowing leaves $u_6 = u_7 = 3$. Setting $y_{3,+}=y_{3,/}=0.5$ in the LP relaxation satisfies $|u_3 - u_6| \le 2U_{\max}(1-y_{3,+})$ ($3 \le U_{\max}$) and $|u_3 - (u_6 - u_7)| \le 3U_{\max}(1-y_{3,/})$ ($0 \le 1.5U_{\max}$) for any $U_{\max} \ge 3$. In $P(\cH_{B,2})$, no hyperedge labeled $+$ maps $(3,3)$ to $0$, so every fractional point projecting onto $y_{3,+}=y_{3,/}=0.5$ is infeasible.
 \end{example}
 
 % ==============================================================================
-\section{Cross-Sample Loss Bounds and Logic-Based Benders Cuts}
+\section{Cross-Sample Outer-Envelopes and Multi-Loss Dual Bounds}
 \label{sec:benders}
 % ==============================================================================
 
-Because $P(\cH_{B,D})$ carries no data-dependent risk terms, linking discrete syntax decisions to full-sample risk requires valid lower bounds across all completions of a partially specified tree and all parameter vectors $\theta \in \Theta^{k(T)}$. Since one parameter vector must explain all observations simultaneously, cross-sample coupling forces strictly positive lower bounds even when each observation can be matched individually.
+Pointwise interval arithmetic evaluates each row independently and loses coupling across observations whenever free parameters enter an expression. Because a single parameter vector $\theta \in \Theta^{k(T)}$ must explain all rows simultaneously, representing partial-tree outputs by linear subspaces over a sample block $I$ retains cross-sample rigidity even before syntax holes are resolved.
 
 \subsection{Partial Trees and Recursive Prediction Outer-Envelopes}
 
-A \emph{partial tree} $P$ is a rooted tree whose internal nodes carry fixed operators from $\mathcal{O}$ and whose leaves are either fixed terminals ($x_j$ or \texttt{cst}) or unresolved \emph{holes} $H(s)$ referencing reachable states $s \in \cV$ of $\cH_{B,D}(\cG)$. Let $\mathcal{C}(P) \subseteq \mathcal{T}_{B,D}(\cG)$ denote the set of all full admissible trees obtained by substituting a valid derivation rooted at $s$ into each hole $H(s)$ of $P$.
+A \emph{partial tree} $P$ has fixed operators at internal nodes and either fixed terminals ($x_j$, \texttt{cst}) or unresolved \emph{holes} $H(s)$ referencing states $s \in \cV$ of $\cH_{B,D}(\cG)$. Let $\mathcal{C}(P) \subseteq \mathcal{T}_{B,D}(\cG)$ denote all full admissible completions of $P$. For a nonempty sample block $I \subseteq \{1,\dots,N\}$ of size $n_I = |I|$, define the realizable prediction set $\mathcal{F}_I(P) = \{ (f_T(x_i;\theta))_{i\in I} \in \R^{n_I} : T \in \mathcal{C}(P),\ \theta \in \Theta^{k(T)},\ (T,\theta) \text{ domain-feasible on } X_I \}$.
 
-Given a sample block $I \subseteq \{1,\dots,N\}$ of size $n_I = |I|$, let $\mathcal{F}_I(P) = \{ (f_T(x_i;\theta))_{i \in I} \in \R^{n_I} : T \in \mathcal{C}(P),\ \theta \in \Theta^{k(T)},\ (T,\theta) \text{ domain-feasible on } X_I \}$ be the set of realizable prediction vectors on $I$. We build an outer-envelope $\cV_{P,I} \supseteq \mathcal{F}_I(P)$ taking one of two representations:
-\begin{enumerate}
-  \item a finite union of exact rational linear subspaces $\mathcal{U} = \bigcup_{r=1}^{R} \spn(Q_r)$ with $R \le M_{\max}$ (default $M_{\max} = 64$) and $Q_r \in \Q^{n_I \times q_r}$, where each constant leaf \texttt{cst} yields $\spn(\mathbf{1}_{n_I})$ and each variable leaf $x_j$ is tracked as a fixed vector $X_{I,j} \in \Q^{n_I}$; or
-  \item an outward-rounded coordinate box $\cB = \prod_{i \in I} [\underline{v}_i, \overline{v}_i] \subseteq [-\infty, +\infty]^{n_I}$ evaluated in exact rational interval arithmetic for $\{+,-,\times,/,\mathrm{sq}\}$ and 110-bit outward-rounded \texttt{mpmath} interval arithmetic for $\{\mathrm{sqrt}, \exp, \log, \sin, \cos\}$ \citep{moore2009introduction}.
-\end{enumerate}
-
-The recursive routine $\textsc{ComputeEnvelope}(P, X_I, M_{\max})$ propagates exact fixed vectors and linear subspaces bottom-up:
+The recursive routine $\textup{\textsc{ComputeEnvelope}}(P, X_I, M_{\max})$ constructs an outer-envelope $\cV_{P,I} \supseteq \mathcal{F}_I(P)$ as either (i) a finite union of at most $M_{\max}$ exact rational linear subspaces $\bigcup_{r=1}^{R} \spn(Q_r)$ ($R \le M_{\max}$, default $M_{\max}=64$, $Q_r \in \Q^{n_I \times q_r}$) or (ii) an outward-rounded coordinate box $\cB = \prod_{i \in I} [\underline{v}_i, \overline{v}_i] \subseteq [-\infty,+\infty]^{n_I}$ evaluated in exact rational arithmetic for $\{+,-,\times,/,\mathrm{sq}\}$ and 110-bit outward-rounded \texttt{mpmath} interval arithmetic for $\{\mathrm{sqrt},\exp,\log,\sin,\cos\}$ \citep{moore2009introduction}:
 \begin{itemize}
-  \item \emph{Leaves}: $x_j \mapsto \text{fixed } X_{I,j}$; $\mathrm{cst} \mapsto \spn(\mathbf{1}_{n_I})$.
-  \item \emph{Holes}: $H(s)$ forms the union of recursively computed envelopes over all $e \in \delta^+(s)$; if the union cardinality exceeds $M_{\max}$, it widens immediately to the unconstrained box $\cB_{\mathrm{full}} = [-\infty, +\infty]^{n_I}$.
-  \item \emph{Operators}:
-    \begin{itemize}
-      \item Fixed operands under any operator evaluate to a single outward-rounded interval (or exact rational vector for $\{+,-,\times,/,\mathrm{sq}\}$); branches that violate the operator's natural domain on any row are pruned as empty.
-      \item Sum or difference of two linear subspaces $S_1, S_2$ produces the sum subspace $S_1 + S_2$ (promoting a fixed operand to its one-dimensional span when paired with a subspace).
-      \item Multiplication of a fixed vector $v \in \Q^{n_I}$ with a subspace $S$ (or division of $S$ by a nowhere-zero fixed vector $v$) scales each basis column componentwise: $\mathrm{diag}(v) S$ or $\mathrm{diag}(v)^{-1} S$.
-      \item All other nonlinear operations (such as $\sin(S)$, $\exp(S)$, or $S_1 \times S_2$ for two non-fixed subspaces) widen soundly via interval evaluation of coordinate enclosures $\mathrm{box}(S)$ (tightening $\sin,\cos$ to $[-1,1]^{n_I}$ and $\exp,\mathrm{sq},\mathrm{sqrt}$ to $[0,+\infty)^{n_I}$).
-    \end{itemize}
-  \item \emph{Aggregation}: If any branch produces an interval box, all branches merge into their componentwise bounding box; otherwise, every piece is promoted to a linear subspace and returned as $\bigcup_{r=1}^{R} S_r$ (dropping the zero subspace when $R > 1$).
+  \item \emph{Leaves and holes}: $x_j$ tracks the exact fixed vector $X_{I,j} \in \Q^{n_I}$; $\mathrm{cst}$ maps to $\spn(\mathbf{1}_{n_I})$; a hole $H(s)$ forms the union of child envelopes over $e \in \delta^+(s)$, widening to $[-\infty,+\infty]^{n_I}$ if the union exceeds $M_{\max}$ pieces.
+  \item \emph{Exact rational subspace closure}: When operands carry no interval box, fixed arithmetic operands evaluate exactly over $\Q$ (pruning zero-denominator branches as empty). Otherwise, promoting any fixed vector $v$ to its one-dimensional basis $\{v\}$:
+  \begin{itemize}
+    \item \emph{Sum / difference} ($+,-$): $\spn(A) \pm \spn(B) \subseteq \spn(A \cup B)$;
+    \item \emph{Hadamard bilinear product and squaring} ($\times, \mathrm{sq}$): for $S_1 = \spn(A)$ and $S_2 = \spn(B)$, every componentwise product of $(\sum_a \alpha_a u_a) \odot (\sum_b \beta_b v_b)$ lies in the exact rational subspace $\spn\{ u \odot v : u \in A,\ v \in B \}$ (and $\spn\{ u \odot v : u,v \in A \}$ for $\mathrm{sq}$);
+    \item \emph{One-dimensional ray division} ($/$): if the denominator subspace is one-dimensional $S_2 = \spn(b)$ with $b_i \neq 0$ for all $i \in I$, then every feasible quotient lies in $\spn\{ u / b : u \in A \}$ (if $b_i = 0$ for some $i \in I$, the branch is pruned as domain-infeasible);
+    \item \emph{Constant-vector unary closure}: any unary operator applied to a subspace whose basis columns are all row-constant maps into $\spn(\mathbf{1}_{n_I})$.
+  \end{itemize}
+  \item \emph{Interval widening}: All remaining nonlinear operations (such as $\sin,\cos,\exp,\log,\mathrm{sqrt}$ on non-constant subspaces, or division by a multi-dimensional subspace) widen via outward-rounded interval evaluation of coordinate boxes (tightening $\sin,\cos$ to $[-1,1]^{n_I}$ and $\exp,\mathrm{sq},\mathrm{sqrt}$ to $[0,+\infty)^{n_I}$). If any union branch is a box, all branches merge into their componentwise bounding box.
 \end{itemize}
 
-\subsection{Main Theorem: Certified Multi-Loss Lower Bounds and Benders Cuts}
+\subsection{Main Theorem: Verified Multi-Loss Lower Bounds and Logic-Based Benders Cuts}
 
-Let $S = \spn(Q_S) \subseteq \R^{n_I}$ be a subspace in $\cV_{P,I}$, let $D_s = \mathrm{diag}(s_I)^{-1}$, $\tilde{Q}_S = D_s Q_S$, and $\tilde{y}_I = D_s y_I$. Let $\mathcal{M} = \{I_1, \dots, I_M\}$ partition $\{1,\dots,N\}$ into disjoint atom blocks with nonnegative master variables $t_1, \dots, t_M$ representing block sum losses, and let $\cM(I) \subseteq \{1,\dots,M\}$ index the atoms whose union is $I$. Write $L(P)$ for the edge-literal assignments fixing edges already chosen in $P$, and define the mismatch count
-\begin{equation}
-\label{eq:mismatch}
-\Delta_P(z) = \sum_{(e,1) \in L(P)} (1 - z_e) + \sum_{(e,0) \in L(P)} z_e.
-\end{equation}
+For a subspace $S = \spn(Q_S) \subseteq \R^{n_I}$, let $D_s = \mathrm{diag}(s_I)^{-1}$, $\tilde{Q}_S = D_s Q_S$, and $\tilde{y}_I = D_s y_I$. Let $\cM = \{I_1, \dots, I_M\}$ partition $\{1,\dots,N\}$ into disjoint atom blocks with nonnegative master variables $t_1, \dots, t_M$, and let $\cM(I) \subseteq \{1,\dots,M\}$ index the atoms forming $I$. Write $L(P)$ for edge-literal fixings already made in $P$ and define the mismatch count $\Delta_P(z) = \sum_{(e,1)\in L(P)}(1 - z_e) + \sum_{(e,0)\in L(P)} z_e$.
 
 \begin{theorem}[Soundness of Outer-Envelope Multi-Loss Bounds and Cross-Sample Cuts]
 \label{thm:benders}
@@ -288,39 +303,39 @@ Let $P$ be a partial tree of $\cH_{B,D}(\cG)$, let $I \subseteq \{1,\dots,N\}$ b
   \item \textbf{Outer-Envelope Containment:} $\mathcal{F}_I(P) \subseteq \cV_{P,I}$.
   \item \textbf{Dual-Certified Subspace Bounds:} For any subspace $S = \spn(Q_S) \subseteq \R^{n_I}$:
   \begin{enumerate}
-    \item \emph{(Weighted MSE / Relative)} For any $r \in \Q^{n_I}$ satisfying $\tilde{Q}_S^\top r = 0$,
+    \item \emph{(Weighted MSE / Relative)} For any $r \in \Q^{n_I}$ with $\tilde{Q}_S^\top r = 0$,
     \begin{equation}
     \label{eq:mse_dual}
     \inf_{\hat{y} \in S} \frac{1}{n_I}\|D_s(\hat{y}-y_I)\|_2^2 \;\ge\; \frac{1}{n_I}\max\!\bigl(0,\; 2\tilde{y}_I^\top r - \|r\|_2^2\bigr).
     \end{equation}
-    \item \emph{($\ell_1$ / Quantile)} For any $\nu \in \Q^{n_I}$ with $\tilde{Q}_S^\top \nu = 0$ and $\nu_i \in [\underline{\alpha}, \overline{\alpha}]$ for all $i \in I$, where $[\underline{\alpha},\overline{\alpha}] = [-1,1]$ for $\ell_1$ and $[-q, 1-q]$ for $\tau_q$-quantile,
+    \item \emph{($\ell_1$ / Quantile)} For any $\nu \in \Q^{n_I}$ with $\tilde{Q}_S^\top \nu = 0$ and $\nu_i \in [\underline{\alpha}, \overline{\alpha}]$ ($\forall i \in I$), where $[\underline{\alpha},\overline{\alpha}] = [-1,1]$ for $\ell_1$ and $[-q, 1-q]$ for $\tau_q$-quantile,
     \begin{equation}
     \label{eq:l1_dual}
     \inf_{\hat{y} \in S} \frac{1}{n_I}\sum_{i \in I} \ell_{\cL}\!\left(\frac{\hat{y}_i - y_i}{s_i}\right) \;\ge\; \frac{1}{n_I}\max\!\bigl(0,\; \tilde{y}_I^\top \nu\bigr).
     \end{equation}
-    \item \emph{(Huber)} For any $\nu \in \Q^{n_I}$ with $\tilde{Q}_S^\top \nu = 0$ and $\nu_i \in [-\kappa, \kappa]$ for all $i \in I$,
+    \item \emph{(Huber)} For any $\nu \in \Q^{n_I}$ with $\tilde{Q}_S^\top \nu = 0$ and $\nu_i \in [-\kappa, \kappa]$ ($\forall i \in I$),
     \begin{equation}
     \label{eq:huber_dual}
     \inf_{\hat{y} \in S} \frac{1}{n_I}\sum_{i \in I} H_\kappa\!\left(\frac{\hat{y}_i - y_i}{s_i}\right) \;\ge\; \frac{1}{n_I}\max\!\left(0,\; \tilde{y}_I^\top \nu - \frac{1}{2}\|\nu\|_2^2\right).
     \end{equation}
-    \item \emph{(Squared Log-Residual on Rays)} If $S = \spn(h)$ is one-dimensional and $h_i$ has strict constant sign across $i \in I$, let $[\underline{a}_i, \overline{a}_i]$ enclose $\log(|h_i|/y_i)$ and $w_i = s_i^{-2}$. Then
+    \item \emph{(Squared Log-Residual on Rays)} If $S = \spn(h)$ is one-dimensional and $h_i$ has strict constant sign across $I$, let $[\underline{a}_i, \overline{a}_i]$ enclose $\log(|h_i|/y_i)$ and $w_i = s_i^{-2}$. Then
     \begin{equation}
     \label{eq:log_bound}
     \inf_{\hat{y} \in S \cap \R_{>0}^{n_I}} \frac{1}{n_I}\sum_{i \in I} w_i (\log \hat{y}_i - \log y_i)^2 \;\ge\; \frac{1}{n_I \sum_{i\in I} w_i} \sum_{\substack{i,j \in I \\ i < j}} w_i w_j \max\!\bigl(0,\, \underline{a}_i - \overline{a}_j,\, \underline{a}_j - \overline{a}_i\bigr)^2.
     \end{equation}
   \end{enumerate}
-  Taking the minimum across all $S \in \cV_{P,I}$ (or minimizing $\ell_{\cL}$ coordinatewise over $\cB$ when $\cV_{P,I}$ is a box) produces a valid block mean-risk lower bound $\underline{R}_I(P)$ and a valid full-sample mean-risk lower bound $\frac{n_I}{N}\underline{R}_I(P)$.
-  \item \textbf{Shifted Profiled BIC Stratification:} For $F_{\mathrm{BIC}}$ in \eqref{eq:bic} with variance floor $v_{\min}>0$, if $\underline{R} \le \inf_{T\in\mathcal{C}(P),\theta} R_{\mathrm{MSE}}(T,\theta)$ and $k(P)$ counts fixed \texttt{cst} leaves already present in $P$, then
+  Taking the minimum across $S \in \cV_{P,I}$ (or minimizing $\ell_{\cL}$ coordinatewise over $\cB$) gives a valid block bound $\underline{R}_I(P)$ and full-sample risk lower bound $\frac{n_I}{N}\underline{R}_I(P)$.
+  \item \textbf{Shifted Profiled BIC:} For $F_{\mathrm{BIC}}$ in \eqref{eq:bic} with $v_{\min}>0$, if $\underline{R} \le \inf_{(T,\theta)\in\mathcal{C}(P)\times\Theta^{k(\cdot)}} R_{\mathrm{MSE}}(T,\theta)$ and $k(P)$ counts fixed \texttt{cst} leaves in $P$, then
   \begin{equation}
   \label{eq:bic_bound}
   \inf_{T \in \mathcal{C}(P),\,\theta \in \Theta^{k(T)}} F_{\mathrm{BIC}}(T,\theta) \;\ge\; N\!\left(\log\frac{\underline{v}}{v_{\min}} + \frac{\underline{R}}{\underline{v}}\right) + k(P)\log N, \qquad \underline{v} = \max(\underline{R}, v_{\min}).
   \end{equation}
-  \item \textbf{Pair-Difference Bounds:} Suppose $f_T(x_i;\theta) - f_T(x_j;\theta) \in [\underline{\delta}, \overline{\delta}]$ across all domain-feasible completions of $P$, and let $\Delta = \max(0, \underline{\delta} - (y_i - y_j), (y_i - y_j) - \overline{\delta})$. Then for unscaled $\ell \in \{\mathrm{MSE}, \ell_1, H_\kappa\}$,
+  \item \textbf{Pair-Difference Bounds:} If $f_T(x_i;\theta) - f_T(x_j;\theta) \in [\underline{\delta}, \overline{\delta}]$ across all feasible completions of $P$ and $\Delta = \max(0, \underline{\delta} - (y_i - y_j), (y_i - y_j) - \overline{\delta})$, then for unscaled $\ell \in \{\mathrm{MSE}, \ell_1, H_\kappa\}$,
   \begin{equation}
   \label{eq:pair_bound}
   \ell\bigl(f_T(x_i;\theta) - y_i\bigr) + \ell\bigl(f_T(x_j;\theta) - y_j\bigr) \;\ge\; 2\,\ell(\Delta/2).
   \end{equation}
-  \item \textbf{Cross-Sample Logic-Based Benders Cuts:} If $b_{P,I} = n_I \underline{R}_I(P) \in [0,\infty)$ is a verified block sum-loss lower bound valid over all of $\Theta$, then
+  \item \textbf{Cross-Sample Logic-Based Benders Cuts:} If $b_{P,I} = n_I \underline{R}_I(P) \in [0,\infty)$ holds over all of $\Theta$, then
   \begin{equation}
   \label{eq:benders_cut}
   \sum_{m \in \cM(I)} t_m \;\ge\; b_{P,I}\bigl(1 - \Delta_P(z)\bigr)
@@ -330,78 +345,59 @@ Let $P$ be a partial tree of $\cH_{B,D}(\cG)$, let $I \subseteq \{1,\dots,N\}$ b
 \end{theorem}
 
 \begin{proof}
-\emph{Part 1 (Containment).} Proceed by structural induction on $P$ and remaining hole depth. At leaves, $x_j$ evaluates to $X_{I,j}$ and any $\theta_\ell \in \Theta$ gives $\theta_\ell \mathbf{1}_{n_I} \in \spn(\mathbf{1}_{n_I})$. At a hole $H(s)$, every completion activates some $e \in \delta^+(s)$, so its prediction lies in the union over $e \in \delta^+(s)$; widening to $[-\infty,+\infty]^{n_I}$ beyond $M_{\max}$ preserves containment. At an internal node, linear subspaces are closed under sum, difference, and componentwise scaling by fixed vectors (or division by nowhere-zero fixed vectors). For nonlinear operations or boxes, outward-rounded interval arithmetic encloses the exact real image of every domain-feasible operand, and componentwise box merging contains the union. Branches pruned as empty violate the natural domain on at least one row $i \in I$, contributing nothing to $\mathcal{F}_I(P)$.
+\emph{Part 1 (Containment).} Induct on the structure of $P$ and remaining hole depth. At leaves, $x_j$ equals $X_{I,j}$ and $\theta_\ell \mathbf{1}_{n_I} \in \spn(\mathbf{1}_{n_I})$. At a hole $H(s)$, every completion selects some $e \in \delta^+(s)$, so its image lies in the union over $\delta^+(s)$; widening to $[-\infty,+\infty]^{n_I}$ above $M_{\max}$ preserves containment. At internal nodes, sums/differences of subspaces lie in $\spn(A\cup B)$; any componentwise product $(\sum_a \alpha_a u_a) \odot (\sum_b \beta_b v_b) = \sum_{a,b} \alpha_a\beta_b(u_a\odot v_b)$ lies in $\spn\{u\odot v\}$ (and analogously for $\mathrm{sq}$); dividing $\sum_a \alpha_a u_a$ by a nonzero scalar multiple $\beta b$ ($\beta \neq 0$, $b_i \neq 0$) equals $\sum_a (\alpha_a/\beta)(u_a/b) \in \spn\{u/b\}$; any unary operator on a constant vector yields a constant vector in $\spn(\mathbf{1}_{n_I})$. Outward-rounded interval evaluation and box merging enclose all remaining nonlinear images, and pruned branches violate the natural domain on at least one row $i\in I$.
 
-\emph{Part 2 (Dual Subspace Bounds).} Fix any $\hat{y} \in S$ and set $u = D_s \hat{y} \in \mathrm{col}(\tilde{Q}_S)$ and $e = u - \tilde{y}_I$.
-\begin{itemize}
-  \item[(a)] Because $\tilde{Q}_S^\top r = 0$ implies $u^\top r = 0$, we obtain $e^\top r = -\tilde{y}_I^\top r$, so
-  \[
-  0 \le \|e + r\|_2^2 = \|e\|_2^2 - 2\tilde{y}_I^\top r + \|r\|_2^2,
-  \]
-  giving $\|e\|_2^2 \ge 2\tilde{y}_I^\top r - \|r\|_2^2$. Since $\|e\|_2^2 \ge 0$, dividing by $n_I$ yields \eqref{eq:mse_dual} (with equality when $r$ is the exact orthogonal projection of $\tilde{y}_I$ onto $\mathrm{col}(\tilde{Q}_S)^\perp$).
-  \item[(b)] The convex conjugate of $|\cdot|$ is $0$ on $[-1,1]$ and $+\infty$ elsewhere; the conjugate of $\rho_q(z) = \max(qz, (q-1)z)$ is $0$ on $[q-1, q]$ and $+\infty$ elsewhere \citep{rockafellar1970convex}. Setting $w = -\nu$ gives $w_i \in [-1,1]$ (for $\ell_1$) or $w_i \in [q-1, q]$ (for $\tau_q$-quantile when $\nu_i \in [-q, 1-q]$). By Fenchel's inequality, $\ell(e_i) \ge w_i e_i - \ell^\star(w_i) = -\nu_i e_i$. Summing over $i \in I$ and using $u^\top \nu = 0$ yields $\sum_{i\in I} \ell(e_i) \ge -\nu^\top(u - \tilde{y}_I) = \tilde{y}_I^\top \nu$, proving \eqref{eq:l1_dual}.
-  \item[(c)] The Huber conjugate is $H_\kappa^\star(w) = \frac{1}{2}w^2$ on $[-\kappa, \kappa]$ and $+\infty$ outside. Setting $w = -\nu \in [-\kappa, \kappa]^{n_I}$ with $u^\top \nu = 0$, Fenchel's inequality gives
-  \[
-  \sum_{i\in I} H_\kappa(e_i) \ge \sum_{i\in I} \left(-\nu_i e_i - \frac{1}{2}\nu_i^2\right) = \tilde{y}_I^\top \nu - \frac{1}{2}\|\nu\|_2^2,
-  \]
-  proving \eqref{eq:huber_dual}.
-  \item[(d)] Any positive vector in $S = \spn(h)$ satisfies $\hat{y} = \alpha h$ with $\alpha h_i > 0$ for all $i \in I$, so $\log \hat{y}_i - \log y_i = b + a_i$ where $b = \log|\alpha|$ and $a_i = \log(|h_i|/y_i)$. Minimizing $\sum_{i \in I} w_i (b + a_i)^2$ over $b \in \R$ yields $b^\star = -(\sum_i w_i a_i)/W$ ($W = \sum_{i\in I} w_i$) and exact minimum
-  \[
-  \sum_{i\in I} w_i (a_i + b^\star)^2 = \frac{1}{W} \sum_{i < j} w_i w_j (a_i - a_j)^2.
-  \]
-  Since $a_i \in [\underline{a}_i, \overline{a}_i]$, we have $|a_i - a_j| \ge \max(0, \underline{a}_i - \overline{a}_j, \underline{a}_j - \overline{a}_i)$, establishing \eqref{eq:log_bound}.
-\end{itemize}
-For a coordinate box $\cB$, minimizing $\ell_{\cL}$ coordinatewise gives $\ell_{\cL}(\max(\underline{r}_i, \min(\overline{r}_i, 0)))$. Because $\ell_{\cL} \ge 0$ on all rows $i \notin I$, $\frac{1}{N}\sum_{i=1}^{N} \ell_{\cL}(r_i) \ge \frac{1}{N}\sum_{i\in I} \ell_{\cL}(r_i) \ge \frac{n_I}{N} \underline{R}_I(P)$.
+\emph{Part 2 (Dual Subspace Bounds).} Fix $\hat{y} \in S$ and set $u = D_s\hat{y} \in \mathrm{col}(\tilde{Q}_S)$, $e = u - \tilde{y}_I$.
+(a)~Since $\tilde{Q}_S^\top r = 0$ implies $u^\top r = 0$, $0 \le \|e + r\|_2^2 = \|e\|_2^2 - 2\tilde{y}_I^\top r + \|r\|_2^2$, proving \eqref{eq:mse_dual}.
+(b)~The convex conjugate of $|\cdot|$ is $0$ on $[-1,1]$ (else $+\infty$) and of $\rho_q(z) = \max(qz,(q-1)z)$ is $0$ on $[q-1,q]$ \citep{rockafellar1970convex}. Setting $w = -\nu$ satisfies $w_i \in [-1,1]$ (for $\ell_1$) or $w_i \in [q-1,q]$ (when $\nu_i \in [-q,1-q]$). By Fenchel's inequality and $u^\top \nu = 0$, $\sum_{i\in I}\ell(e_i) \ge -\nu^\top(u-\tilde{y}_I) = \tilde{y}_I^\top \nu$, proving \eqref{eq:l1_dual}.
+(c)~The Huber conjugate is $H_\kappa^\star(w) = \frac{1}{2}w^2$ on $[-\kappa,\kappa]$ (else $+\infty$). With $w=-\nu \in [-\kappa,\kappa]^{n_I}$ and $u^\top \nu = 0$, Fenchel's inequality gives $\sum_{i\in I} H_\kappa(e_i) \ge \tilde{y}_I^\top \nu - \frac{1}{2}\|\nu\|_2^2$, proving \eqref{eq:huber_dual}.
+(d)~Any positive vector in $\spn(h)$ has $\hat{y} = \alpha h$ ($\alpha h_i > 0$), so $\log\hat{y}_i - \log y_i = b + a_i$ with $b = \log|\alpha|$ and $a_i = \log(|h_i|/y_i)$. Minimizing $\sum_{i\in I} w_i(b+a_i)^2$ over $b\in\R$ gives $W^{-1}\sum_{i<j} w_i w_j(a_i-a_j)^2$ ($W = \sum_{i\in I} w_i$), and $a_i \in [\underline{a}_i,\overline{a}_i]$ yields \eqref{eq:log_bound}. Coordinatewise box minimization and nonnegativity of $\ell_{\cL}$ on $i \notin I$ give $\frac{n_I}{N}\underline{R}_I(P)$.
 
-\emph{Part 3 (BIC).} Let $\phi(r) = \log(\max(r, v_{\min})/v_{\min}) + r/\max(r, v_{\min})$ for $r \ge 0$. Then $\phi'(r) = 1/v_{\min} > 0$ on $[0, v_{\min})$, $\phi'(r) = 1/r > 0$ on $(v_{\min}, \infty)$, and $\phi$ is continuous at $v_{\min}$, so $\phi$ is strictly increasing on $[0,\infty)$. Every completion $T \in \mathcal{C}(P)$ keeps all already-fixed constant leaves of $P$, giving $k(T) \ge k(P)$. Combining $\underline{R} \le R_{\mathrm{MSE}}(T,\theta)$ with $k(P) \le k(T)$ yields \eqref{eq:bic_bound}.
-
-\emph{Part 4 (Pair Difference).} Writing $r_i = f_T(x_i;\theta) - y_i$ and $r_j = f_T(x_j;\theta) - y_j$, we have $r_i - r_j = (f_T(x_i;\theta) - f_T(x_j;\theta)) - (y_i - y_j)$, so $|r_i| + |r_j| \ge |r_i - r_j| \ge \Delta$. Because $\ell \in \{\mathrm{MSE}, \ell_1, H_\kappa\}$ is even, convex, and nondecreasing on $[0,\infty)$, Jensen's inequality gives
-\[
-\frac{1}{2}\bigl(\ell(r_i) + \ell(r_j)\bigr) = \frac{1}{2}\bigl(\ell(|r_i|) + \ell(|r_j|)\bigr) \ge \ell\!\left(\frac{|r_i| + |r_j|}{2}\right) \ge \ell\!\left(\frac{\Delta}{2}\right),
-\]
-proving \eqref{eq:pair_bound}.
-
-\emph{Part 5 (Benders Cut).} Let $(z, t)$ be integer feasible. If $z$ encodes a tree $T \in \mathcal{C}(P)$, then $\Delta_P(z) = 0$ and \eqref{eq:benders_cut} reduces to $\sum_{m \in \cM(I)} t_m \ge b_{P,I}$, valid by Part~2. Otherwise $\Delta_P(z) \ge 1$, so $b_{P,I}(1 - \Delta_P(z)) \le 0 \le \sum_{m \in \cM(I)} t_m$.
+\emph{Parts 3--5 (BIC, Pair Difference, Benders Cut).}
+For $\phi(r) = \log(\max(r,v_{\min})/v_{\min}) + r/\max(r,v_{\min})$, $\phi'(r) = 1/v_{\min} > 0$ on $[0,v_{\min})$ and $\phi'(r) = 1/r > 0$ on $(v_{\min},\infty)$ with continuity at $v_{\min}$; combining monotonicity with $k(T) \ge k(P)$ gives \eqref{eq:bic_bound}. For Part~4, $|r_i| + |r_j| \ge |r_i - r_j| \ge \Delta$; since $\ell \in \{\mathrm{MSE}, \ell_1, H_\kappa\}$ is even, convex, and nondecreasing on $[0,\infty)$, Jensen's inequality gives $\frac{1}{2}(\ell(r_i)+\ell(r_j)) \ge \ell((|r_i|+|r_j|)/2) \ge \ell(\Delta/2)$. For Part~5, if integer $z$ encodes $T \in \mathcal{C}(P)$ then $\Delta_P(z)=0$ and Part~2 applies; otherwise $\Delta_P(z)\ge 1$ and $b_{P,I}(1-\Delta_P(z)) \le 0 \le \sum_{m\in\cM(I)} t_m$.
 \end{proof}
 
-Floating-point routines (QR factorization, HiGHS LP, SLSQP) serve solely to propose candidate dual vectors $r$ or $\nu$ for \eqref{eq:mse_dual}--\eqref{eq:huber_dual}. Before accepting any bound, \SyCert{} orthogonally projects the proposal against $\tilde{Q}_S$ over $\Q$, scales $\nu$ strictly inside $[\underline{\alpha}, \overline{\alpha}]^{n_I}$ if needed, and evaluates the dual value in exact rational arithmetic. Numerical solver imprecision can therefore loosen a lower bound, but cannot make it invalid.
+Floating-point solvers (QR, HiGHS LP, SLSQP) only propose dual vectors $r$ or $\nu$. Before accepting any bound, \SyCert{} projects proposals onto $\mathrm{col}(\tilde{Q}_S)^\perp$ over $\Q$, scales $\nu$ strictly inside $[\underline{\alpha},\overline{\alpha}]^{n_I}$ if needed, and evaluates the dual value in exact rational arithmetic. Numerical solver error can therefore loosen a lower bound, but cannot invalidate it.
 
 % ==============================================================================
 \section{Anytime Branch-and-Certify and Independent Proof Replay}
 \label{sec:search}
 % ==============================================================================
 
-\SyCert{} embeds Theorems~\ref{thm:hull} and~\ref{thm:benders} in an anytime branch-and-certify search that partitions discrete syntax trees and continuous constant hyperrectangles while logging a self-contained proof transcript.
+Figure~\ref{fig:flowchart} summarizes the end-to-end architecture of \SyCert{}, and Algorithm~\ref{alg:sycert} states the depth-$d$ branch-and-certify engine (invoked once at $d=D$ for fixed-depth risk bounds, or looped over $d = 0,\dots,D_{\max}$ for minimum-depth certification). Each frontier node $v = (P_v, \Theta_v, \underline{b}_v, L_v)$ holds a partial or complete tree $P_v$, an optional parameter box $\Theta_v \subseteq \Theta^{k(P_v)}$, an inherited bound $\underline{b}_v$, and active edge literals $L_v$.
 
-\subsection{Algorithmic Structure}
-
-Algorithm~\ref{alg:sycert} states the search at depth bound $d$ (looped over $d = 0, \dots, D_{\max}$ in minimum-depth mode with remaining time split equally across remaining depths, or called once at $d = D$ in fixed-depth risk mode). Each frontier node $v = (P_v, \Theta_v, \underline{b}_v, L_v)$ records a partial or complete tree $P_v$, an optional parameter box $\Theta_v \subseteq \Theta^{k(P_v)}$ (initialized once $P_v$ has no remaining holes), an inherited lower bound $\underline{b}_v$, and active edge literals $L_v$.
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/fig_sycert_flowchart.tex}}
+\caption{Architecture of \SyCert{}: typed preorder decomposition (Theorem~\ref{thm:hull}), anytime branch-and-certify with cross-sample outer-envelope dual witnesses (Algorithm~\ref{alg:sycert} and Theorem~\ref{thm:benders}), optional dashed SCIP master and verifiable policy plug-ins (Proposition~\ref{prop:soundness}), and solver-independent offline proof replay (Theorem~\ref{thm:cert}).}
+\label{fig:flowchart}
+\end{figure}
 
 \begin{algorithm}[t]
 \caption{\SyCert{} Depth-$d$ Branch-and-Certify Engine}
 \label{alg:sycert}
 \footnotesize
 \begin{algorithmic}[1]
-\Require Data $(X,y)$, grammar $\cG$, budget $(B, d)$, loss $\cL$, constant domain $\Theta$, threshold $\tau$ (or $\emptyset$), deadline $T_{\mathrm{end}}$, policy $\pi$, optional primal oracle $\mathcal{O}_{\mathrm{primal}}$.
-\State Build pruned typed hypergraph $\cH_{B,d}(\cG)$ and atom partition $\mathcal{M}$; initialize master $M_d$ on $P(\cH_{B,d})$.
-\State Initialize upper bound $U \gets \infty$ from previous-depth incumbent, optional $\mathcal{O}_{\mathrm{primal}}$, and optional parameter-free primal sweep (all updates verified over $\Q$ / 110-bit intervals).
-\State Initialize frontier $\mathcal{Q} \gets \{ (H(\rho), \emptyset, 0, \emptyset) \}$, terminal bounds $\mathcal{T}_{\mathrm{term}} \gets \emptyset$, step $s \gets 0$.
+\Require Data $(X,y)$, grammar $\cG$, budget $(B, d)$, loss $\cL$, constant box $\Theta$, threshold $\tau$ (or $\emptyset$), deadline $T_{\mathrm{end}}$, policy $\pi$, optional primal oracle $\mathcal{O}_{\mathrm{primal}}$.
+\State Build pruned typed hypergraph $\cH_{B,d}(\cG)$ and atom partition $\cM$; initialize optional master $M_d$ on $P(\cH_{B,d})$.
+\State Initialize $U \gets \infty$ from previous-depth incumbent, optional $\mathcal{O}_{\mathrm{primal}}$, and optional parameter-free sweep (every update verified over $\Q$ / 110-bit intervals).
+\State Initialize frontier $\mathcal{Q} \gets \{(H(\rho), \emptyset, 0, \emptyset)\}$, terminal bounds $\mathcal{T}_{\mathrm{term}} \gets \emptyset$, step $s \gets 0$.
 \While{$\mathcal{Q} \neq \emptyset$ and $\text{clock} < T_{\mathrm{end}}$}
   \State $L \gets \min(\{\underline{b}_v : v \in \mathcal{Q}\} \cup \mathcal{T}_{\mathrm{term}})$.\Comment{Anytime global lower bound}
   \If{$(U < \infty \text{ and } U - L \le \epsilon_{\mathrm{abs}})$ or $(\tau \neq \emptyset \text{ and } (U \le \tau \text{ or } L > \tau))$} \textbf{break} \EndIf
-  \If{master $M_d$ is dirty} solve $M_d$ (time-capped) to obtain preferred edge set $E^\star$ and candidate tree; evaluate candidate. \EndIf
-  \State Select node $v = (P_v, \Theta_v, \underline{b}_v, L_v) \in \mathcal{Q}$ via $\pi.\textsc{SelectNode}$ (forced best-bound every 8th step).
-  \State Select proof action $a_v$ from legal menu (\texttt{project\_span}, \texttt{refine\_block}, \texttt{pair\_difference}, \texttt{split\_sign}, \texttt{defer}) via $\pi.\textsc{SelectProofAction}$.
-  \State Compute verified witness $w_v$ and bound $b_v \gets \max(\underline{b}_v, \mathrm{obj}(w_v))$ (if $P_v$ is complete, also check parameter-box interval bound over $\Theta_v$).
-  \State If $b_v > 0$ applies to full $\Theta$, add logic-based Benders cut \eqref{eq:benders_cut} to $M_d$ and mark $M_d$ dirty.
+  \If{optional master $M_d$ is enabled and dirty} solve $M_d$ (time-capped) for preferred edges $E^\star$ and candidate AST; verify candidate. \EndIf
+  \State Select $v = (P_v, \Theta_v, \underline{b}_v, L_v) \in \mathcal{Q}$ via $\pi.\textsc{SelectNode}$ (forced best-bound every 8th step).
+  \State Select proof action $a_v$ (\texttt{project\_span}, \texttt{refine\_block}, \texttt{pair\_difference}, \texttt{split\_sign}, \texttt{defer}) via $\pi.\textsc{SelectProofAction}$.
+  \State Compute verified witness $w_v$ and $b_v \gets \max(\underline{b}_v, \mathrm{obj}(w_v))$ (plus parameter-box interval bound over $\Theta_v$ if $P_v$ is complete).
+  \State If $M_d$ is enabled and $b_v > 0$ holds over full $\Theta$, add logic-based Benders cut \eqref{eq:benders_cut} to $M_d$ and mark dirty.
   \If{$b_v \ge U$ or $(\tau \neq \emptyset \text{ and } b_v > \tau)$}
-    \State Record $b_v$ in $\mathcal{T}_{\mathrm{term}}$ and prune $v$; \textbf{continue}.
+    \State Append $b_v$ to $\mathcal{T}_{\mathrm{term}}$ and prune $v$; \textbf{continue}.
   \EndIf
   \If{$P_v$ contains unresolved holes}
-    \State Select hole path $p$ via $\pi.\textsc{SelectBranch}$ and expand into children $\{ (P_v[p \leftarrow \mathrm{alt}_e], \emptyset, b_v, L_v \cup \{(e,1)\}) \}_{e \in \delta^+(s_p)}$.
+    \State Select hole path $p$ via $\pi.\textsc{SelectBranch}$ and expand into $\{(P_v[p\leftarrow \mathrm{alt}_e], \emptyset, b_v, L_v \cup \{(e,1)\})\}_{e\in\delta^+(s_p)}$.
   \Else\Comment{Complete AST: refine continuous parameter box $\Theta_v$}
-    \State Evaluate midpoint and loss-aligned bounded nonlinear least squares on $\Theta_v$ to tighten $U$.
-    \State If $b_v \ge U$ or $\Theta_v$ is a point, append $b_v$ to $\mathcal{T}_{\mathrm{term}}$; else pick coordinate $j$ via $\pi.\textsc{SelectBranch}$ and bisect $\Theta_v$ (at $0$ if $a_v = \texttt{split\_sign}$, else midpoint).
+    \State Run midpoint and loss-aligned bounded nonlinear least squares on $\Theta_v$; verify candidate before updating $U$.
+    \State If $b_v \ge U$ or $\Theta_v$ is a point, append $b_v$ to $\mathcal{T}_{\mathrm{term}}$; else bisect $\Theta_v$ on coordinate $j$ (at $0$ if \texttt{split\_sign}, else midpoint).
   \EndIf
   \State $s \gets s + 1$.
 \EndWhile
@@ -409,80 +405,50 @@ Algorithm~\ref{alg:sycert} states the search at depth bound $d$ (looped over $d 
 \end{algorithmic}
 \end{algorithm}
 
-Three implementation mechanisms keep Algorithm~\ref{alg:sycert} exact at scale:
-\begin{enumerate}
-  \item \emph{Loss-aligned local primal fitting.} On complete trees with continuous constants, bounded trust-region least squares runs with residual and loss matched to $\cL$ (\texttt{huber} with scale $\kappa$ for Huber; \texttt{soft\_l1} approximation for $\ell_1$ and quantile; scaled or log residuals for relative and log). The floating-point output serves strictly as a candidate point; its actual risk is verified over exact rationals and outward-rounded 110-bit intervals before updating $U$.
-  \item \emph{Outward dyadic summation on large $N$.} When summing exact rational residuals across $N > 256$ rows, unrelated denominators grow rapidly. Each nonzero rational addend is rounded outward onto a dyadic grid retaining at least $160$ significant bits (downward for lower bounds, upward for upper bounds), preserving all inequalities with bounded bit length (Appendix~\ref{app:arith}).
-  \item \emph{Periodic best-bound safeguard.} Every eighth node choice is forced to the lowest-bound frontier node so that no heuristic policy can stall global lower-bound progress indefinitely.
-\end{enumerate}
+On complete trees, bounded trust-region least squares matches the residual formulation to $\cL$ (\texttt{huber} with scale $\kappa$ for Huber; \texttt{soft\_l1} for $\ell_1$ and quantile; scaled or log residuals for relative and log) purely to suggest a candidate parameter point, which is then verified in exact rational/interval arithmetic before updating $U$. For $N > 256$, exact rational sums use 160-bit outward dyadic rounding (Section~EC.1) to prevent denominator explosion while preserving every inequality.
 
-\subsection{Global Soundness and Offline Proof Replay}
-
-\begin{theorem}[Anytime Certificate Soundness and Independent Replay]
+\begin{theorem}[Anytime Certificate Soundness and Solver-Independent Replay]
 \label{thm:cert}
-At termination of Algorithm~\ref{alg:sycert} (by optimality, threshold exclusion, decision limit, or timeout), let $L_d = \min(\{\underline{b}_v : v \in \mathcal{Q}\} \cup \mathcal{T}_{\mathrm{term}})$ and let $U_d$ be the verified risk of the incumbent (or $+\infty$ if none). Then:
+At termination of Algorithm~\ref{alg:sycert} (by gap closure, threshold exclusion, decision cap, or timeout), let $L_d = \min(\{\underline{b}_v : v\in\mathcal{Q}\} \cup \mathcal{T}_{\mathrm{term}})$ and let $U_d$ be the verified incumbent risk (or $+\infty$). Then:
 \begin{enumerate}
-  \item $L_d \le F^\star(d) \le U_d$, and the pruned and remaining open leaves form an exact cover of $\mathcal{T}_{B,d}(\cG) \times \Theta^{k(\cdot)}$;
-  \item whenever the independent checker \textup{\textsc{VerifyCertificate}} accepts the emitted JSON certificate against $(X, y)$, the bracket $L_d \le F^\star(d) \le U_d$ holds independently of the solver, SCIP, and all floating-point search heuristics;
-  \item in minimum-depth mode, if \textup{\textsc{VerifyCertificate}} verifies $L_k > \tau$ for all $k < d$ and $U_d \le \tau$, then $d^\star(\tau) = d$.
+  \item $L_d \le F^\star(B,d) \le U_d$, and the pruned and open proof-tree leaves cover $\mathcal{T}_{B,d}(\cG) \times \Theta^{k(\cdot)}$;
+  \item whenever \textup{\textsc{VerifyCertificate}} accepts the emitted JSON archive against $(X,y)$, the bracket $L_d \le F^\star(B,d) \le U_d$ holds without trusting SCIP, SciPy, or any search policy;
+  \item in minimum-depth mode, if \textup{\textsc{VerifyCertificate}} confirms $L_k > \tau$ for all $k < d$ and an explicit depth-$d$ witness achieves $U_d \le \tau$, then $d^\star(\tau) = d$ under \eqref{eq:mindepth}.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-We induct on the search steps to show that the leaves of the recorded proof tree (pruned leaves in $\mathcal{T}_{\mathrm{term}}$ plus open leaves in $\mathcal{Q}$) cover $\mathcal{T}_{B,d}(\cG) \times \Theta^{k(\cdot)}$, and that each leaf bound $b_v$ lower-bounds $F_{\cL}(T,\theta)$ throughout its cell. Initially, the root hole $H(\rho)$ covers $\mathcal{T}_{B,d}(\cG)$ by Theorem~\ref{thm:hull} with valid lower bound $0$.
-
-At any step, evaluating proof action $a_v$ on node $v$ produces a verified lower bound $b_v \ge \underline{b}_v$ valid across $v$'s cell by Theorem~\ref{thm:benders} (and by outward interval arithmetic over $\Theta_v$ for complete trees, with 160-bit downward dyadic rounding preserving $\le$). If $v$ is pruned, it enters $\mathcal{T}_{\mathrm{term}}$ with bound $b_v$. If $v$ splits on a hole $p$ with state $s_p$, every completion in $\mathcal{C}(P_v)$ activates some outgoing edge $e \in \delta^+(s_p)$, so the child cells cover $v$'s cell and validly inherit $b_v$. If $v$ splits on continuous coordinate $j$ at midpoint or $0$, $[\underline{c}_j, \overline{c}_j] = [\underline{c}_j, m] \cup [m, \overline{c}_j]$, so the child boxes cover $\Theta_v$ and inherit $b_v$. Hence every admissible pair $(T,\theta)$ belongs to some leaf cell $v$, yielding $F_{\cL}(T,\theta) \ge b_v \ge L_d$, and therefore $L_d \le F^\star(d)$.
-
-For the upper bound, Algorithm~\ref{alg:sycert} updates $U_d$ only after checking $T^\dagger \in \mathcal{T}_{B,d}(\cG)$ via $\cH_{B,d}.\texttt{accepts}$, $\theta^\dagger \in \Theta^{k(T^\dagger)}$, and computing $F_{\cL}(T^\dagger, \theta^\dagger)$ via strict outward-rounded interval evaluation on all $N$ rows (rejecting any row that could touch a domain boundary), ensuring $F^\star(d) \le F_{\cL}(T^\dagger, \theta^\dagger) \le U_d$.
-
-\textsc{VerifyCertificate} checks the binary64 SHA-256 digest of $(X, y)$ against \texttt{data\_sha256}, rebuilds $\cH_{B,d}(\cG)$, verifies every structural and parameter split covers its parent, re-checks every block envelope and dual witness ($\tilde{Q}_S^\top \nu = 0$, dual box feasibility, exact rational dual objective) or interval bound directly from $(X,y)$, re-evaluates the incumbent over all $N$ rows, and verifies that $L_d$ equals the minimum leaf bound. Acceptance therefore certifies Part~1 without trusting SCIP, SciPy, or the search policy. Part~3 follows from \eqref{eq:mindepth}.
+We induct on search steps to maintain two invariants: the terminal leaves $\mathcal{T}_{\mathrm{term}}$ and open leaves $\mathcal{Q}$ cover $\mathcal{T}_{B,d}(\cG) \times \Theta^{k(\cdot)}$, and every leaf bound $b_v$ lower-bounds $F_{\cL}(T,\theta)$ over its cell. At step $0$, $H(\rho)$ covers $\mathcal{T}_{B,d}(\cG)$ by Theorem~\ref{thm:hull} with valid bound $0$. At each step, Theorem~\ref{thm:benders} (and outward interval evaluation over $\Theta_v$ with 160-bit downward dyadic rounding) guarantees $b_v \ge \underline{b}_v$ is valid throughout $v$'s cell. Pruning transfers $v$ to $\mathcal{T}_{\mathrm{term}}$; expanding a hole $H(s_p)$ over all $e \in \delta^+(s_p)$ covers $\mathcal{C}(P_v)$; bisecting $[\underline{c}_j,\overline{c}_j]$ at $m$ covers $\Theta_v$. Hence every $(T,\theta) \in \mathcal{D}_{B,d}(X)$ lies in some leaf cell $v$, giving $F_{\cL}(T,\theta) \ge b_v \ge L_d$. For the upper bound, Algorithm~\ref{alg:sycert} updates $U_d$ only after checking $T^\dagger \in \mathcal{T}_{B,d}(\cG)$ via $\cH_{B,d}.\texttt{accepts}$, $\theta^\dagger \in \Theta^{k(T^\dagger)}$, and all-row strict outward interval evaluation (rejecting any domain-boundary contact). \textup{\textsc{VerifyCertificate}} checks the binary64 SHA-256 digest of $(X,y)$, rebuilds $\cH_{B,d}(\cG)$, verifies every split cover, re-checks every dual orthogonality, box constraint, and interval bound directly from $(X,y)$, re-evaluates the incumbent over all $N$ rows, and confirms $L_d$ equals the minimum leaf bound. Part~3 follows from \eqref{eq:mindepth} and Remark~\ref{rem:attainment}.
 \end{proof}
 
+Note that Theorem~\ref{thm:cert} proves soundness at arbitrary interruption rather than finite-time closure on nonconvex continuous subproblems, and ``solver-independent'' denotes independence from SCIP, SciPy, and heuristic policies (the producer and checker share the exact rational/interval arithmetic implementation in the artifact repository).
+
 \paragraph{Replay Walkthrough on \texttt{T13\_Feyn\_I.44.4\_work} at $N=10{,}000$.}
-For $y = E\log(V/W)$ at $N=10{,}000$, seed 42, $B=13$, $\tau = 10^{-8}$ (with targeted depth-$3$ upper witness $E\log(V/W)$ supplied), \SyCert{} certifies depths $0,1,2$ automatically via 32-row prediction-subspace projections (\texttt{project\_span} on rows $[0,32)$) plus nonnegativity on the remaining $9{,}968$ rows:
+For $y = E\log(V/W)$ at $N=10{,}000$, seed $42$, $B=13$, $\tau = 10^{-8}$, with the depth-$3$ witness $E\log(V/W)$ supplied to $\mathcal{O}_{\mathrm{primal}}$, \SyCert{} automatically excludes depths $0,1,2$ using 32-row subspace projections on rows $[0,32)$ plus nonnegativity on the remaining $9{,}968$ rows:
 \begin{itemize}
-  \item Depth $0$ ($1$ leaf): only root leaf $E$ matches target energy dimensions, yielding $L_0 > 10^{-8}$;
-  \item Depth $1$ ($1$ leaf): no additional depth-$1$ expressions carry energy dimensions, yielding $L_1 > 10^{-8}$;
-  \item Depth $2$ ($25$ leaves spanning $11$ shallow directions): exact rational QR projection establishes $L_2 = 9.074017\times 10^{-4} > 10^{-8}$;
-  \item Depth $3$ ($1$ witness leaf): all-row outward-rounded interval evaluation of $E\log(V/W)$ certifies $U_3 = 2.468439\times 10^{-32} \le 10^{-8}$.
+  \item Depth $0$ ($1$ leaf): only $E$ matches target energy dimensions, giving $L_0 > 10^{-8}$;
+  \item Depth $1$ ($1$ leaf): the $6$ energy-consistent depth-$1$ trees (such as $E+E$ and $c\cdot E$) all lie in the same one-dimensional span $\spn(E)$, giving $L_1 > 10^{-8}$;
+  \item Depth $2$ ($25$ leaves spanning $11$ directions): exact rational QR projection proves $L_2 = 9.074017\times 10^{-4} > 10^{-8}$;
+  \item Depth $3$ ($1$ witness leaf): all-row outward interval evaluation of $E\log(V/W)$ certifies $U_3 = 2.468439\times 10^{-32} \le 10^{-8}$.
 \end{itemize}
-The archived bundle (\texttt{certificates/T13\_N10000\_min\_depth3\_cert.json.gz}) replays all $28$ leaves offline, certifying $d^\star(10^{-8}) = 3$.
+The archived bundle (\texttt{certificates/T13\_N10000\_min\_depth3\_cert.json.gz}) replays all $28$ leaves offline, certifying $d^\star(10^{-8})=3$ (and in fact $d^\star(\tau)=3$ for every $\tau \in [10^{-30}, 9\times 10^{-4}]$ under the declared grammar).
 
 % ==============================================================================
-\section{Verifiable Search Policies and Proof-Triggered LLM Guidance}
+\section{Computational Extension: Verifiable Search Policies and \texorpdfstring{\SyCertPD{}}{SyCert-PD}}
 \label{sec:llm}
 % ==============================================================================
 
-Four decisions in Algorithm~\ref{alg:sycert} affect runtime without altering the feasible set: frontier node choice, proof-action choice (sample block, pair cut, or sign split), branching choice (syntax hole, production order, parameter coordinate, or LP branching inside SCIP via a custom \texttt{Branchrule}), and primal candidate proposal.
+Four search choices in Algorithm~\ref{alg:sycert} affect runtime without altering the feasible set: frontier node choice, proof-action choice, branching choice (syntax hole, parameter coordinate, or LP branching in SCIP via a custom \texttt{Branchrule}), and primal candidate proposal. To allow learned branching models \citep{khalil2016learning,gasse2019exact} or language models to guide these choices safely, every policy communicates with \SyCert{} through an anonymous, 0-based indexed menu of legal options paired solely with numeric search features (reachable unit count, remaining depth, parameter span, subspace dimension, pair violation, LP fractionality, pseudocost, and observed dual gain).
 
-\subsection{Anonymous Action Menus and Deterministic Gating}
+All menu proposals pass through \texttt{ProofActionValidator}, which enforces strict JSON decoding (rejecting duplicate keys and nonfinite constants) and membership in the current menu, defaulting deterministically to \texttt{choices[0]} upon any violation. To amortize inference latency on a local 7B model, singleton menus ($|\text{choices}|=1$) bypass inference with zero latency and each depth caps non-singleton LLM calls. In the proof-triggered primal extension \SyCertPD{}, whenever the preceding level's verified bound satisfies $L_{d-1} > \tau$ (\texttt{prev\_excluded}), \SyCert{} computes least-squares residual moments and correlations of the best depth-$(d-1)$ root subspace against elementary bases ($\sin x_j, x_j^2, \log(x_i/x_j)$) and queries the LLM for up to four compact expressions (with optional constants $c_0, c_1$). Every string passes an AST whitelist parser before SymPy conversion, is filtered by $\cH_{B,d}.\texttt{accepts}$, fitted by bounded nonlinear least squares, and verified in exact rational/interval arithmetic before updating $U_d$.
 
-Every policy interacts with \SyCert{} exclusively through an anonymous, 0-based indexed menu of legal options paired with numeric search features (reachable unit count, remaining depth, parameter span, subspace dimension, pair violation, LP fractionality, pseudocost \citep{khalil2016learning,gasse2019exact}, and observed dual gain). No variable semantics, equation names, or ground-truth identifiers cross this boundary.
-
-All proposed selections pass through \texttt{ProofActionValidator}, which enforces strict JSON decoding (rejecting duplicate keys and nonfinite constants), checks template schemas and integer bounds, and verifies membership in the exact menu. Any invalid output is logged and deterministically replaced by \texttt{choices[0]}.
-
-Querying a 7B language model at every micro-decision (including singleton menus with $|\text{choices}| = 1$) devotes most of the wall-clock budget to inference latency. We therefore apply \emph{budget-amortized strategic control}: singleton menus skip inference with zero latency, prompts carry explicit 0-based integer indices, and each depth level caps non-singleton LLM calls before handing deeper decisions to the deterministic fallback.
-
-\subsection{Certified Reflection and Proof-Triggered Typed Synthesis (\texorpdfstring{\SyCertPD{}}{SyCert-PD})}
-
-Unlike unconstrained LLM formula generators, \SyCertPD{} couples language-model synthesis strictly to verified proof states:
-\begin{enumerate}
-  \item \emph{Certified Exclusion Guard.} Upon entering depth $d \ge 1$, the solver checks whether the preceding level's verified lower bound satisfies $L_{d-1} > \tau$ (\texttt{prev\_excluded}).
-  \item \emph{Outer-Envelope Residual Reflection.} Whenever \texttt{prev\_excluded} holds, \SyCert{} computes the least-squares residual of the best subspace in the depth-$(d-1)$ root outer-envelope along with its skewness, excess kurtosis, and correlations against elementary bases ($\sin x_j, x_j^2, \log(x_i/x_j)$).
-  \item \emph{Grammar-Filtered Synthesis.} Conditioned on the proven exclusion bound $L_{d-1}$, the residual summary, and the anonymous unit structure, the LLM proposes up to four compact expressions (with optional constants $c_0, c_1$). Each expression is parsed to an AST, checked against the cached typed hypergraph $\cH_{B,d}.\texttt{accepts}$, fitted by bounded nonlinear least squares, and verified in exact rational/interval arithmetic before updating $U_d$.
-\end{enumerate}
-
-\begin{proposition}[Policy-Independent Soundness and Transcript Verifiability]
+\begin{proposition}[Interface Soundness and Transcript Verifiability]
 \label{prop:soundness}
-Let $\pi$ be any deterministic, randomized, learned, or adversarial search policy (including an LLM controller emitting malformed JSON, out-of-range menu indices, or dimensionally invalid expressions) coupled to \SyCert{} via \texttt{ProofActionValidator} and $\cH_{B,d}.\texttt{accepts}$. Then:
-\begin{enumerate}
-  \item Every risk bracket $[L_d, U_d]$ and minimum-depth certification returned by \SyCert{} remains strictly valid ($L_d \le F^\star(d) \le U_d$).
-  \item The complete action transcript $\mathcal{A}$ (including rejected proposals, forced best-bound choices, and certified reflection steps) is committed via \texttt{action\_log\_sha256} and independently verified by \texttt{policy\_replay} without re-invoking $\pi$.
-\end{enumerate}
+For any deterministic, randomized, learned, or adversarial policy $\pi$ coupled to Algorithm~\ref{alg:sycert} through \texttt{ProofActionValidator} and $\cH_{B,d}.\texttt{accepts}$, every returned risk bracket $[L_d, U_d]$ and minimum-depth certification remains strictly valid ($L_d \le F^\star(B,d) \le U_d$), and the complete action transcript $\mathcal{A}$ is committed via \texttt{action\_log\_sha256} and verified by \texttt{policy\_replay} without re-invoking $\pi$.
 \end{proposition}
 
 \begin{proof}
-A policy affects Algorithm~\ref{alg:sycert} only by choosing an index from a finite menu of legal search actions or by proposing a primal candidate expression. For menu selections, \texttt{ProofActionValidator} guarantees that the executed choice lies in the pre-constructed legal menu (defaulting to \texttt{choices[0]} upon any syntax, schema, or membership error). Every legal menu action invokes either a valid Theorem~\ref{thm:benders} bound primitive or a covering Theorem~\ref{thm:cert} split, preserving the inductive cover and lower-bound invariants of Theorem~\ref{thm:cert} identically. For primal synthesis, every proposed expression must pass $\cH_{B,d}.\texttt{accepts}$, parameter inclusion $\theta \in \Theta^{k(T)}$, and strict all-row outward-rounded interval evaluation prior to updating $U_d$; any malformed, unconvertible, or ill-typed candidate is discarded without modifying $\mathcal{Q}$ or $L_d$. Finally, \texttt{policy\_replay} verifies \texttt{action\_log\_sha256}, replays every proposal through \texttt{ProofActionValidator}, checks that every SCIP callback split branches on a strictly fractional local variable, checks that every reflection follows a verified exclusion $L_{d-1} > \tau$, and aligns every frontier, proof, and branch event one-to-one with the recorded proof tree.
+This follows directly from the interface invariants. For menu actions, \texttt{ProofActionValidator} restricts execution to pre-constructed legal choices (falling back to \texttt{choices[0]} on any error), each invoking a valid Theorem~\ref{thm:benders} bound primitive or covering Theorem~\ref{thm:cert} split. For primal proposals, invalid syntax, unconvertible ASTs, or out-of-grammar expressions are rejected prior to exact all-row interval verification without altering $\mathcal{Q}$ or $L_d$. The verifier \texttt{policy\_replay} checks \texttt{action\_log\_sha256}, replays every proposal through \texttt{ProofActionValidator}, checks strict fractionality on SCIP callbacks, checks $L_{d-1} > \tau$ on reflection events, and aligns every logged event one-to-one with the proof tree.
 \end{proof}
 
 % ==============================================================================
@@ -490,29 +456,19 @@ A policy affects Algorithm~\ref{alg:sycert} only by choosing an index from a fin
 \label{sec:experiments}
 % ==============================================================================
 
-We evaluate \SyCert{} and \SyCertPD{} through five computational studies isolating each component:
-\begin{itemize}
-  \item \textbf{Study~A (Full-Sample Certified Minimum Depth):} $N \in \{100, 1{,}000, 10{,}000\}$ across $16$ public transcendental benchmarks and $24$ frozen anonymous blind families ($360$ solves).
-  \item \textbf{Study~B and B+ (Multi-Loss Certification and Gross Outliers):} six objectives across four noise regimes ($576$ solves) plus a $5\%$ $\pm 5.0$ gross-outlier stress test ($72$ solves).
-  \item \textbf{Study~C, C+, and C2 (Search Policies and Proof-Triggered LLM Synthesis):} controlled six-policy ablation ($144$ solves), an unconstrained primal LLM comparator modeled after SymbolicSGA ($48$ solves), a paired proof-triggered causal ablation ($48$ solves), and a progressive-depth \SyCertPD{} admissibility audit ($24$ solves).
-  \item \textbf{Study~0-T (Monolithic Formulation Audit):} $192$ exact SCIP~10.0 solves comparing big-$M$ dimensional flows against monolithic \texttt{Typed-Hull-SCIP}.
-  \item \textbf{Appendix~B (Standalone Primal Matheuristics):} decoupled evaluation of evolutionary--MINLP primal heuristics across $3{,}766$ public physics runs and $70$ Strogatz ODE runs.
-\end{itemize}
+We evaluate \SyCert{} across five computational studies: (1)~\textbf{Study~A} ($480$ solves up to $N=10{,}000$, including a four-arm isolation of outer-envelope proofs versus master Benders cuts and depth-by-depth risk frontiers); (2)~\textbf{Study~B and B+} ($576$ multi-loss solves + $72$ gross-outlier solves); (3)~\textbf{Study~C, C+, and C2} ($144$ six-policy solves + $48$ unconstrained primal LLM solves + $48$ paired causal ablation solves + $24$ progressive \SyCertPD{} solves); (4)~\textbf{Study~0-T} ($192$ monolithic SCIP~10.0 solves); and (5)~\textbf{Section~EC.2} (decoupled evaluation of standalone primal matheuristics across $3{,}766$ public physics runs and $70$ Strogatz ODE runs).
 
 \subsection{Experimental Protocol and Frozen Zero-Leakage Benchmark}
 
 \paragraph{Computing Environment.}
-CPU-only MINLP and multi-loss sweeps (Studies~0-T, A, B+, and Appendix~B) ran on 16 single-threaded workers with Python~3.11, SCIP~10.0 / PySCIPOpt~6.2.1 \citep{bolusani2024scip}, SciPy~1.17, and \texttt{mpmath} (110-bit interval arithmetic). Multi-loss and LLM policy suites (Studies~B, C, C+, C2) ran on a Linux workstation equipped with SCIP~10.0.3, LightGBM (for the Dev-trained GBDT baseline), and an RTX~5090 GPU serving a local quantized open-weights model (\texttt{Qwen2.5-Coder-7B-Instruct-Q4\_K\_M} via \texttt{llama-cpp-python} with CUDA~12.8, single-concurrency GPU worker, context length $4{,}096$, temperature $0$ for menu selection). All LLM inference latency is charged directly to total wall time and PAR-2.
+Studies~0-T, A (SCIP arms), B+, and EC.2 ran on 16 single-threaded Linux workers with Python~3.11, SCIP~10.0 / PySCIPOpt~6.2.1 \citep{bolusani2024scip}, SciPy~1.17, and \texttt{mpmath} (110-bit intervals). The pure-Python \texttt{Envelope-NoMaster} isolation arm in Study~A ran on 16 local workers using the identical frozen binary64 datasets and 24\,s cap. Studies~B, C, C+, and C2 ran on a Linux workstation with SCIP~10.0.3, LightGBM, and an RTX~5090 serving local \texttt{Qwen2.5-Coder-7B-Instruct-Q4\_K\_M} via \texttt{llama-cpp-python} (CUDA~12.8, context $4{,}096$, temperature $0$ for menus). All LLM inference latency is charged directly to wall time and PAR-2.
 
 \paragraph{Frozen Zero-Leakage Benchmark (\texttt{joc-blind-2.1}).}
-To avoid pretraining memorization of named physics laws, we generated $36$ synthetic formula families using deterministic PCG64 streams and SHA-256 commitments: $12$ \emph{Dev} families (used strictly for collecting counterfactual frontier labels to train the GBDT baseline; passing any blind family ID to the collector raises an error) and $24$ \emph{Blind} test families spanning depths $2,3,4,5$ ($6, 4, 8, 6$ families respectively). Sixteen blind families carry physical SI dimensions (length inputs $x_0, x_1$, dimensionless $x_2$, dimensionless target) and eight are dimensionless. All $432$ datasets ($36$ families $\times$ $3$ sizes $\times$ $4$ noise regimes) are frozen as anonymous \texttt{.npz} arrays containing only \texttt{x0, x1, x2, y, units, target} with verified SHA-256 hashes. Every certificate emitted across Studies~A, B, B+, C, and C2 passed online replay, and $89$ archived certificates ($1$ targeted T13 $N=10{,}000$, $16$ Study~A $N=10{,}000$, $48$ Study~C2, and $24$ progressive \SyCertPD{}) were independently replayed offline on a separate host outside the optimization environment (Appendix~\ref{app:manifest}).
+To avoid memorization of named physics laws, we built $36$ synthetic families via deterministic PCG64 streams with SHA-256 commitments: $12$ \emph{Dev} families (used solely to train the GBDT baseline; querying any blind ID raises an error) and $24$ \emph{Blind} test families spanning depths $2,3,4,5$ ($6,4,8,6$ families). Sixteen blind families carry SI dimensions (length $x_0, x_1$, dimensionless $x_2$, dimensionless target) and eight are dimensionless. All $432$ datasets are frozen as anonymous \texttt{.npz} arrays (\texttt{x0, x1, x2, y, units, target}). Every emitted certificate across Studies~A, B, B+, C, and C2 passed replay verification, and $89$ archived bundles ($1$ targeted T13 $N=10{,}000$, $16$ Study~A $N=10{,}000$, $48$ Study~C2, and $24$ progressive \SyCertPD{}) replay offline in $47.8$\,s on four cores without SCIP or a GPU (Section~EC.3). Unit checks verified exact set equality between $\cH_{B,D}$ and five brute-force enumerations ($207$ ASTs), exclusion of the Example~\ref{ex:t08} LP witness, $400/400$ valid random-grammar bounds ($2{,}437$ ASTs), tamper rejection, AST expression filtering, and live SCIP \texttt{branchVarVal} callbacks.
 
-\paragraph{Unit Verification.}
-Prior to benchmark runs, automated checks verified exact set equality between $\cH_{B,D}$ and five independent brute-force enumerations ($207$ typed ASTs), exclusion of the T08 fractional LP witness in Example~\ref{ex:t08}, $400/400$ strictly positive and $0$ invalid lower bounds over $100$ random grammars ($2{,}437$ ASTs across MSE, $\ell_1$, Huber, and relative loss), rejection of altered data, modified bounds, duplicate JSON keys, and truncated transcripts, and live PySCIPOpt \texttt{branchVarVal} callback execution.
+\subsection{Study A: Full-Sample Risk Certification and Master-Cut Isolation up to \texorpdfstring{$N=10{,}000$}{N=10,000}}
 
-\subsection{Study A: Full-Sample Certified Minimum Depth up to \texorpdfstring{$N = 10{,}000$}{N = 10,000}}
-
-Study~A compares three configurations under $B=13$, $D_{\max}=5$, $\tau=10^{-8}$, and a $24$\,s budget across $N \in \{100, 1{,}000, 10{,}000\}$: (i)~a monolithic SCIP primal-oracle baseline (\texttt{Mono-DF}, invoking \texttt{Imp-FI-DF} at each depth with \texttt{decision\_limit=0}; SCIP's internal numerical dual bound does not enter the exact rational proof ledger), (ii)~\SyCert{} (\texttt{Hull-Only}, Theorem~\ref{thm:hull} without Benders cuts), and (iii)~\SyCert{} (\texttt{Full Benders}, Theorems~\ref{thm:hull}--\ref{thm:cert}).
+Study~A compares four configurations under $B=13$, $D_{\max}=5$, $\tau=10^{-8}$, and a $24$\,s budget across $N\in\{100,1{,}000,10{,}000\}$: (i)~\texttt{Mono-DF} (monolithic SCIP primal-oracle baseline with \texttt{decision\_limit=0}; SCIP's numerical dual bound does not enter the exact rational ledger), (ii)~\SyCert{} (\texttt{Hull-Only}, disabling both partial-tree outer-envelopes and master cuts), (iii)~\SyCert{} (\texttt{Envelope-NoMaster}, enabling all Theorem~\ref{thm:benders} outer-envelope proofs while disabling the SCIP master and Benders cut insertion), and (iv)~\SyCert{} (\texttt{Full Benders}, combining outer-envelopes with master Benders cuts).
 
 \input{tables/tab_studyA.tex}
 \input{tables/tab_studyA_common.tex}
@@ -520,103 +476,90 @@ Study~A compares three configurations under $B=13$, $D_{\max}=5$, $\tau=10^{-8}$
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_axis1_depth_multiloss.png}
-\caption{Axis~(1) computational results: (a)~Study~0-T monolithic formulation audit; (b)~Study~A certified minimum depth rates on the 16 public transcendental physics benchmarks; (c)~Study~A common-finite-incumbent mean gap scaling on the 24 frozen blind families; (d)~Study~B+ held-out clean median MSE and 95th-percentile tail error under $5\%$ $\pm 5.0$ gross outliers.}
+\caption{Core certification results: (a)~Study~A four-arm isolation on the 16 public transcendental laws; (b)~depth-by-depth verified risk bounds $L(13,d)$ and $U(13,d)$ on the 24 frozen blind families ($\times$ marks open depth levels where median $L(13,d)=0$); (c)~Study~0-T monolithic SCIP audit; (d)~Study~B+ incumbent clean error under $5\%$ $\pm 5.0$ gross outliers (global $L_3=0$ on all 72 open solves).}
 \label{fig:axis1}
 \end{figure}
 
-Tables~\ref{tab:studyA} and~\ref{tab:studyA_common} and Figure~\ref{fig:axis1}(b--c) show three main patterns:
+Tables~\ref{tab:studyA} and~\ref{tab:studyA_common} and Figure~\ref{fig:axis1}(a--b) establish three findings:
 \begin{enumerate}
-  \item \emph{Cross-sample Benders cuts double $N=10{,}000$ minimum-depth certification.} On the $16$ public transcendental benchmarks, \SyCert{} (Full Benders) certifies minimum depth automatically on $10/16$ ($62.5\%$) at $N=100$ and $N=1{,}000$ in $10.6$--$10.9$\,s, and on $8/16$ ($50.0\%$) at $N=10{,}000$ in $17.3$\,s, doubling \texttt{Hull-Only} ($4/16$, $25.0\%$). All $16/16$ $N=10{,}000$ certified bundles across both cohorts passed offline replay.
-  \item \emph{Complete incumbent coverage and tighter gaps on common subsets.} At $N=10{,}000$, \texttt{Mono-DF} fails to return any finite incumbent on $8/16$ public and $7/24$ blind families, whereas \SyCert{} returns $100\%$ verified finite incumbents across all sizes. On the identical common-finite-incumbent subsets (Table~\ref{tab:studyA_common}), \SyCert{} (Full Benders) achieves a $5.85\times$ smaller mean gap than \texttt{Mono-DF} on Public $N=10{,}000$ ($8/16$ common) and a $10.45\times$ smaller mean gap on Blind $N=10{,}000$ ($17/24$ common).
-  \item \emph{Shallow exclusion versus primal search on blind depth 3--5 families.} On the $24$ blind families ($18/24$ having true depth $\ge 3$ with fitted constants), full closure within $24$\,s remains modest ($3/24$ at $N\le 1{,}000$ and $2/24$ at $N=10{,}000$ for Full Benders, versus $4/24$ and $2/24$ for \texttt{Hull-Only}). Full Benders excludes strictly more shallow depths ($2.00$ vs.\ $1.29$ at $N=100$; $1.83$ vs.\ $1.29$ at $N=1{,}000$), while \texttt{Hull-Only} expands more syntax nodes and reaches smaller primal upper bounds on several open blind families at $N \le 1{,}000$ ($0.0362$ vs.\ $0.3297$) before both converge to nearly identical mean gap ($0.3277$ vs.\ $0.3272$) at $N=10{,}000$.
+  \item \emph{Partial-tree outer-envelopes drive the primary certification gain.} Isolating Theorem~\ref{thm:benders} outer-envelopes without any SCIP master (\texttt{Envelope-NoMaster}) raises public minimum-depth certification from $6/16$ to $11/16$ ($68.8\%$, $8.51$\,s) at $N=100$, from $6/16$ to $10/16$ ($62.5\%$, $9.04$\,s) at $N=1{,}000$, and from $4/16$ to $7/16$ ($43.8\%$, $17.40$\,s) at $N=10{,}000$, while cutting blind $N=10{,}000$ mean gap from $0.3277$ to $0.0832$ (all $120/120$ certificates replay-valid). Adding SCIP master Benders cuts (\texttt{Full Benders}) closes one additional $N=10{,}000$ public law ($8/16$, $50.0\%$) and raises blind $N=1{,}000$ excluded depths ($1.83$ vs.\ $1.71$), at the cost of master-solve overhead that leaves fewer syntax expansions on open deeper blind families.
+  \item \emph{Complete incumbent coverage and tighter gaps on common subsets.} At $N=10{,}000$, \texttt{Mono-DF} fails to return a finite incumbent on $8/16$ public and $7/24$ blind families, whereas all \SyCert{} arms return $100\%$ verified finite incumbents. On identical common-finite-incumbent subsets (Table~\ref{tab:studyA_common}), \texttt{Full Benders} attains a $5.85\times$ smaller mean gap than \texttt{Mono-DF} on Public $N=10{,}000$ ($8/16$ common) and $10.45\times$ smaller on Blind $N=10{,}000$ ($17/24$ common).
+  \item \emph{Honest depth-by-depth frontier on anonymous blind families.} Every automated full closure in Study~A occurred at depth $2$ ($2$--$4/24$ on blind families, $18/24$ of which have true depth $\ge 3$ with fitted constants). Figure~\ref{fig:axis1}(b) shows the verified risk frontier by depth: at $N=100$, \SyCert{} certifies $L(13,d) > \tau$ on $24/24$ blind families at $d=0$ ($7$ grammatically empty with $L_0=+\infty$, $17$ strictly positive) and $24/24$ at $d=1$ (median $L_1 = 2.77\times 10^{-3}$); at $N=10{,}000$, it excludes $24/24$ at $d=0$ and $6/24$ at $d=1$. For $d \ge 2$, median upper bounds drop smoothly ($0.411 \to 0.0145$), while global $L(13,d)$ stays $0$ on open parameterized families within $24$\,s.
 \end{enumerate}
 
 \subsection{Study B and B+: Multi-Loss Certification and Gross-Outlier Stress Test}
 
-Study~B evaluates \SyCert{} across all $24$ blind families, four noise regimes (clean, additive $\sigma=0.01$, multiplicative $5\%$, and mild $5\%$ $10\sigma=0.10$ outliers), and all six objectives (\texttt{mse}, \texttt{l1}, \texttt{huber}, \texttt{relative}, \texttt{log}, \texttt{bic}) for $576$ solves ($16$\,s budget). Study~B+ injects $5\%$ additive $\pm 5.0$ gross corruptions across \texttt{mse}, \texttt{l1}, and \texttt{huber} with loss-aligned local parameter fitting ($72$ solves, $B=9$, $D=3$, $16$\,s budget).
+Study~B runs \SyCert{} across all $24$ blind families, four noise regimes, and six objectives ($576$ solves, $16$\,s cap). Study~B+ injects $5\%$ $\pm 5.0$ additive gross outliers across \texttt{mse}, \texttt{l1}, and \texttt{huber} with loss-aligned local fitting ($72$ solves, $B=9$, $D=3$, $16$\,s cap). All $576/576$ and $72/72$ certificates passed replay verification (Tables~\ref{tab:studyB} and~\ref{tab:studyBp}).
 
 \input{tables/tab_studyB.tex}
 \input{tables/tab_studyBp.tex}
 
-All $576/576$ certificates in Study~B and $72/72$ certificates in Study~B+ passed replay verification (Tables~\ref{tab:studyB} and~\ref{tab:studyBp}). In Study~B, the mild $0.10$ corruption is smaller than the depth-limited approximation residual ($\approx 0.34$), so clean MSE varies little across objectives while confirming exact replay across all six losses (shifted profiled BIC exhibits own-scale objective gaps of $2{,}213$--$2{,}546$ due to $N\log(v/v_{\min})$). Under $5\%$ $\pm 5.0$ gross corruptions (Study~B+, Figure~\ref{fig:axis1}(d)), \texttt{huber} reduces median held-out clean MSE by $45.4\%$ ($0.01329$ vs.\ $0.02435$) and \texttt{l1} by $34.1\%$ ($0.01606$), while both reduce median 95th-percentile tail error by $20.4\%$ ($0.2231$ vs.\ $0.2804$), with paired win/tie/loss counts of $8\text{W}/15\text{T}/1\text{L}$ (\texttt{l1}) and $8\text{W}/14\text{T}/2\text{L}$ (\texttt{huber}) against \texttt{mse}. Mean clean MSE is higher for \texttt{l1} and \texttt{huber} ($0.3376$ and $0.3377$ vs.\ $0.1378$) because one open depth-$3$ family (\texttt{24ce538fa9}) remained on a poor incumbent ($5.352$ vs.\ $0.438$), and global \texttt{risk\_lower} remained $0$ on all $72$ open depth-$3$ solves. Because different losses operate on distinct numerical scales, objective gaps cannot be compared across loss types.
+In Study~B, the mild $10\sigma=0.10$ outlier magnitude sits below the depth-limited residual ($\approx 0.34$), so clean MSE varies modestly while confirming exact multi-loss replay (BIC gaps scale as $2{,}213$--$2{,}546$ due to $N\log(v/v_{\min})$). Under $5\%$ $\pm 5.0$ gross corruptions (Study~B+, Figure~\ref{fig:axis1}(d)), \texttt{huber} lowers median held-out clean MSE by $45.4\%$ ($0.01329$ vs.\ $0.02435$) and \texttt{l1} by $34.1\%$ ($0.01606$), while both reduce median 95th-percentile tail error by $20.4\%$ ($0.2231$ vs.\ $0.2804$), with paired counts of $8\text{W}/15\text{T}/1\text{L}$ (\texttt{l1}) and $8\text{W}/14\text{T}/2\text{L}$ (\texttt{huber}). Mean clean MSE is higher for \texttt{l1}/\texttt{huber} due to one open outlier family (\texttt{24ce538fa9}, $5.352$ vs.\ $0.438$). Importantly, global $L_3$ remained $0$ on all $72$ open depth-$3$ solves within $16$\,s: Study~B+ demonstrates verified incumbent robustness under loss-aligned fitting rather than positive depth-$3$ global lower bounds.
 
-\subsection{Study C, C+, and C2: Search Policies, Proof-Triggered LLM Synthesis, and Admissibility}
+\subsection{Study C, C+, and C2: Search Policies and Proof-Triggered LLM Extension}
 
-Study~C tests six verifiable policies on the $24$ frozen blind families ($N=100$, clean, MSE, $15$\,s nominal budget, $144/144$ replay-valid): \texttt{Default}, \texttt{HeuristicType} (sorting by violation, reachable units, and subspace dimension), \texttt{GBDTProof} (LightGBM trained solely on $490$ counterfactual frontier labels from the $12$ Dev families), \texttt{ShuffledPlacebo} (randomly permuting menu features), \texttt{LLMBranchOnly} (budget-amortized strategic LLM branching, default proof actions), and \texttt{LLMJointProof} (LLM branching, proof-action selection, and 1-step certified reflection). Paired 95\% confidence intervals use $2{,}000$ family-clustered bootstrap replicates.
+Study~C compares six verifiable policies on the $24$ blind families ($N=100$, clean, MSE, $15$\,s nominal cap, $144/144$ replay-valid, $2{,}000$ family-clustered bootstrap replicates). Table~\ref{tab:studyC} and Figure~\ref{fig:axis2}(b) show that search order affects anytime progress (\texttt{ShuffledPlacebo} worsens gap integral to $19.35$ vs.\ $17.68$ for \texttt{Default}, paired 95\% CI $[+0.61, +2.93]$), explicit 0-based menus yield $0.0\%$ rejections across all $144$ solves, \texttt{HeuristicType} closes the most blind families ($3/24$, PAR-2 $26.52$), \texttt{LLMBranchOnly} is statistically indistinguishable from \texttt{Default} ($17.44$ vs.\ $17.68$, CI $[-1.00, +0.48]$), and \texttt{LLMJointProof} degrades gap integral ($21.82$, CI $[+2.09, +5.72]$) due to $8.60$\,s GPU overhead while closing $1/24$ via reflection. Across all six arms, \texttt{scip\_branches} equaled $0.0$ because SCIP presolve solved the small active-cut master at the root; observed differences stem from outer frontier, proof-action, and syntax-branching control.
 
 \input{tables/tab_studyC.tex}
-
-Table~\ref{tab:studyC} and Figure~\ref{fig:axis2}(b) clarify the boundaries of learned and LLM-based search control:
-\begin{itemize}
-  \item \emph{Decision order affects anytime progress.} \texttt{ShuffledPlacebo} degrades normalized dual gap integral relative to \texttt{Default} ($19.35$ vs.\ $17.68$, paired 95\% CI $[+0.61, +2.93]$).
-  \item \emph{Zero menu rejections without full-closure speedups.} Explicit 0-based indexing and singleton fast-paths maintain $0.0\%$ menu rejections across all $144$ solves. \texttt{LLMBranchOnly} yields the lowest mean gap integral among the six arms ($17.44$ vs.\ $17.68$ for \texttt{Default}, including $4.75$\,s of GPU latency), with paired CI $[-1.00, +0.48]$ spanning zero. \texttt{LLMJointProof} spends $8.60$\,s selecting proof blocks and worsens gap integral ($21.82$, paired CI $[+2.09, +5.72]$), although certified reflection closes $1/24$ family (\texttt{PAR-2} $28.90$). \texttt{HeuristicType} closes the most families ($3/24$, \texttt{PAR-2} $26.52$) at the cost of fewer excluded depths ($1.29$ vs.\ $2.00$).
-  \item \emph{SCIP callback trigger condition.} In Study~C, \texttt{scip\_branches} equaled $0.0$ for all six arms because SCIP presolve and root heuristics solved the small active-cut master MILP at the root node. The observed Study~C differences therefore arise from outer frontier, proof-action, and syntax-branching control; live \texttt{branchVarVal} execution inside SCIP is verified separately on presolve-disabled integration tests.
-\end{itemize}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_axis2_llm_causal.png}
-\caption{Axis~(2) verifiable LLM policy results on the 24 frozen blind families: (a)~paired causal ablation of proof-triggered synthesis (\SyCertPD{} vs.\ \texttt{TypedSynth-NoCert}, all 48 final incumbents attained within $\le 6.76$\,s); (b)~24-family bootstrap 95\% CIs of normalized dual gap integral; (c)~physical-unit admissibility and proof certification relative to unconstrained \texttt{SameQwen-SymbolicSGA-Style}.}
+\caption{Computational extension on the 24 frozen blind families: (a)~paired ablation of proof-triggered synthesis (\SyCertPD{} vs.\ \texttt{TypedSynth-NoCert}, all 48 incumbents attained within $\le 6.76$\,s); (b)~24-family bootstrap 95\% CIs of normalized dual gap integral; (c)~physical-unit admissibility and proof certification versus unconstrained \texttt{SameQwen-SymbolicSGA-Style}.}
 \label{fig:axis2}
 \end{figure}
 
-\paragraph{Causal Proof-Triggered Synthesis Ablation (Study~C2).}
-To measure the causal effect of coupling certified depth exclusions to LLM synthesis, Study~C2 compares two arms sharing the same cached typed DAG, strategic branching controller, grammar filter $\cH_{B,d}.\texttt{accepts}$, and $15$\,s nominal budget across all $24$ blind families ($48/48$ certificates archived and offline-replayed):
-\begin{enumerate}
-  \item \texttt{TypedSynth-NoCert}: triggers typed LLM synthesis at depths $d \ge 1$ (up to $2$ calls/family, $48$ calls total) without certificate lower bounds or residual statistics;
-  \item \SyCertPD{} (\texttt{CertTriggered}): triggers synthesis strictly when \texttt{prev\_excluded} ($L_{d-1} > \tau$) holds ($30$ calls total), passing the proven $L_{d-1}$ and outer-envelope residual correlations.
-\end{enumerate}
+\paragraph{Paired Proof-Triggered Ablation (Study~C2) and Admissibility Audit.}
+Study~C2 pairs two arms sharing the same cached typed DAG, strategic branching policy, $\cH_{B,d}.\texttt{accepts}$ filter, and $15$\,s nominal cap ($48/48$ certificates offline-replayed): \texttt{TypedSynth-NoCert} triggers synthesis at $d \ge 1$ ($48$ calls) without certificate bounds, whereas \SyCertPD{} (\texttt{CertTriggered}) triggers only when \texttt{prev\_excluded} holds ($30$ calls) with proven $L_{d-1}$ and residual correlations. As reported in Table~\ref{tab:studyC2} and Figure~\ref{fig:axis2}(a), all $48/48$ final incumbents arrived within $\le 6.76$\,s (strict $\le 15.0$\,s termination on $6/24$ runs per arm; mean runtimes $16.60$\,s and $16.85$\,s due to indivisible final proof calls). Neither arm closed any blind family ($0/24$), and \texttt{CertTriggered} excluded slightly fewer depths ($1.25$ vs.\ $1.62$), while improving training $U$ on $9\text{W}/15\text{T}/0\text{L}$ ($\Delta=-0.1131$, exact sign $p=0.0039$, median $-52.6\%$) and clean MSE on $8\text{W}/15\text{T}/1\text{L}$ ($\Delta=-0.1115$, $p=0.0391$, median $-62.4\%$) with $2.52\times$ more effective cuts and $17.5\%$ less LLM time. Because $4$ of $9$ wins occurred with zero grammar-accepted proposals, the gain reflects the combined triggering schedule and prompting policy rather than prompt content alone.
 
 \input{tables/tab_studyC2.tex}
 
-Table~\ref{tab:studyC2} and Figure~\ref{fig:axis2}(a) document a statistically significant primal improvement under a common $15$\,s cutoff. Per-level certificate timestamps establish conservative upper bounds on final incumbent arrival of $\le 6.759$\,s (\texttt{NoCert}) and $\le 6.588$\,s (\texttt{CertTriggered}), so all $48/48$ primal incumbents were reached well before $15.0$\,s (full-run termination strictly $\le 15.0$\,s occurred on $6/24$ runs per arm, with mean total runtimes $16.60$\,s and $16.85$\,s due to indivisible final proof calls). In the 24-family paired comparison, the full proof-triggered policy yields:
-\begin{itemize}
-  \item \emph{Training upper bound $U$:} $9$ wins, $15$ ties, $0$ losses ($\Delta = -0.1131$, 95\% CI $[-0.2704, -0.0172]$, exact two-sided sign test $p = 0.0039$), reducing median $U$ by $52.6\%$ ($0.0890$ vs.\ $0.1877$);
-  \item \emph{Held-out clean-target MSE:} $8$ wins, $15$ ties, $1$ loss ($\Delta = -0.1115$, 95\% CI $[-0.2666, -0.0165]$, exact sign test $p = 0.0391$), reducing median clean MSE by $62.4\%$ ($0.0743$ vs.\ $0.1974$);
-  \item \emph{Search efficiency:} $2.52\times$ more effective Benders cuts ($12.38$ vs.\ $4.92$) with $17.5\%$ less LLM inference time ($4.18$\,s vs.\ $5.06$\,s), zero parse or AST-conversion failures, and $0.0\%$ menu rejections. Because $4$ of the $9$ training wins occurred on families with zero grammar-accepted proposals, the causal effect belongs to the combined proof-triggered scheduling and prompting policy rather than prompt content alone. Both arms recorded $0/24$ full-depth closure.
-\end{itemize}
-
-\paragraph{Physical Admissibility Audit Against Unconstrained Primal LLM Refinement.}
-We compare \SyCertPD{} against \texttt{SameQwen-SymbolicSGA-Style}, an unconstrained iterative residual-feedback generator modeled after the inference-time SymbolicSGA refinement of \citet{yao2026symboliclm}, using the identical local \texttt{Qwen2.5-Coder-7B} weights and $15$\,s budget (rather than Yao et al.'s post-trained checkpoint). Running \SyCertPD{} with progressive depth-curriculum synthesis ($d=2\to 5$, up to $5$ calls, $24/24$ certificates offline-replayed) achieves $\text{excl\_d}=2.00$, $13.71$ effective cuts, and median clean MSE $0.0641$.
-
-Unconstrained \texttt{SameQwen-SymbolicSGA-Style} obtains lower raw numerical MSE on $21/24$ families (mean $0.0759$, median $0.0114$). Auditing its $24$ best expressions against the declared typed grammar (Figure~\ref{fig:axis2}(c)), however, shows that only $9/24$ ($37.5\%$) are grammatically admissible; on the $16$ physical-unit blind families, it violates SI dimensional consistency on $15/16$ ($93.8\%$) families, emitting physically invalid expressions such as $x_0\log(x_1)+c_1$ (logarithm of length) and $\exp(x_0)-x_1 x_2$ (exponential of length minus length). \SyCertPD{} filters out $153$ illegal proposals, guarantees $24/24$ ($100\%$) physical admissibility ($16/16$ on physical-unit families), certifies depth $0$ and $1$ exclusion on $24/24$ families, and produces $24/24$ offline-replayable certificates. On the $9$ families where \texttt{SameQwen-SymbolicSGA-Style} remained grammatically admissible (predominantly dimensionless), its unconstrained numerical fit retains lower median MSE ($0.0031$ vs.\ $0.0218$).
-
-Because algebraic simplification can modify syntax trees, we verified our SymPy-to-AST converter directly on the $24$ ground-truth blind trees: $24/24$ convert cleanly and match numerically on the grading set, $22/24$ satisfy $\cH_{13,5}.\texttt{accepts}$ (two algebraically rewritten trees expand to depth $6$--$7$), and $10/24$ preserve the unsimplified AST. Re-scoring \texttt{SameQwen-SymbolicSGA-Style} with this converter confirms $0/24$ exact AST recovery and $0/24$ domain-identity recovery ($\mathrm{NRMSE} < 10^{-6}$).
+Comparing progressive \SyCertPD{} ($d=2\to 5$, $24/24$ replayed, $\text{excl\_d}=2.00$, median clean MSE $0.0641$) against an unconstrained local-weight residual-feedback generator (\texttt{SameQwen-SymbolicSGA-Style}, modeled after \citet{yao2026symboliclm} using identical \texttt{Qwen2.5-Coder-7B} weights rather than Yao et al.'s post-trained checkpoint) highlights the admissibility tradeoff (Figure~\ref{fig:axis2}(c)): the unconstrained baseline achieves lower raw MSE on $21/24$ families (median $0.0114$), but only $9/24$ ($37.5\%$) expressions satisfy the declared grammar and $15/16$ ($93.8\%$) physical-unit families violate SI consistency (e.g., $x_0\log(x_1)+c_1$ or $\exp(x_0)-x_1 x_2$). \SyCertPD{} filters $153$ illegal proposals, guarantees $100\%$ physical admissibility, and emits $24/24$ offline-replayable certificates; on the $9$ grammatically admissible families, unconstrained fitting retains lower median MSE ($0.0031$ vs.\ $0.0218$). Converter verification on all $24$ ground-truth blind trees confirms $24/24$ numerical equivalence, $22/24$ budget-legal ASTs, and $0/24$ exact or domain-identity recovery ($\mathrm{NRMSE}<10^{-6}$) for \texttt{SameQwen-SymbolicSGA-Style}.
 
 \subsection{Study 0-T: Monolithic Formulation Audit}
 
-Table~\ref{tab:study0t} audits four monolithic SCIP~10.0 formulations on the $16$ transcendental equations ($N=10$, $D=2$, $B=7$, $3$ seeds $= 48$ solves per formulation, $45$\,s limit). Off-state transcendental operators use bounded local argument copies anchored at $0$ (for $\exp,\sin,\cos$) or $1$ (for $\log$) so inactive disjuncts cannot cut off valid trees (Appendix~\ref{app:arith}).
+Table~\ref{tab:study0t} audits four monolithic SCIP~10.0 encodings on the $16$ transcendental laws ($N=10$, $D=2$, $B=7$, $3$ seeds $=48$ solves each, $45$\,s limit) using anchored off-state transcendental linking (Section~EC.1). Relative to \texttt{Imp-FI} \citep{kim2023learning} ($20.8\%$ optimal, $20.8\%$ unit-feasible), full-tree big-$M$ dimensional flow (\texttt{Imp-FI-DF}) reaches $87.5\%$ optimal ($42/48$) and $100\%$ unit feasibility. Lifting $\cH_{B,2}$ directly into monolithic SCIP (\texttt{Typed-Hull-SCIP}, Remark~\ref{rem:heap}) keeps $100\%$ unit feasibility and cuts B\&B nodes by $45\%$ ($660.4$ vs.\ $1{,}208.4$), but solves only $5/48$ ($10.4\%$) within $45$\,s because lifted flow variables slow per-node spatial NLP relaxations. Separating the typed syntax master from outer-envelope bounds in \SyCert{} avoids this spatial-NLP bottleneck.
 
 \input{tables/tab_study0t.tex}
 
-Relative to \texttt{Imp-FI} \citep{kim2023learning} ($20.8\%$ optimal, $20.8\%$ unit-feasible), full-tree big-$M$ dimensional flow (\texttt{Imp-FI-DF}) raises proven optimality to $87.5\%$ ($42/48$), enforces $100\%$ unit feasibility, lowers mean runtime from $42.37$\,s to $29.51$\,s, and increases mean final dual bound from $7.0\times 10^{-5}$ to $0.04700$ (root dual bounds stay near zero across all four encodings). Lifting the full typed hypergraph directly into monolithic SCIP (\texttt{Typed-Hull-SCIP}, Remark~\ref{rem:heap}) retains $100\%$ unit feasibility and cuts B\&B nodes by $45\%$ ($660.4$ vs.\ $1{,}208.4$), but solves only $5/48$ to optimality within $45$\,s because lifted flow variables slow per-node spatial NLP relaxations. Separating the typed master from sample-wise Benders cuts in \SyCert{} bypasses this spatial-NLP bottleneck and enables $N=10{,}000$ minimum-depth certification in Study~A.
-
 \subsection{Scope Limits and Concluding Remarks}
 
-Three scope limits should be kept in view:
+Three practical scope limits qualify our findings:
 \begin{enumerate}
-  \item \emph{Deep anonymous closure.} On depth-$3$--$5$ anonymous blind families with continuous parameters, $15$--$24$\,s budgets reliably certify shallow-depth exclusions ($\text{excl\_d}=1.25$--$2.00$) and bounded risk intervals, but full minimum-depth closure remains rare ($2$--$4/24$). Convex relaxations for monotone univariate compositions and stronger plug-in primal matheuristics (Appendix~\ref{app:matheuristics}) are natural extensions.
-  \item \emph{Envelope widening and loss conditions.} Outer-envelopes widen to coordinate boxes once a partial-tree union exceeds $M_{\max}=64$ subspaces; pair-difference cuts are restricted to equal-weight MSE, $\ell_1$, and Huber losses; and BIC assumes a predeclared variance floor $v_{\min}>0$ and nominal free-constant leaf count.
-  \item \emph{Language-model boundaries.} An off-the-shelf 7B LLM coupled via \texttt{ProofActionValidator} delivers statistically significant proof-triggered primal gains ($p=0.0039$) without compromising soundness, but does not accelerate full dual closure under short budgets and has not been compared head-to-head against post-trained checkpoints such as SymbolicLM \citep{yao2026symboliclm}. Any external neural or evolutionary proposer can enter \SyCert{}'s verified primal oracle while inheriting exact dimensional legality and replayable depth certificates.
+  \item \emph{Deep parameterized closure and threshold sensitivity.} Certified depth $d^\star(\tau)$ is conditional on the declared grammar, feature representation, constant box $\Theta$, and tolerance $\tau$. Under $15$--$24$\,s budgets on depth-$3$--$5$ anonymous blind families with continuous constants, \SyCert{} reliably certifies shallow exclusions ($d=0,1$) and tight upper bounds, while global lower bounds at $d \ge 2$ frequently remain $0$ (including all $72$ Study~B+ depth-$3$ runs) and full closure occurs on only $2$--$4/24$ families.
+  \item \emph{Envelope widening and loss assumptions.} Partial-tree outer-envelopes widen to coordinate boxes beyond $M_{\max}=64$ subspaces or under non-constant transcendental compositions; pair-difference cuts apply to unscaled MSE, $\ell_1$, and Huber; and BIC relies on a predeclared variance floor $v_{\min}>0$ and nominal free-constant leaf count.
+  \item \emph{Role of language-model heuristics.} Coupling an off-the-shelf 7B LLM via \texttt{ProofActionValidator} preserves soundness and delivers statistically significant proof-triggered primal gains ($p=0.0039$), but does not improve dual closure rates under short budgets and has not been benchmarked against post-trained checkpoints such as SymbolicLM \citep{yao2026symboliclm}.
 \end{enumerate}
 
-By combining rational-unit preorder decomposition, cross-sample outer-envelope Benders cuts, and offline proof replay, \SyCert{} equips symbolic regression with auditable minimum-depth and full-sample risk guarantees.
+By combining rational-unit preorder hypergraphs, cross-sample prediction-subspace outer-envelopes, and solver-independent offline proof replay, \SyCert{} turns bounded-complexity symbolic regression into an auditable lower-and-upper-bound computation up to $N=10{,}000$ observations.
 
 % ==============================================================================
 \bibliographystyle{plainnat}
 \bibliography{references}
 
 % ==============================================================================
-\newpage
+\clearpage
 \appendix
-\section*{Electronic Companion}
-\addcontentsline{toc}{section}{Electronic Companion}
+\pagenumbering{arabic}
+\renewcommand{\thepage}{ec\arabic{page}}
+\setcounter{page}{1}
+\renewcommand{\thesection}{EC.\arabic{section}}
+\renewcommand{\thetable}{EC.\arabic{table}}
+\setcounter{table}{0}
+\fancyhead[L]{\footnotesize\itshape Electronic Companion to SyCert}
+\fancyhead[R]{\footnotesize\itshape Online Supplement — INFORMS Journal on Computing}
 
-\section{Arithmetic Primitives and Monolithic Transcendental Linking}
+\begin{center}
+  {\large\bfseries Electronic Companion}\\[4pt]
+  {\normalsize\itshape Certified Global Risk Bounds and Minimum-Depth Proofs for Typed Symbolic Regression}
+\end{center}
+\vspace{4pt}
+
+\section{Exact Arithmetic Primitives and Monolithic Transcendental Linking}
 \label{app:arith}
 
-\paragraph{Exact Input Rationals and Outward Dyadic Summation.}
-Each binary64 entry of $X$ and $y$ is converted losslessly to $\Q$ via \texttt{fractions.Fraction(float(v))}. Exact operators $\{+,-,\times,/,\mathrm{sq}\}$ evaluate over $\Q$; transcendental operators $\{\mathrm{sqrt}, \exp, \log, \sin, \cos\}$ evaluate in a private 110-bit outward-rounded \texttt{mpmath} interval context (\texttt{MPIntervalContext(prec=110)}) whose endpoints convert exactly to dyadic rationals $\pm m \cdot 2^e$. When summing $N > 256$ rational risk terms, each nonzero addend $p/q \in \Q_{>0}$ is rounded outward onto a dyadic grid with shift $s = \max(0, 160 + \mathrm{bitlen}(q) - \mathrm{bitlen}(p))$:
+\paragraph{Exact Input Rationals and 160-Bit Outward Dyadic Summation.}
+Every binary64 entry of $X$ and $y$ converts losslessly to $\Q$ via \texttt{fractions.Fraction(float(v))}. Exact operators $\{+,-,\times,/,\mathrm{sq}\}$ evaluate over $\Q$; transcendental operators $\{\mathrm{sqrt},\exp,\log,\sin,\cos\}$ evaluate in a private 110-bit outward-rounded \texttt{mpmath} interval context (\texttt{MPIntervalContext(prec=110)}) whose endpoints convert exactly to dyadic rationals $\pm m \cdot 2^e$. When summing $N > 256$ rational risk terms, each nonzero addend $p/q \in \Q_{>0}$ rounds outward onto a dyadic grid with shift $s = \max(0, 160 + \mathrm{bitlen}(q) - \mathrm{bitlen}(p))$:
 \[
 \underline{\mathrm{dyadic}}(p/q) = \frac{\lfloor (p \cdot 2^s)/q \rfloor}{2^s} \le \frac{p}{q} \le \frac{\lceil (p \cdot 2^s)/q \rceil}{2^s} = \overline{\mathrm{dyadic}}(p/q),
 \]
@@ -634,19 +577,19 @@ When $y_{n,\mathrm{op}}=1$, $\alpha_{i,n,\mathrm{op}} = v_{i,2n+1}$ and $v_{i,n}
 \section{Evaluation of Standalone Primal Matheuristics and Operator-Basis Choice}
 \label{app:matheuristics}
 
-To assess standalone evolutionary--MINLP primal heuristics (which can supply upper-bound witnesses to \SyCert{}) without conflating algebraic equivalence and numerical proximity, we separate evaluation into three independent metrics: \texttt{exact\_identity} (exact SymPy simplification of $f - f^\star$ to $0$ without rounding), \texttt{struct\_tol\_1e2} (structural match after $10^{-2}$ coefficient snapping), and \texttt{ood\_lt\_1e4\_pure} (independent out-of-distribution normalized RMSE $< 10^{-4}$ without shortcutting from symbolic flags). On the test pair $1.004x$ versus $x$, this evaluator returns \texttt{exact\_identity=False}, \texttt{struct\_tol\_1e2=True}, raw OOD NRMSE $= 0.004$, and \texttt{ood\_lt\_1e4\_pure=False}.
+To evaluate standalone evolutionary--MINLP primal heuristics (which can supply upper-bound witnesses to \SyCert{}) without conflating algebraic identity and numerical proximity, we decouple scoring into three metrics: \texttt{exact\_identity} (exact SymPy simplification of $f - f^\star$ to $0$ without rounding), \texttt{struct\_tol\_1e2} (structural match after $10^{-2}$ coefficient snapping), and \texttt{ood\_lt\_1e4\_pure} (independent out-of-distribution normalized RMSE $< 10^{-4}$ without shortcutting from symbolic flags). On the diagnostic pair $1.004x$ versus $x$, this evaluator returns \texttt{exact\_identity=False}, \texttt{struct\_tol\_1e2=True}, raw OOD NRMSE $= 0.004$, and \texttt{ood\_lt\_1e4\_pure=False}.
 
-Table~\ref{tab:studyD} reports decoupled results over $3{,}766$ runs on Tier~1B ($71$ Feynman equations), SRSD-120 \citep{matsubara2024rethinking}, and $70$ runs across $14$ Strogatz ODE systems; the \texttt{Scored/Planned} column discloses all $18$ upstream solver failures or $300$-character truncated strings alongside percentages over scored runs (for example, $64/118 = 54.2\%$ pure OOD over scored runs, or $64/120 = 53.3\%$ of planned runs, for \texttt{EvoMINLP-DF ext.} on noisy SRSD-120). On clean SRSD-120 ($360$ runs), the extended dimensional-flow matheuristic (\texttt{EvoMINLP-DF ext.}) attains $26.4\%$ \texttt{exact\_identity} and $73.6\%$ \texttt{ood\_lt\_1e4\_pure} versus $13.9\%$ and $34.2\%$ for \texttt{PySR}. Under $10^{-3}$ noise on SRSD-120, \texttt{PySR} attains higher strict algebraic identity ($12.5\%$ vs.\ $9.3\%$) whereas \texttt{EvoMINLP-DF} leads in pure OOD accuracy ($54.2\%$ vs.\ $31.7\%$). On Strogatz ODEs, we report both an isolated-cache precompiled-Julia run ($41.4\%$ exact identity vs.\ $38.6\%$ base and $27.1\%$ \texttt{PySR}) and a shared-cache execution affected by parallel Julia package-lock contention ($25.7\%$).
+Table~\ref{tab:studyD} reports decoupled results over $3{,}766$ runs on Tier~1B ($71$ Feynman equations), SRSD-120 \citep{matsubara2024rethinking}, and $70$ runs across $14$ Strogatz ODE systems; the \texttt{Scored/Planned} column discloses all $18$ upstream solver failures or $300$-character truncated strings alongside percentages over scored runs (for example, $64/118 = 54.2\%$ pure OOD over scored runs, or $64/120 = 53.3\%$ of planned runs, for \texttt{EvoMINLP-DF ext.} on noisy SRSD-120). On clean SRSD-120 ($360$ runs), \texttt{EvoMINLP-DF ext.} attains $26.4\%$ \texttt{exact\_identity} and $73.6\%$ \texttt{ood\_lt\_1e4\_pure} versus $13.9\%$ and $34.2\%$ for \texttt{PySR}. Under $10^{-3}$ noise on SRSD-120, \texttt{PySR} attains higher strict algebraic identity ($12.5\%$ vs.\ $9.3\%$) whereas \texttt{EvoMINLP-DF} leads in pure OOD accuracy ($54.2\%$ vs.\ $31.7\%$). On Strogatz ODEs, we report both an isolated-cache precompiled-Julia run ($41.4\%$ exact identity vs.\ $38.6\%$ base and $27.1\%$ \texttt{PySR}) and a shared-cache execution affected by parallel Julia package-lock contention ($25.7\%$).
 
 \input{tables/tab_studyD.tex}
 
 \paragraph{Single-Operator Basis Ablation.}
-We also evaluated replacing or augmenting standard elementary operators with the universal single-operator basis $\mathrm{eml}(x,y) = \exp(x) - \log(y)$ \citep{odrzywolek2026eml} on $30$ physics benchmarks ($540$ runs). Pure \texttt{eml} neural and evolutionary baselines recorded $0.0\%$ exact recovery, and adding \texttt{eml} to \texttt{PySR} lowered exact recovery ($53.3\% \to 45.6\%$, Wilcoxon OOD $p = 0.0023$, $1.75\times$ slower), supporting compact typed elementary operators for both primal discovery and exact certification.
+We also evaluated replacing or augmenting elementary operators with the universal single-operator basis $\mathrm{eml}(x,y) = \exp(x) - \log(y)$ \citep{odrzywolek2026eml} on $30$ physics benchmarks ($540$ runs; archived summary in \texttt{results/appendix\_eml\_summary.json}). Pure \texttt{eml} neural and evolutionary baselines recorded $0.0\%$ exact recovery, and adding \texttt{eml} to \texttt{PySR} lowered exact recovery ($53.3\% \to 45.6\%$, Wilcoxon OOD $p = 0.0023$, $1.75\times$ slower), supporting compact typed elementary operators for both primal discovery and exact certification.
 
 \section{Offline Certificate Replay Manifest}
 \label{app:manifest}
 
-Table~\ref{tab:manifest} lists the $89$ compressed proof archives verified offline via \texttt{policy\_replay} and \texttt{proof\_replay} on an independent host without invoking SCIP or any language model.
+Table~\ref{tab:manifest} lists the $89$ compressed proof archives verified offline via \texttt{scripts/verify\_certificates.py} (\texttt{policy\_replay} and \texttt{proof\_replay}, 47.8\,s on four cores) without invoking SCIP or any language model.
 
 \begin{table}[h]
 \centering
@@ -656,7 +599,7 @@ Table~\ref{tab:manifest} lists the $89$ compressed proof archives verified offli
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llllc@{}}
 \toprule
-Archive Bundle & Scope & Sample Size & Archive Path & Offline Replay \\
+Archive Bundle & Scope & Sample Size & Repository Path & Offline Replay \\
 \midrule
 Thermodynamic Work (\texttt{T13}) & Targeted min-depth $=3$ & $N=10{,}000$ & \texttt{certificates/T13\_N10000\_min\_depth3\_cert.json.gz} & 1/1 (100\%) \\
 Study~A Certified Bundles & Public (12) + Blind (4) & $N=10{,}000$ & \texttt{certificates/studyA\_N10000/} & 16/16 (100\%) \\
