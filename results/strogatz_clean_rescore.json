@@ -1,0 +1,36 @@
+{
+  "v1_tier3a": {
+    "joc_strech": {
+      "runs": 14,
+      "exact_identity": 0.0,
+      "struct_tol_1e2": 0.0,
+      "ood_lt_1e4_pure": 0.0
+    },
+    "pysr_base": {
+      "runs": 70,
+      "exact_identity": 0.2714285714285714,
+      "struct_tol_1e2": 0.37142857142857144,
+      "ood_lt_1e4_pure": 0.6142857142857143
+    },
+    "routeA_canon_vp": {
+      "runs": 70,
+      "exact_identity": 0.38571428571428573,
+      "struct_tol_1e2": 0.3142857142857143,
+      "ood_lt_1e4_pure": 0.6428571428571429
+    },
+    "routeA_full_nounit": {
+      "runs": 70,
+      "exact_identity": 0.37142857142857144,
+      "struct_tol_1e2": 0.3142857142857143,
+      "ood_lt_1e4_pure": 0.6285714285714286
+    }
+  },
+  "v2_tier3a_fixed": {
+    "evo_minlp_df_v2": {
+      "runs": 70,
+      "exact_identity": 0.4142857142857143,
+      "struct_tol_1e2": 0.4,
+      "ood_lt_1e4_pure": 0.6142857142857143
+    }
+  }
+}

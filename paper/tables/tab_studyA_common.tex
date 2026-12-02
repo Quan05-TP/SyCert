@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Common-Finite-Incumbent Mean Gap Comparison in Study~A (Restricted to Families Where All Three Arms Found a Finite Incumbent). The final column reports the ratio of mean gap of \texttt{Mono-DF} to \texttt{SyCert} (Full Benders) on the identical subset.}
+\label{tab:studyA_common}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Slice & Common Finite & \texttt{Mono-DF} Miss & \texttt{SyCert} Miss & \texttt{Mono-DF} Gap & Hull-Only Gap & Full Benders Gap & Mean Gap Ratio \\
+\midrule
+Public, $N=100$ & 16/16 & 0 & 0 & 1.3753 & 0.3288 & 0.3401 & 4.04$\times$ \\
+Public, $N=1{,}000$ & 11/16 & 5 & 0 & 2.5640 & 0.4627 & 0.4687 & 5.47$\times$ \\
+Public, $N=10{,}000$ & 8/16 & 8 & 0 & 2.6315 & 0.4497 & 0.4497 & 5.85$\times$ \\
+Blind, $N=100$ & 24/24 & 0 & 0 & 1.3613 & 0.0370 & 0.3324 & 4.10$\times$ \\
+Blind, $N=1{,}000$ & 22/24 & 2 & 0 & 4.0755 & 0.0395 & 0.3597 & 11.33$\times$ \\
+Blind, $N=10{,}000$ & 17/24 & 7 & 0 & 4.3339 & 0.4154 & 0.4147 & 10.45$\times$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

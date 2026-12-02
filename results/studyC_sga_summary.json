@@ -1,0 +1,30 @@
+{
+  "clean": {
+    "runs": 24,
+    "valid_incumbent": 24,
+    "mean_train_upper": 0.07590249665743774,
+    "median_train_upper": 0.01136636397459809,
+    "mean_clean_mse": 0.07633548619820622,
+    "median_clean_mse": 0.012087853816609463,
+    "mean_tail_p95": 0.31642462837393465,
+    "structure_recovered": 0,
+    "certified_excluded_depths": 0.0,
+    "minimum_depth_certified": 0,
+    "mean_elapsed": 14.666792309299732,
+    "mean_inference_seconds": 14.615407439957684
+  },
+  "outlier_5pct": {
+    "runs": 24,
+    "valid_incumbent": 24,
+    "mean_train_upper": 0.04985880885791902,
+    "median_train_upper": 0.01274932068270334,
+    "mean_clean_mse": 0.052296192023399024,
+    "median_clean_mse": 0.01216360037534079,
+    "mean_tail_p95": 0.282727204642063,
+    "structure_recovered": 0,
+    "certified_excluded_depths": 0.0,
+    "minimum_depth_certified": 0,
+    "mean_elapsed": 14.106481632605815,
+    "mean_inference_seconds": 14.033831557026133
+  }
+}

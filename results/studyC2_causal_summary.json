@@ -1,0 +1,92 @@
+{
+  "TypedSynth-NoCert": {
+    "runs": 24,
+    "replay_valid": 24,
+    "within_15s_count": 7,
+    "elapsed_mean": 16.601117223578814,
+    "elapsed_max": 19.683715790510178,
+    "certified": 0,
+    "par2_mean": 30.0,
+    "gap_integral_mean": 16.595877293342102,
+    "excl_d_mean": 1.625,
+    "upper_mean": 2.2630798017055462,
+    "upper_median": 0.18768140599066976,
+    "clean_mse_mean": 2.2670630453302714,
+    "clean_mse_median": 0.19741625229376547,
+    "effective_cuts_mean": 4.916666666666667,
+    "rejection_rate_mean": 0.0,
+    "total_inference_seconds_mean": 5.063076376992588,
+    "parse_failed_total": 0,
+    "ast_unconvertible_total": 0,
+    "grammar_rejected_total": 112,
+    "grammar_accepted_total": 80,
+    "structure_recovered": 0,
+    "domain_identity_recovered": 0
+  },
+  "TypedSynth-CertTriggered": {
+    "runs": 24,
+    "replay_valid": 24,
+    "within_15s_count": 7,
+    "elapsed_mean": 16.847231856236856,
+    "elapsed_max": 19.776088232174516,
+    "certified": 0,
+    "par2_mean": 30.0,
+    "gap_integral_mean": 16.839937439809244,
+    "excl_d_mean": 1.25,
+    "upper_mean": 2.14997253483087,
+    "upper_median": 0.0890197537361052,
+    "clean_mse_mean": 2.155582595074715,
+    "clean_mse_median": 0.07432235377339878,
+    "effective_cuts_mean": 12.375,
+    "rejection_rate_mean": 0.0,
+    "total_inference_seconds_mean": 4.175986510546257,
+    "parse_failed_total": 0,
+    "ast_unconvertible_total": 0,
+    "grammar_rejected_total": 85,
+    "grammar_accepted_total": 35,
+    "structure_recovered": 0,
+    "domain_identity_recovered": 0
+  },
+  "paired_CertTriggered_vs_NoCert": {
+    "best_primal_upper": {
+      "mean_diff": -0.11310726687467659,
+      "ci95": [
+        -0.27041003225573185,
+        -0.01717829734469973
+      ],
+      "a_wins": 9,
+      "ties": 15,
+      "b_wins": 0
+    },
+    "clean_target_mse": {
+      "mean_diff": -0.11148045025555642,
+      "ci95": [
+        -0.26658811689903567,
+        -0.016547097063316182
+      ],
+      "a_wins": 8,
+      "ties": 15,
+      "b_wins": 1
+    },
+    "normalized_dual_gap_integral": {
+      "mean_diff": 0.24406014646713933,
+      "ci95": [
+        0.1110755672309703,
+        0.3713989844215876
+      ],
+      "a_wins": 5,
+      "ties": 0,
+      "b_wins": 19
+    },
+    "elapsed": {
+      "mean_diff": 0.24611463265803954,
+      "ci95": [
+        0.11261533451033756,
+        0.3735784521559251
+      ],
+      "a_wins": 7,
+      "ties": 0,
+      "b_wins": 17
+    }
+  }
+}

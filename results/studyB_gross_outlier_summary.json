@@ -1,0 +1,42 @@
+{
+  "mse": {
+    "runs": 24,
+    "replay_valid": 24,
+    "mean_clean_mse": 0.13778565070072352,
+    "median_clean_mse": 0.024351228018375644,
+    "mean_tail_p95": 0.42390606172525364,
+    "median_tail_p95": 0.28040642600557564,
+    "mean_gap": 1.3636950490315982,
+    "structure_recovered": 3
+  },
+  "l1": {
+    "runs": 24,
+    "replay_valid": 24,
+    "mean_clean_mse": 0.3376225153544304,
+    "median_clean_mse": 0.016057714155635054,
+    "mean_tail_p95": 0.46267392834793575,
+    "median_tail_p95": 0.22312078079292086,
+    "mean_gap": 0.5105091888242771,
+    "structure_recovered": 3
+  },
+  "huber": {
+    "runs": 24,
+    "replay_valid": 24,
+    "mean_clean_mse": 0.3377473407141129,
+    "median_clean_mse": 0.01328918478675812,
+    "mean_tail_p95": 0.46688022588419403,
+    "median_tail_p95": 0.22312078079292086,
+    "mean_gap": 0.024474874802487723,
+    "structure_recovered": 3
+  },
+  "huber_vs_mse_paired": {
+    "wins": 8,
+    "ties": 14,
+    "losses": 2
+  },
+  "l1_vs_mse_paired": {
+    "wins": 8,
+    "ties": 15,
+    "losses": 1
+  }
+}

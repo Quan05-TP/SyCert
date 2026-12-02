@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Proof-Triggered Synthesis Causal Ablation and Physical Admissibility Comparison Against Unconstrained \texttt{SameQwen-SymbolicSGA-Style} (24 Frozen Blind Families, 15\,s Nominal Budget). All 48/48 final incumbents in the causal pair arrived strictly before 6.76\,s (well within the common 15\,s cutoff); paired \texttt{CertTriggered} vs.\ \texttt{NoCert} yields 9W/15T/0L ($\Delta=-0.1131$, 95\% CI $[-0.2704, -0.0172]$, exact sign test $p=0.0039$) on train $U$ and 8W/15T/1L ($\Delta=-0.1115$, 95\% CI $[-0.2666, -0.0165]$, $p=0.0391$) on clean-target MSE. $^\dagger$Violates SI dimensional consistency on 15/16 (93.8\%) physical-unit blind families.}
+\label{tab:studyC2}
+\footnotesize
+\setlength{\tabcolsep}{3.3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Method & Admissible & Excl.\ $d$ & Med.\ $U$ & Med.\ Clean MSE & Eff.\ Cuts & LLM (s) & $U$-Arr./Total (s) & Replay \\
+\midrule
+\texttt{TypedSynth-NoCert} & 24/24 (100\%) & 1.62 & 0.1877 & 0.1974 & 4.92 & 5.06 & $\le$6.76 / 16.60 & 24/24 \\
+\texttt{SyCert-PD} (\texttt{CertTriggered}) & 24/24 (100\%) & 1.25 & 0.0890 & 0.0743 & 12.38 & 4.18 & $\le$6.59 / 16.85 & 24/24 \\
+\texttt{SyCert-PD} (Progressive $d=2\to 5$) & 24/24 (100\%) & 2.00 & 0.0641 & 0.0641 & 13.71 & 5.86 & --- / 19.07 & 24/24 \\
+\midrule
+\texttt{SameQwen-SymbolicSGA-Style} & 9/24 (37.5\%)$^\dagger$ & 0.00 & 0.0114 & 0.0121 & 0.00 & 14.62 & --- / 14.67 & 0/24 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

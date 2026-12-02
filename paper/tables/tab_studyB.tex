@@ -1,0 +1,40 @@
+\begin{table}[t]
+\centering
+\caption{Multi-Loss Certification on the 24 Frozen Blind Families Across Four Noise Regimes and Six Objectives (16\,s Budget, 576/576 Certificates Replay-Valid). Objective gaps are reported on each loss function's native scale (BIC uses predeclared variance floor $v_{\min}=10^{-12}$ and nominal free-constant count).}
+\label{tab:studyB}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Noise Regime & Loss & Cert. & Clean MSE & Tail $p_{95}$ & Struct.\ Rec. & Obj.\ Gap (own scale) & Replay \\
+\midrule
+Clean & \texttt{mse} & 3/24 & 0.33881 & 0.4708 & 12.5\% & 0.3355 & 24/24 \\
+ & \texttt{l1} & 3/24 & 0.33833 & 0.4708 & 12.5\% & 0.2731 & 24/24 \\
+ & \texttt{huber} & 3/24 & 0.33833 & 0.4708 & 12.5\% & 0.0027 & 24/24 \\
+ & \texttt{relative} & 3/24 & 0.34436 & 0.4865 & 12.5\% & 0.0215 & 24/24 \\
+ & \texttt{log} & 3/24 & 0.33881 & 0.4708 & 12.5\% & 0.0243 & 24/24 \\
+ & \texttt{bic} & 3/24 & 0.33881 & 0.4708 & 12.5\% & 2213.4381 & 24/24 \\
+\midrule
+Additive ($\sigma=0.01$) & \texttt{mse} & 0/24 & 0.33881 & 0.4708 & 12.5\% & 0.3357 & 24/24 \\
+ & \texttt{l1} & 0/24 & 0.33833 & 0.4703 & 12.5\% & 0.2743 & 24/24 \\
+ & \texttt{huber} & 0/24 & 0.33833 & 0.4703 & 12.5\% & 0.0027 & 24/24 \\
+ & \texttt{relative} & 0/24 & 0.34460 & 0.4864 & 12.5\% & 0.0215 & 24/24 \\
+ & \texttt{log} & 0/24 & 0.33881 & 0.4708 & 12.5\% & 0.0243 & 24/24 \\
+ & \texttt{bic} & 0/24 & 0.33881 & 0.4708 & 12.5\% & 2455.9511 & 24/24 \\
+\midrule
+Multiplicative (5\%) & \texttt{mse} & 0/24 & 0.33883 & 0.4714 & 12.5\% & 0.3571 & 24/24 \\
+ & \texttt{l1} & 0/24 & 0.33887 & 0.4723 & 12.5\% & 0.3025 & 24/24 \\
+ & \texttt{huber} & 0/24 & 0.33887 & 0.4723 & 12.5\% & 0.0030 & 24/24 \\
+ & \texttt{relative} & 0/24 & 0.34463 & 0.4840 & 12.5\% & 0.0242 & 24/24 \\
+ & \texttt{log} & 0/24 & 0.33883 & 0.4714 & 12.5\% & 0.0270 & 24/24 \\
+ & \texttt{bic} & 0/24 & 0.33883 & 0.4714 & 12.5\% & 2545.7060 & 24/24 \\
+\midrule
+Mild Outliers (5\%, $10\sigma$) & \texttt{mse} & 0/24 & 0.33885 & 0.4684 & 12.5\% & 0.3359 & 24/24 \\
+ & \texttt{l1} & 0/24 & 0.33833 & 0.4703 & 12.5\% & 0.2755 & 24/24 \\
+ & \texttt{huber} & 0/24 & 0.33833 & 0.4703 & 12.5\% & 0.0027 & 24/24 \\
+ & \texttt{relative} & 0/24 & 0.34439 & 0.4840 & 12.5\% & 0.0223 & 24/24 \\
+ & \texttt{log} & 0/24 & 0.33881 & 0.4708 & 12.5\% & 0.0248 & 24/24 \\
+ & \texttt{bic} & 0/24 & 0.33885 & 0.4684 & 12.5\% & 2481.1648 & 24/24 \\
+\bottomrule
+\end{tabular}
+\end{table}

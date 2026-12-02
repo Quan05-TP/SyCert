@@ -1,0 +1,262 @@
+{
+  "n10k_certified": [
+    {
+      "cohort": "public",
+      "family": "T04_boltzmann_exp",
+      "method": "Typed-Benders-Certified",
+      "minimum_depth": 2,
+      "excluded_depths": 2,
+      "elapsed": 7.360291157849133,
+      "file": "T04_boltzmann_exp_Typed-Benders-Certified_N10000.json.gz",
+      "sha256": "8aa1f2f6b938d8ca9ab9d8efe90fa6fdf73fc80fa6323a2cff197885d9de47db"
+    },
+    {
+      "cohort": "public",
+      "family": "T10_sin_arc_ratio",
+      "method": "Typed-Hull-Only",
+      "minimum_depth": 2,
+      "excluded_depths": 2,
+      "elapsed": 11.195831482298672,
+      "file": "T10_sin_arc_ratio_Typed-Hull-Only_N10000.json.gz",
+      "sha256": "638406d55f96f78f2052afa53144af09628a56ed89d9a74fa380086b9d2eb868"
+    },
+    {
+      "cohort": "public",
+      "family": "T10_sin_arc_ratio",
+      "method": "Typed-Benders-Certified",
+      "minimum_depth": 2,
+      "excluded_depths": 2,
+      "elapsed": 7.710490736179054,
+      "file": "T10_sin_arc_ratio_Typed-Benders-Certified_N10000.json.gz",
+      "sha256": "0873cb61e1320ba3904a227b3d806d72a06d16754df9fa3ade76c28ef4642e4c"
+    },
+    {
+      "cohort": "public",
+      "family": "T09_exp_len_ratio",
+      "method": "Typed-Benders-Certified",
+      "minimum_depth": 2,
+      "excluded_depths": 2,
+      "elapsed": 9.39826387166977,
+      "file": "T09_exp_len_ratio_Typed-Benders-Certified_N10000.json.gz",
+      "sha256": "4f6249249d5308aeea46c712bdd760e072cc11346a48bedd7ac0fcf0f6ce3754"
+    },
+    {
+      "cohort": "public",
+      "family": "T06_harmonic_cos_wt",
+      "method": "Typed-Hull-Only",
+      "minimum_depth": 2,
+      "excluded_depths": 2,
+      "elapsed": 10.887803136371076,
+      "file": "T06_harmonic_cos_wt_Typed-Hull-Only_N10000.json.gz",
+      "sha256": "25941f873e31df7dd5f5ab488c97f574f713aa63c77209b8c3d611497b04e3ec"
+    },
+    {
+      "cohort": "public",
+      "family": "T02_force_sin",
+      "method": "Typed-Benders-Certified",
+      "minimum_depth": 2,
+      "excluded_depths": 2,
+      "elapsed": 10.992474096827209,
+      "file": "T02_force_sin_Typed-Benders-Certified_N10000.json.gz",
+      "sha256": "9403293ec02ed3ba635e6c138597acf1b9c222401d11563d3d08a0a00d5b4648"
+    },
+    {
+      "cohort": "public",
+      "family": "T03_force_cos",
+      "method": "Typed-Benders-Certified",
+      "minimum_depth": 2,
+      "excluded_depths": 2,
+      "elapsed": 8.373280751518905,
+      "file": "T03_force_cos_Typed-Benders-Certified_N10000.json.gz",
+      "sha256": "10f6a48b2e3ad820c3ede12fca6df456612471b7b8ee2001bd296faa284d5fb9"
+    },
+    {
+      "cohort": "blind",
+      "family": "5630f408d5d563d022ba",
+      "method": "Typed-Hull-Only",
+      "minimum_depth": 2,
+      "excluded_depths": 2,
+      "elapsed": 4.516616244800389,
+      "file": "5630f408d5d563d022ba_Typed-Hull-Only_N10000.json.gz",
+      "sha256": "6226c1f8328f8fd7170320fcc8329c89f0f5216db8076341cac24c42f60ab2b9"
+    },
+    {
+      "cohort": "public",
+      "family": "T07_harmonic_sin_wt",
+      "method": "Typed-Benders-Certified",
+      "minimum_depth": 2,
+      "excluded_depths": 2,
+      "elapsed": 6.542148258537054,
+      "file": "T07_harmonic_sin_wt_Typed-Benders-Certified_N10000.json.gz",
+      "sha256": "0212c599b7a5c62659f17c548708815bcebf5766dcd636684f9a2590702c4201"
+    },
+    {
+      "cohort": "blind",
+      "family": "5630f408d5d563d022ba",
+      "method": "Typed-Benders-Certified",
+      "minimum_depth": 2,
+      "excluded_depths": 2,
+      "elapsed": 7.07717636693269,
+      "file": "5630f408d5d563d022ba_Typed-Benders-Certified_N10000.json.gz",
+      "sha256": "a81d50f96ad339a2bb5adf876416d6b4755d5b101e24911853c7c5032a6d8f5f"
+    },
+    {
+      "cohort": "public",
+      "family": "T09_exp_len_ratio",
+      "method": "Typed-Hull-Only",
+      "minimum_depth": 2,
+      "excluded_depths": 2,
+      "elapsed": 8.716702570207417,
+      "file": "T09_exp_len_ratio_Typed-Hull-Only_N10000.json.gz",
+      "sha256": "3b4c1167865a6f6b1f07b9791974175121cc49c335bb5373a33358f7831ebbb0"
+    },
+    {
+      "cohort": "public",
+      "family": "T05_entropy_log",
+      "method": "Typed-Benders-Certified",
+      "minimum_depth": 2,
+      "excluded_depths": 2,
+      "elapsed": 9.270328800193965,
+      "file": "T05_entropy_log_Typed-Benders-Certified_N10000.json.gz",
+      "sha256": "fdad0033f502ac256398e78c9e7d160065f0ac7e0393b94d306d74f70954b0d0"
+    },
+    {
+      "cohort": "public",
+      "family": "T11_Feyn_I.18.12_torque",
+      "method": "Typed-Hull-Only",
+      "minimum_depth": 2,
+      "excluded_depths": 2,
+      "elapsed": 6.714254066348076,
+      "file": "T11_Feyn_I.18.12_torque_Typed-Hull-Only_N10000.json.gz",
+      "sha256": "a59eedc175f108e81ae801473e9a0a9fd328c29d9d5f72c1baaf2e3468f35f13"
+    },
+    {
+      "cohort": "public",
+      "family": "T11_Feyn_I.18.12_torque",
+      "method": "Typed-Benders-Certified",
+      "minimum_depth": 2,
+      "excluded_depths": 2,
+      "elapsed": 11.652399712242186,
+      "file": "T11_Feyn_I.18.12_torque_Typed-Benders-Certified_N10000.json.gz",
+      "sha256": "b8045da18e07976b652fb8cdf0285360897b01ea9eadcfe005f59719b728742c"
+    },
+    {
+      "cohort": "blind",
+      "family": "967ceaac7be1dcb4944e",
+      "method": "Typed-Hull-Only",
+      "minimum_depth": 2,
+      "excluded_depths": 2,
+      "elapsed": 10.46205947175622,
+      "file": "967ceaac7be1dcb4944e_Typed-Hull-Only_N10000.json.gz",
+      "sha256": "40ae3eed4072e6985fdab2b550925c165c497706d0b562ee3f3a53198a9ff06a"
+    },
+    {
+      "cohort": "blind",
+      "family": "94034de46ed25e9d579d",
+      "method": "Typed-Benders-Certified",
+      "minimum_depth": 2,
+      "excluded_depths": 2,
+      "elapsed": 7.694106891751289,
+      "file": "94034de46ed25e9d579d_Typed-Benders-Certified_N10000.json.gz",
+      "sha256": "1bbe45d3d47b9b258e43d55158929d2ceb7353eb22aa737bde743d4d03eb4e48"
+    }
+  ],
+  "common_gap": {
+    "public_N100": {
+      "total_families": 16,
+      "common_finite_families": 16,
+      "monolithic_missing_incumbent": 0,
+      "benders_missing_incumbent": 0,
+      "common_mean_gap": {
+        "Monolithic-DF": 1.3752741240395085,
+        "Typed-Benders-Certified": 0.3400893920991628,
+        "Typed-Hull-Only": 0.32879532053368105
+      },
+      "all_excluded_depths": {
+        "Monolithic-DF": 0.0,
+        "Typed-Benders-Certified": 2.0625,
+        "Typed-Hull-Only": 1.5
+      }
+    },
+    "public_N1000": {
+      "total_families": 16,
+      "common_finite_families": 11,
+      "monolithic_missing_incumbent": 5,
+      "benders_missing_incumbent": 0,
+      "common_mean_gap": {
+        "Monolithic-DF": 2.564034337819518,
+        "Typed-Benders-Certified": 0.4687304367088991,
+        "Typed-Hull-Only": 0.46266508749767604
+      },
+      "all_excluded_depths": {
+        "Monolithic-DF": 0.0,
+        "Typed-Benders-Certified": 2.0,
+        "Typed-Hull-Only": 1.5
+      }
+    },
+    "public_N10000": {
+      "total_families": 16,
+      "common_finite_families": 8,
+      "monolithic_missing_incumbent": 8,
+      "benders_missing_incumbent": 0,
+      "common_mean_gap": {
+        "Monolithic-DF": 2.631491345691013,
+        "Typed-Benders-Certified": 0.44973771753706504,
+        "Typed-Hull-Only": 0.44973771753706504
+      },
+      "all_excluded_depths": {
+        "Monolithic-DF": 0.0,
+        "Typed-Benders-Certified": 1.9375,
+        "Typed-Hull-Only": 1.3125
+      }
+    },
+    "blind_N100": {
+      "total_families": 24,
+      "common_finite_families": 24,
+      "monolithic_missing_incumbent": 0,
+      "benders_missing_incumbent": 0,
+      "common_mean_gap": {
+        "Monolithic-DF": 1.3613161282939743,
+        "Typed-Benders-Certified": 0.3323639368423656,
+        "Typed-Hull-Only": 0.03698211717588732
+      },
+      "all_excluded_depths": {
+        "Monolithic-DF": 0.0,
+        "Typed-Benders-Certified": 2.0,
+        "Typed-Hull-Only": 1.2916666666666667
+      }
+    },
+    "blind_N1000": {
+      "total_families": 24,
+      "common_finite_families": 22,
+      "monolithic_missing_incumbent": 2,
+      "benders_missing_incumbent": 0,
+      "common_mean_gap": {
+        "Monolithic-DF": 4.075467118269672,
+        "Typed-Benders-Certified": 0.359714740558991,
+        "Typed-Hull-Only": 0.03951268137901998
+      },
+      "all_excluded_depths": {
+        "Monolithic-DF": 0.0,
+        "Typed-Benders-Certified": 1.8333333333333333,
+        "Typed-Hull-Only": 1.2916666666666667
+      }
+    },
+    "blind_N10000": {
+      "total_families": 24,
+      "common_finite_families": 17,
+      "monolithic_missing_incumbent": 7,
+      "benders_missing_incumbent": 0,
+      "common_mean_gap": {
+        "Monolithic-DF": 4.333862293058003,
+        "Typed-Benders-Certified": 0.41467810001035504,
+        "Typed-Hull-Only": 0.4153588773097904
+      },
+      "all_excluded_depths": {
+        "Monolithic-DF": 0.0,
+        "Typed-Benders-Certified": 1.25,
+        "Typed-Hull-Only": 1.25
+      }
+    }
+  }
+}

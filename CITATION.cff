@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use SyCert or its proof artifacts, please cite the accompanying manuscript."
+title: "SyCert: Certifying Minimum Depth in Symbolic Regression with Typed Decomposition and Cross-Sample Loss Bounds"
+type: software
+version: "1.0.0"
+date-released: "2026-12-02"
+license: MIT
+repository-code: "https://github.com/Quan05-TP/SyCert"
+authors:
+  - alias: "Quan05-TP"
+keywords:
+  - symbolic regression
+  - mixed-integer nonlinear programming
+  - logic-based Benders decomposition
+  - dimensional analysis
+  - proof certificates

@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Gross-Outlier Stress Test (5\% $\pm 5.0$ Additive Corruptions, 24 Blind Families, Loss-Aligned Local Fitting, 72/72 Certificates Replay-Valid). Global \texttt{risk\_lower} remained $0$ on all 72 open depth-3 solves; worst-family clean MSE is shown for family \texttt{24ce538fa9}.}
+\label{tab:studyBp}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Loss & Med.\ Clean MSE & Mean Clean MSE & Med.\ $p_{95}$ & Mean $p_{95}$ & Paired vs.\ MSE & Worst Family & Replay \\
+\midrule
+\texttt{mse} & \textbf{0.02435} & 0.13779 & \textbf{0.2804} & 0.4239 & --- & 0.438 & 24/24 \\
+\texttt{l1} (LP dual) & \textbf{0.01606} & 0.33762 & \textbf{0.2231} & 0.4627 & 8W / 15T / 1L & 5.352 & 24/24 \\
+\texttt{huber} (dual) & \textbf{0.01329} & 0.33775 & \textbf{0.2231} & 0.4669 & 8W / 14T / 2L & 5.352 & 24/24 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
