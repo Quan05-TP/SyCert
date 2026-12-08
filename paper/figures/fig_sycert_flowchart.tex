@@ -32,9 +32,9 @@
 };
 
 \node[box, text width=8.2cm] (dag) at (8.75, 0) {%
-  \textbf{Typed Preorder Decomposition (Theorem~\ref{thm:hull})}\\
-  Pruned preorder interval hypergraph $\cH_{B,d}(\cG)$ and integral\\
-  flow polytope $P(\cH_{B,d})$ \emph{(discrete master independent of $N$)}
+  \textbf{Typed Preorder Decomposition (Thm.~\ref{thm:hull} \& Cor.~\ref{cor:canon})}\\
+  Canonical pruned hypergraph $\cH_{B,d}^{\mathrm{canon}}(\cG)$ and integral\\
+  flow polytope $P(\cH_{B,d}^{\mathrm{canon}})$ \emph{(discrete master independent of $N$)}
 };
 
 \draw[arr] (input.east) -- (dag.west);
@@ -43,37 +43,36 @@
 \draw[rounded corners=3pt, draw=jocnavy!50, line width=0.65pt, fill=white]
   (-3.35, -1.55) rectangle (13.35, -9.20);
 \node[anchor=north west, font=\scriptsize\bfseries, text=jocnavy] at (-3.15, -1.70)
-  {Anytime Branch-and-Certify Engine (Algorithm~\ref{alg:sycert} \& Theorem~\ref{thm:benders})};
+  {Anytime Branch-and-Certify Engine (Algorithm~\ref{alg:sycert} \& Theorems~\ref{thm:benders}--\ref{thm:semantic})};
 
 % Row 2A: Core Loop (y = -3.70)
-\node[box, text width=3.45cm] (queue) at (-0.90, -3.70) {%
+\node[box, text width=3.35cm] (queue) at (-1.05, -3.75) {%
   \textbf{Frontier Queue $\mathcal{Q}$}\\
   Partial trees $(P_v,\Theta_v,\underline{b}_v,L_v)$\\
   $L_d=\min(\mathcal{Q}\cup\mathcal{T}_{\mathrm{term}})$
 };
 
-\node[box, text width=5.65cm] (env) at (4.65, -3.70) {%
-  \textbf{Outer-Envelope \& Dual Witness}\\
-  Subspace/interval enclosure $\cV_{P_v,I}$ on block $I$;\\
-  exact rational QR, Fenchel ($\ell_1$/quantile/Huber),\\
-  log-variance, BIC, or pair-difference bound $b_v$
+\node[box, text width=6.15cm] (env) at (4.60, -3.75) {%
+  \textbf{Outer-Envelope \& Semantic Cuts (Thms.~\ref{thm:benders}--\ref{thm:semantic})}\\
+  Subspace/joint-box $\cV_{P_v,I}$; QR/Fenchel/BIC duals,\\
+  MVT pairs, interval-ray, pole-free quotient, FBBT $\to b_v$
 };
 
-\node[decision] (prune) at (10.50, -3.70) {%
+\node[decision] (prune) at (10.55, -3.75) {%
   $b_v \ge U_d$\\or $b_v > \tau$?
 };
 
 % Row 2B: Optional Plug-in Modules + Branch Split (y = -7.05)
-\node[optbox, text width=4.65cm] (master) at (-0.30, -7.05) {%
+\node[optbox, text width=4.45cm] (master) at (-0.45, -7.05) {%
   \textbf{Optional SCIP Master $M_d$}\\
   Benders cuts $\sum_{m\in\cM(I)} t_m \ge b_{P,I}(1-\Delta_P(z))$\\
   proposes preferred edge set $E^\star$
 };
 
-\node[optbox, text width=4.85cm] (policy) at (5.10, -7.05) {%
-  \textbf{Optional Policy / \SyCertPD{} (Prop.~\ref{prop:soundness})}\\
-  Anonymous menus + \texttt{ProofActionValidator}\\
-  $\cH_{B,d}.\texttt{accepts}$ + exact interval check $\to U_d$
+\node[optbox, text width=5.25cm] (policy) at (5.10, -7.05) {%
+  \textbf{Primal / Policy Plug-Ins (Sec.~\ref{sec:llm}, Prop.~\ref{prop:soundness})}\\
+  Multi-hyp.\ structural decomp.\ + sem.\ LNS / \SyCertPD{};\\
+  \texttt{ProofActionValidator} + $\cH_{B,d}.\texttt{accepts}$ $\to U_d$
 };
 
 \node[box, text width=3.80cm] (branch) at (10.50, -7.05) {%

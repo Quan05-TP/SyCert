@@ -13,7 +13,8 @@ from .scip_policy import (
     ShuffledPlaceboPolicy,
     policy_replay,
 )
-from .typed_grammar import GrammarDAG, reachable_typed_states
+from .structural_decomp import StructuralDecompOracle, solve_structural_decomp
+from .typed_grammar import GrammarDAG, canonicalize_ast, reachable_typed_states
 
 __all__ = [
     "CertifiedSymbolicSolver",
@@ -26,10 +27,13 @@ __all__ = [
     "MockBackend",
     "ProofActionValidator",
     "ShuffledPlaceboPolicy",
+    "StructuralDecompOracle",
+    "canonicalize_ast",
     "policy_replay",
     "reachable_typed_states",
     "sample_data",
+    "solve_structural_decomp",
     "verify_certificate",
 ]
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"

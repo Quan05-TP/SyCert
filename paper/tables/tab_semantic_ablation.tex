@@ -1,0 +1,32 @@
+\begin{table}[t]
+\centering
+\caption{Joint-Sample Soundness Audit and Depth-2 Exclusion Isolation for Semantic Cuts ($B=13$, $D=2$, $N=100$, $\tau=10^{-8}$, 15\,s Cap, 72/72 Certificates Replay-Valid). Top: exact domain-infeasibility detection across three correlated-sign datasets ($586$ ASTs each) versus shallow univariate bounds. Bottom: depth-$2$ exclusion across all $d\ge 3$ public and blind families; on blind families, semantic cuts execute 11,537 verified prunes (4,787 joint-box, 3,145 interval-ray, 1,884 MVT-pair, 918 pole-free rational quotient, 739 FBBT, and 64 domain-conflict cuts).}
+\label{tab:semantic_ablation}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\multicolumn{6}{@{}l}{\emph{Panel A: Joint-Sample Correlated-Sign Domain-Conflict Soundness Audit ($D=2$, $586$ ASTs per Dataset)}} \\
+\midrule
+Dataset & Total ASTs & Truly Infeas. & Shallow Static Cuts & Joint-Sample Exact & False Deletions \\
+\midrule
+Correlated Same-Sign ($x_0 x_1 > 0$) & 586 & 226 & 208/226 (92.0\%) & \textbf{226/226 (100.0\%)} & \textbf{0} \\
+Correlated Opposite-Sign ($x_0 x_1 < 0$) & 586 & 234 & 210/234 (89.7\%) & \textbf{234/234 (100.0\%)} & \textbf{0} \\
+Shifted Difference ($x_0 - x_1 < 0$) & 586 & 232 & 210/232 (90.5\%) & \textbf{232/232 (100.0\%)} & \textbf{0} \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Panel B: Depth-$2$ Exclusion Ablation on $d \ge 3$ Laws ($N=100$, 15\,s Budget, Offline Proof Replay)}} \\
+\midrule
+Cohort (Laws) & Configuration & Depth-$2$ Excluded (\%) & Mean Decisions & Mean Time (s) & Replay \\
+\midrule
+Public $d\ge 3$ (6) & \texttt{Base} (outer-envelopes) & 4/6 (66.7\%) & 31.5 & 4.37 & 6/6 \\
+ & \texttt{+Canonical} ($\cH_{B,2}^{\mathrm{canon}}$) & 4/6 (66.7\%) & 18.2 & 4.49 & 6/6 \\
+ & \texttt{+Semantic Cuts} (Theorem~\ref{thm:semantic}) & \textbf{5/6 (83.3\%)} & 90.5 & 0.41 & 6/6 \\
+\addlinespace[2pt]
+Blind $d\ge 3$ (18) & \texttt{Base} (outer-envelopes) & 1/18 (5.6\%) & 66.1 & 15.38 & 18/18 \\
+ & \texttt{+Canonical} ($\cH_{B,2}^{\mathrm{canon}}$) & 3/18 (16.7\%) & 33.7 & 15.16 & 18/18 \\
+ & \texttt{+Semantic Cuts} (Theorem~\ref{thm:semantic}) & \textbf{11/18 (61.1\%)} & 2118.5 & 10.53 & 18/18 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

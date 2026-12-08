@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sycert"
-version = "1.0.0"
+version = "1.1.0"
 description = "Certified minimum depth and cross-sample loss bounds for symbolic regression."
 readme = "README.md"
 license = { file = "LICENSE" }

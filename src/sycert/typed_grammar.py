@@ -45,6 +45,45 @@ class State:
     depth: int
     unit: tuple
     has_var: bool
+    forbid: str = ""
+
+
+_CANON_FORBID = {"exp": "log", "log": "exp", "sq": "sqrt"}
+
+
+def canonicalize_ast(tree, var_units=None, params=None):
+    """Reorder commutative (+, *) children into canonical (size, unit, has_var) order.
+
+    Preserves exact value, natural domain, active size, depth, units, and constant count.
+    When `params` is provided, reorders constant values in lockstep and returns (tree, params).
+    """
+    if isinstance(tree, Hole):
+        return (tree, ()) if params is not None else tree
+    vu = None if var_units is None else tuple(UnitType(u) for u in var_units)
+    zero = UnitType([0] * len(vu[0])) if vu and len(vu) else UnitType(())
+    it = iter(params) if params is not None else None
+
+    def meta(t):
+        op = t[0]
+        if len(t) == 1:
+            if op == "cst":
+                pv = (next(it),) if it is not None else ()
+                return t, 1, zero, False, pv
+            u = vu[int(op[1:])] if vu else zero
+            return t, 1, u, True, ()
+        kids = [meta(c) for c in t[1:]]
+        if op in ("+", "*") and len(kids) == 2:
+            k0, k1 = kids
+            if (k0[1], k0[2], k0[3]) > (k1[1], k1[2], k1[3]):
+                kids = [k1, k0]
+        sz = 1 + sum(k[1] for k in kids)
+        hv = any(k[3] for k in kids)
+        u = result_unit(op, *(k[2] for k in kids)) if vu else zero
+        pv = tuple(v for k in kids for v in k[4])
+        return (op, *(k[0] for k in kids)), sz, u if u is not None else zero, hv, pv
+
+    out_tree, _, _, _, out_params = meta(tree)
+    return (out_tree, out_params) if params is not None else out_tree
 
 
 @dataclass(frozen=True)
@@ -137,12 +176,15 @@ def reachable_typed_states(
     require_var=True,
     *,
     deadline=None,
+    canonical=False,
 ):
     """Build only the rooted portion of the bottom-up reachable grammar.
 
     In untyped mode supply one () per variable (or the number of variables).
     True permits constants with units from the input/target dictionary and
     dimensionless constants. An iterable provides an explicit finite dictionary.
+    When canonical=True, applies exact commutative ordering for (+, *) and
+    eliminates domain-preserving inverse pairs exp(log), log(exp), sq(sqrt).
     """
     dag = GrammarDAG()
     if isinstance(var_units, int):
@@ -165,6 +207,7 @@ def reachable_typed_states(
         raise ValueError("Require positive node budget and nonnegative depth")
     dag.var_units, dag.target_unit, dag.const_units = vu, target, cu
     dag.operators, dag.max_nodes, dag.max_depth, dag.require_var = ops, B, D, bool(require_var)
+    dag.canonical = bool(canonical)
     dag.edges, dag.outgoing = [], {}
 
     def check_time():
@@ -172,7 +215,7 @@ def reachable_typed_states(
             raise TimeoutError("Grammar construction budget reached")
 
     @lru_cache(None)
-    def productions(size, depth):
+    def productions(size, depth, forbid=""):
         check_time()
         rules = defaultdict(list)
         if size == 1:
@@ -182,20 +225,29 @@ def reachable_typed_states(
                 rules[u, False].append(("cst", ()))
         elif depth and size <= 2 ** (depth + 1) - 1:
             for op in ops:
+                if canonical and op == forbid:
+                    continue
                 if op in UNARY:
-                    for u, f in productions(size - 1, depth - 1):
+                    child_forbid = _CANON_FORBID.get(op, "") if canonical else ""
+                    for u, f in productions(size - 1, depth - 1, child_forbid):
                         out = result_unit(op, u)
                         if out is not None:
-                            rules[out, f].append((op, ((size - 1, u, f),)))
+                            rules[out, f].append((op, ((size - 1, u, f, child_forbid),)))
                 else:
                     for n in range(1, size - 1):
                         m = size - 1 - n
-                        for u, f in productions(n, depth - 1):
+                        if canonical and op in ("+", "*") and n > m:
+                            continue
+                        for u, f in productions(n, depth - 1, ""):
                             check_time()
-                            for v, g in productions(m, depth - 1):
+                            for v, g in productions(m, depth - 1, ""):
+                                if canonical and op in ("+", "*") and n == m and (u, f) > (v, g):
+                                    continue
                                 out = result_unit(op, u, v)
                                 if out is not None:
-                                    rules[out, f or g].append((op, ((n, u, f), (m, v, g))))
+                                    rules[out, f or g].append(
+                                        (op, ((n, u, f, ""), (m, v, g, "")))
+                                    )
         return rules
 
     def add(parent, op, children):
@@ -207,10 +259,10 @@ def reachable_typed_states(
         if s in dag.outgoing:
             return
         dag.outgoing[s] = []
-        for op, specs in productions(s.size, s.depth)[s.unit, s.has_var]:
+        for op, specs in productions(s.size, s.depth, s.forbid)[s.unit, s.has_var]:
             children, pos = [], s.start + 1
-            for size, unit, flag in specs:
-                children.append(State(pos, size, s.depth - 1, unit, flag))
+            for size, unit, flag, cforb in specs:
+                children.append(State(pos, size, s.depth - 1, unit, flag, cforb))
                 pos += size
             add(s, op, tuple(children))
             for child in children:
@@ -218,9 +270,9 @@ def reachable_typed_states(
 
     dag.outgoing[None] = []
     for size in range(1, min(B, 2 ** (D + 1) - 1) + 1):
-        for unit, flag in productions(size, D):
+        for unit, flag in productions(size, D, ""):
             if unit == target and (flag or not require_var):
-                root = State(0, size, D, unit, flag)
+                root = State(0, size, D, unit, flag, "")
                 add(None, "root", (root,))
                 expand(root)
     productions.cache_clear()

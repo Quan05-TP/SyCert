@@ -2,18 +2,20 @@
 
 **Certifying Minimum Depth in Symbolic Regression with Typed Decomposition and Cross-Sample Loss Bounds**
 
-`SyCert` is an exact branch-and-certify solver and proof-verification suite for dimensionally typed symbolic regression. It computes verifiable full-sample risk lower bounds and minimum-depth certificates across squared, $\ell_1$, quantile, Huber, relative, squared log-residual, and variance-floored BIC objectives, and provides a verifiable search-policy interface (`SyCert-PD`) for proof-triggered language-model guidance.
+`SyCert` is an exact branch-and-certify solver and proof-verification suite for dimensionally typed symbolic regression. It computes verifiable full-sample risk lower bounds and minimum-depth certificates across squared, $\ell_1$, quantile, Huber, relative, squared log-residual, and variance-floored BIC objectives. The extended `SyCert+` engine combines a canonical symmetry/inverse-pair quotient hypergraph, five exact cross-sample nonlinear semantic cut families, and a deterministic multi-hypothesis structural decomposition and semantic-backpropagation large neighborhood search oracle, alongside the verifiable policy interface (`SyCert-PD`) for learned or language-model guidance.
 
 ## Repository Layout
 
 ```text
 SyCert/
-├── src/sycert/              # Core solver, typed hypergraph, loss duals, replay checker, policies
-│   ├── typed_grammar.py     # Rational-unit preorder interval hypergraph H_{B,D} (Theorem 1)
-│   ├── loss_bounds.py       # Prediction outer-envelopes, dual bounds, BIC, pair cuts (Theorem 2)
-│   ├── certified_search.py  # Anytime branch-and-certify engine (Algorithm 1, Theorem 3)
+├── src/sycert/              # Core solver, typed hypergraph, semantic cuts, decomposition oracle, replay checker
+│   ├── typed_grammar.py     # Rational-unit preorder hypergraph H_{B,D} & canonical quotient (Thm. 1, Cor. 2)
+│   ├── loss_bounds.py       # Prediction outer-envelopes, dual bounds, BIC, pair cuts (Theorem 3)
+│   ├── semantic_cuts.py     # Joint-sample box/MUS, MVT pairs, interval-ray, pole-free quotient, FBBT (Theorem 4)
+│   ├── structural_decomp.py # Multi-hypothesis structural decomposition & semantic-backpropagation LNS oracle
+│   ├── certified_search.py  # Anytime branch-and-certify engine (Algorithm 1, Theorem 5)
 │   ├── proof_replay.py      # Solver-independent exact rational/interval verifier
-│   ├── scip_policy.py       # ProofActionValidator, verifiable search policies, SyCert-PD (Prop. 4)
+│   ├── scip_policy.py       # ProofActionValidator, verifiable search policies, SyCert-PD (Prop. 6)
 │   ├── blind_benchmark.py   # Deterministic frozen zero-leakage benchmark generator (joc-blind-2.1)
 │   ├── minlp_core.py        # Monolithic SCIP formulations (Imp-FI, Imp-FI-PU, Imp-FI-DF, Typed-Hull-SCIP)
 │   ├── experiments.py       # Study 0-T, A, B, and C benchmark runners
@@ -27,18 +29,22 @@ SyCert/
 │   ├── evo_minlp.py
 │   └── evo_minlp_ext.py
 ├── scripts/
-│   ├── verify_certificates.py    # Offline replay of all 89 archived certificates (no SCIP/GPU)
-│   ├── build_paper_artifacts.py  # Regenerates all 8 LaTeX tables and 2 figures from results/
-│   ├── run_t13_n10k.py           # Reproduces N=10,000 T13 minimum-depth=3 certification
+│   ├── verify_certificates.py          # Offline replay of all 120 archived certificates (no SCIP/GPU)
+│   ├── build_paper_artifacts.py        # Regenerates all 10 LaTeX tables and 3 figures from results/
+│   ├── run_t13_n10k.py                 # Reproduces N=10,000 T13 minimum-depth=3 certification
 │   ├── run_studyA_envelope_ablation.py # Study A Envelope-NoMaster isolation ablation (120 runs)
-│   ├── run_experiments.py        # CLI for Studies 0-T, A, B, C
-│   ├── run_study0t.py            # CLI for Study 0-T single-seed transcendental check
-│   ├── run_studyB_outliers.py    # CLI for Study B+ 5% +/-5.0 gross-outlier stress test
-│   ├── run_studyC2_causal.py     # CLI for Study C2 paired proof-triggered causal ablation
-│   ├── run_studyC_progressive.py # CLI for progressive SyCert-PD (d=2 -> 5)
-│   └── run_sga_comparator.py     # CLI for unconstrained primal LLM comparator and SI unit audit
-├── tests/                   # Automated pytest suite (Theorems 1-3, Proposition 4, tamper checks)
-├── certificates/            # All 89 archived proof bundles (.json.gz), frozen binary64 .npz data, and manifest
+│   ├── run_studyA_sycert_v2.py         # Study A SyCert+ full-sample benchmark up to N=10,000 (120 runs)
+│   ├── run_dir1_semantic_ablation.py   # Correlated-sign soundness audit & depth-2 semantic-cut ablation
+│   ├── run_dir2_decomp_ablation.py     # Depth 4-6 clean & noisy structural decomposition ablation (280 runs)
+│   ├── run_experiments.py              # CLI for Studies 0-T, A, B, C
+│   ├── run_study0t.py                  # CLI for Study 0-T single-seed transcendental check
+│   ├── run_studyB_outliers.py          # CLI for Study B+ 5% +/-5.0 gross-outlier stress test
+│   ├── run_studyC2_causal.py           # CLI for Study C2 paired proof-triggered causal ablation
+│   ├── run_studyC_progressive.py       # CLI for progressive SyCert-PD (d=2 -> 5)
+│   └── run_sga_comparator.py           # CLI for unconstrained primal LLM comparator and SI unit audit
+├── tests/                   # Automated pytest suite (Theorems 1-5, Corollary 2, Proposition 6, tamper checks)
+├── certificates/            # 89 archived policy-replay proof bundles (.json.gz), frozen .npz data, and manifest
+├── certificates_v2/         # 31 archived SyCert+ semantic-cut proof bundles (.json.gz) and matching .npz data
 ├── results/                 # Raw JSON experiment outputs powering every manuscript table and figure
 └── paper/                   # LaTeX manuscript (sycert_joc.tex), BibTeX, generated tables & figures
 ```
@@ -69,10 +75,11 @@ pip install -e ".[llm]"     # llama-cpp-python (local Qwen2.5-Coder-7B-Instruct-
 pytest -v
 ```
 
-2. **Independently replay all 89 archived proof certificates** (1 `T13` $N=10{,}000$ minimum-depth certificate, 16 Study A $N=10{,}000$ certificates, 48 Study C2 causal ablation certificates, and 24 progressive `SyCert-PD` certificates):
+2. **Independently replay all 120 archived proof certificates** (89 policy-transcript bundles in `certificates/` plus 31 `SyCert+` semantic-cut bundles in `certificates_v2/`, including automated $N=10{,}000$ depth-3 certificates):
 
 ```bash
 python scripts/verify_certificates.py
+python scripts/verify_certificates.py --cert-dir certificates_v2 --allow-missing-policy --expected-count 0
 ```
 
 3. **Reproduce the $N=10{,}000$ thermodynamic work (`T13`) minimum-depth $= 3$ certification**:
@@ -143,6 +150,14 @@ python scripts/run_experiments.py --suite study0t_audit --workers 16 --output re
 ```bash
 python scripts/run_experiments.py --suite certified_depth --bank data/frozen_blind --workers 16 --output results/runs/studyA
 python scripts/run_studyA_envelope_ablation.py --bank data/frozen_blind --workers 16 --output results/runs/studyA_env
+python scripts/run_studyA_sycert_v2.py --bank data/frozen_blind --workers 8 --output results/runs/studyA_v2
+```
+
+### 3b. Semantic-Cut Isolation and Depth 4--6 Structural Decomposition Ablations
+
+```bash
+python scripts/run_dir1_semantic_ablation.py --workers 6 --output results/runs/dir1
+python scripts/run_dir2_decomp_ablation.py --workers 8 --output results/runs/dir2
 ```
 
 ### 4. Study B & B+ (Multi-Loss Certification & 5% $\pm 5.0$ Gross Outliers)

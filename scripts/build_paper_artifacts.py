@@ -78,6 +78,10 @@ def write_tab_studyA(res_dir: Path, tab_dir: Path) -> None:
     if env_p.exists():
         for r in json.load(open(env_p, encoding="utf-8")):
             sa[(r["cohort"], r["n"], r["method"])] = r
+    v2_p = res_dir / "studyA_sycert_v2_table.json"
+    if v2_p.exists():
+        for r in json.load(open(v2_p, encoding="utf-8")):
+            sa[(r["cohort"], r["n"], r["method"])] = r
     sad = json.load(open(res_dir / "studyA_audit_detail.json", encoding="utf-8"))
 
     rows = []
@@ -86,6 +90,7 @@ def write_tab_studyA(res_dir: Path, tab_dir: Path) -> None:
         ("Typed-Hull-Only", r"\texttt{SyCert} (Hull-Only)"),
         ("Envelope-NoMaster", r"\texttt{SyCert} (Envelope-NoMaster)$^\ddagger$"),
         ("Typed-Benders-Certified", r"\texttt{SyCert} (Full Benders)"),
+        ("SyCert-v2", r"\texttt{SyCert+} (Sem.\ Cuts + Decomp.)$^\S$"),
     ]
     for cohort, clabel in [("public", "Public (16)"), ("blind", "Blind (24)")]:
         for idx_n, n in enumerate((100, 1000, 10000)):
@@ -94,10 +99,7 @@ def write_tab_studyA(res_dir: Path, tab_dir: Path) -> None:
                     continue
                 r = sa[(cohort, n, m)]
                 c = r["status_counts"].get("certified", 0)
-                bold_c = (
-                    (cohort == "public" and n == 100 and m == "Envelope-NoMaster")
-                    or (cohort == "public" and n == 10000 and m == "Typed-Benders-Certified")
-                )
+                bold_c = m == "SyCert-v2"
                 c_str = (
                     f"\\textbf{{{c}/{r['runs']} ({100*c/r['runs']:.1f}\\%)}}"
                     if bold_c
@@ -105,11 +107,16 @@ def write_tab_studyA(res_dir: Path, tab_dir: Path) -> None:
                 )
                 coh_cell = clabel if (idx_n == 0 and idx_m == 0) else ""
                 n_cell = f"{n:,}" if idx_m == 0 else ""
+                gap_str = (
+                    f"\\textbf{{{r['gap']['mean']:.4f}}}"
+                    if bold_c
+                    else f"{r['gap']['mean']:.4f}"
+                )
                 rows.append(
                     f"{coh_cell} & {n_cell} & {mlab} & {c_str} & "
                     f"{r['certified_excluded_depths']['mean']:.2f} & "
                     f"{r['best_primal_upper']['observed']}/{r['runs']} & "
-                    f"{r['gap']['mean']:.4f} & {r['elapsed']['mean']:.2f} & "
+                    f"{gap_str} & {r['elapsed']['mean']:.2f} & "
                     f"{r['valid_replays']}/{r['runs']} \\\\"
                 )
             if idx_n < 2:
@@ -117,10 +124,13 @@ def write_tab_studyA(res_dir: Path, tab_dir: Path) -> None:
         if cohort == "public":
             rows.append(r"\midrule")
 
+    total_solves = sum(sa[k]["runs"] for k in sa if k[2] in {m for m, _ in method_labels})
     tex = (
         r"""\begin{table}[t]
 \centering
-\caption{Full-Sample Global Risk Certification and Isolation Ablation Across $N \in \{100, 1{,}000, 10{,}000\}$ (24\,s Budget, 480/480 Certificates Replay-Valid). \texttt{Mono-DF} invokes monolithic SCIP as a primal-oracle baseline (\texttt{decision\_limit=0}); its numerical dual bound does not enter the exact rational ledger. $^\ddagger$\texttt{Envelope-NoMaster} keeps all Theorem~\ref{thm:benders} outer-envelope proofs while disabling SCIP master cuts (pure Python, 16 workers, identical frozen data and 24\,s cap).}
+\caption{Full-Sample Global Risk Certification and Component Isolation Across $N \in \{100, 1{,}000, 10{,}000\}$ (24\,s Budget, """
+        + f"{total_solves}/{total_solves}"
+        + r""" Certificates Replay-Valid). \texttt{Mono-DF} invokes monolithic SCIP as a primal-oracle baseline (\texttt{decision\_limit=0}); its numerical dual bound does not enter the exact rational ledger. $^\ddagger$\texttt{Envelope-NoMaster} keeps Theorem~\ref{thm:benders} outer-envelope proofs while disabling SCIP master cuts. $^\S$\texttt{SyCert+} adds the canonical typed hypergraph, joint-sample nonlinear semantic cuts (Theorem~\ref{thm:semantic}), and the deterministic structural decomposition oracle (Section~\ref{sec:decomp}) on identical frozen binary64 datasets and 24\,s cap (pure Python, 8 workers).}
 \label{tab:studyA}
 \footnotesize
 \setlength{\tabcolsep}{3.8pt}
@@ -505,6 +515,151 @@ Benchmark (Planned Runs) & Method & Scored/Planned & Exact Identity & Struct.\ T
     (tab_dir / "tab_studyD.tex").write_text(tex_d, encoding="utf-8")
 
 
+def write_tab_semantic_and_decomp(res_dir: Path, tab_dir: Path) -> None:
+    d1_p = res_dir / "studyD1_semantic_ablation.json"
+    if d1_p.exists():
+        d1 = json.load(open(d1_p, encoding="utf-8"))
+        ds_labels = {
+            "Correlated-SameSign (x0*x1>0)": r"Correlated Same-Sign ($x_0 x_1 > 0$)",
+            "Correlated-OppSign (x0*x1<0)": r"Correlated Opposite-Sign ($x_0 x_1 < 0$)",
+            "Shifted-Diff (x0-x1<0)": r"Shifted Difference ($x_0 - x_1 < 0$)",
+        }
+        sa_rows = []
+        for s in d1["soundness_audit"]:
+            dlab = ds_labels.get(s["dataset"], s["dataset"].replace("_", r"\_"))
+            sa_rows.append(
+                f"{dlab} & {s['total_asts']} & {s['infeasible_asts']} & "
+                f"{s['static_caught']}/{s['infeasible_asts']} ({100*s['static_rate']:.1f}\\%) & "
+                f"\\textbf{{{s['joint_caught']}/{s['infeasible_asts']} ({100*s['joint_rate']:.1f}\\%)}} & "
+                f"\\textbf{{{s['false_prunes']}}} \\\\"
+            )
+        arm_map = [
+            ("base_v1", r"\texttt{Base} (outer-envelopes)"),
+            ("canonical", r"\texttt{+Canonical} ($\cH_{B,2}^{\mathrm{canon}}$)"),
+            ("sem_cuts", r"\texttt{+Semantic Cuts} (Theorem~\ref{thm:semantic})"),
+        ]
+        by_ca = {(r["cohort"], r["arm"]): r for r in d1["summary"]}
+        iso_rows = []
+        for c_idx, (coh, clab) in enumerate([("public", r"Public $d\ge 3$ (6)"), ("blind", r"Blind $d\ge 3$ (18)")]):
+            for a_idx, (arm, alab) in enumerate(arm_map):
+                r = by_ca[(coh, arm)]
+                ccell = clab if a_idx == 0 else ""
+                ex_s = f"{r['excluded_d2']}/{r['runs']} ({100*r['excluded_rate']:.1f}\\%)"
+                if arm == "sem_cuts":
+                    ex_s = f"\\textbf{{{ex_s}}}"
+                iso_rows.append(
+                    f"{ccell} & {alab} & {ex_s} & {r['mean_decisions']:.1f} & "
+                    f"{r['mean_elapsed']:.2f} & {r['valid_replays']}/{r['runs']} \\\\"
+                )
+            if c_idx == 0:
+                iso_rows.append(r"\addlinespace[2pt]")
+        ct = by_ca[("blind", "sem_cuts")]["cut_totals"]
+        tot_cuts = sum(ct.values())
+        tex_d1 = (
+            r"""\begin{table}[t]
+\centering
+\caption{Joint-Sample Soundness Audit and Depth-2 Exclusion Isolation for Semantic Cuts ($B=13$, $D=2$, $N=100$, $\tau=10^{-8}$, 15\,s Cap, 72/72 Certificates Replay-Valid). Top: exact domain-infeasibility detection across three correlated-sign datasets ($586$ ASTs each) versus shallow univariate bounds. Bottom: depth-$2$ exclusion across all $d\ge 3$ public and blind families; on blind families, semantic cuts execute """
+            + f"{tot_cuts:,}"
+            + r""" verified prunes ("""
+            + f"{ct['joint_box_prunes']:,} joint-box, {ct['interval_ray_prunes']:,} interval-ray, "
+            + f"{ct['mvt_pair_prunes']:,} MVT-pair, {ct['rational_quot_prunes']:,} pole-free rational quotient, "
+            + f"{ct['fbbt_prunes']:,} FBBT, and {ct['domain_conflicts']:,} domain-conflict cuts"
+            + r""").}
+\label{tab:semantic_ablation}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\multicolumn{6}{@{}l}{\emph{Panel A: Joint-Sample Correlated-Sign Domain-Conflict Soundness Audit ($D=2$, $586$ ASTs per Dataset)}} \\
+\midrule
+Dataset & Total ASTs & Truly Infeas. & Shallow Static Cuts & Joint-Sample Exact & False Deletions \\
+\midrule
+"""
+            + "\n".join(sa_rows)
+            + r"""
+\midrule
+\multicolumn{6}{@{}l}{\emph{Panel B: Depth-$2$ Exclusion Ablation on $d \ge 3$ Laws ($N=100$, 15\,s Budget, Offline Proof Replay)}} \\
+\midrule
+Cohort (Laws) & Configuration & Depth-$2$ Excluded (\%) & Mean Decisions & Mean Time (s) & Replay \\
+\midrule
+"""
+            + "\n".join(iso_rows)
+            + r"""
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+"""
+        )
+        (tab_dir / "tab_semantic_ablation.tex").write_text(tex_d1, encoding="utf-8")
+
+    d2_p = res_dir / "studyD2_decomp_ablation.json"
+    if d2_p.exists():
+        d2 = json.load(open(d2_p, encoding="utf-8"))
+        by_ca = {(r["cohort"], r["arm"]): r for r in d2["summary"]}
+        arm_labels = [
+            ("local_search", r"\texttt{Local Search} (subtree edits)"),
+            ("greedy", r"\texttt{Greedy Decomp.} (top-1)"),
+            ("multihyp", r"\texttt{Multi-Hyp.\ Decomp.}"),
+            ("full", r"\texttt{Full Decomp.\ + Sem.\ LNS}"),
+        ]
+        cohorts = [
+            ("blind_clean", r"Blind 24 (Clean, $d=2$--$5$)", ("local_search", "greedy", "multihyp", "full")),
+            ("physics_d46", r"Physics Depth 4--6 (10 laws)", ("local_search", "greedy", "multihyp", "full")),
+            ("blind_additive", r"Blind 24 Additive ($\sigma=0.01$)", ("local_search", "greedy", "full")),
+            ("blind_outlier_5pct", r"Blind 24 Outliers (5\%, $10\sigma$)", ("local_search", "greedy", "full")),
+        ]
+        rows_d2 = []
+        for c_idx, (coh, clab, arms) in enumerate(cohorts):
+            is_noisy = coh in ("blind_additive", "blind_outlier_5pct")
+            for a_idx, arm in enumerate(arms):
+                r = by_ca[(coh, arm)]
+                alab = dict(arm_labels)[arm]
+                ccell = clab if a_idx == 0 else ""
+                if is_noisy:
+                    all_rec = "---"
+                    d45_rec = "---"
+                else:
+                    all_rec = f"{r['exact_rec']}/{r['runs']} ({100*r['exact_rate']:.1f}\\%)"
+                    d45_rec = f"{r['d45_exact_rec']}/{r['d45_runs']} ({100*r['d45_exact_rate']:.1f}\\%)"
+                    if arm == "full":
+                        all_rec = f"\\textbf{{{all_rec}}}"
+                        d45_rec = f"\\textbf{{{d45_rec}}}"
+                m_all = f"{r['median_test_mse']:.2e}" if r["median_test_mse"] > 0 else "0.00"
+                m_d45 = f"{r['median_test_mse_d45']:.2e}" if r["median_test_mse_d45"] > 0 else "0.00"
+                if arm == "full":
+                    m_d45 = f"\\textbf{{{m_d45}}}"
+                rows_d2.append(
+                    f"{ccell} & {alab} & {all_rec} & {d45_rec} & {m_all} & {m_d45} & {r['mean_elapsed']:.2f} \\\\"
+                )
+            if c_idx < len(cohorts) - 1:
+                rows_d2.append(r"\midrule")
+
+        tex_d2 = (
+            r"""\begin{table}[t]
+\centering
+\caption{Multi-Hypothesis Structural Decomposition and Semantic-Backpropagation LNS Ablation Under a Uniform 10-Operator Grammar and 12\,s CPU Budget (280 Solves). Clean recovery requires held-out test $\mathrm{MSE} < 10^{-10}$; noisy suites use Huber-IRLS fitting and report held-out clean-target test MSE across all families and the depth 4--5 subset ($14$ blind families).}
+\label{tab:decomp_ablation}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Suite & Method & Exact Rec.\ (All) & Exact Rec.\ ($d\ge 4$) & Med.\ Test MSE & Med.\ MSE ($d\ge 4$) & Time (s) \\
+\midrule
+"""
+            + "\n".join(rows_d2)
+            + r"""
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+"""
+        )
+        (tab_dir / "tab_decomp_ablation.tex").write_text(tex_d2, encoding="utf-8")
+
+
 def make_manuscript_figures(res_dir: Path, fig_dir: Path) -> None:
     plt.rcParams.update(
         {
@@ -529,42 +684,52 @@ def make_manuscript_figures(res_dir: Path, fig_dir: Path) -> None:
     if env_tab_p.exists():
         for r in json.load(open(env_tab_p, encoding="utf-8")):
             sa[(r["cohort"], r["n"], r["method"])] = r
+    v2_tab_p = res_dir / "studyA_sycert_v2_table.json"
+    if v2_tab_p.exists():
+        for r in json.load(open(v2_tab_p, encoding="utf-8")):
+            sa[(r["cohort"], r["n"], r["method"])] = r
     env_rows = json.load(open(res_dir / "studyA_envelope_nomaster_rows.json", encoding="utf-8"))
+    v2_rows_p = res_dir / "studyA_sycert_v2_rows.json"
+    v2_rows = json.load(open(v2_rows_p, encoding="utf-8")) if v2_rows_p.exists() else []
     go = json.load(open(res_dir / "studyB_gross_outlier_summary.json", encoding="utf-8"))
 
     fig, axes = plt.subplots(2, 2, figsize=(12.6, 8.5))
 
-    # Panel (a): 4-arm Study A isolation on 16 Public Transcendental Benchmarks
+    # Panel (a): 5-arm Study A isolation on 16 Public Transcendental Benchmarks
     ax = axes[0, 0]
     sizes = [100, 1000, 10000]
-    arms = ["Monolithic-DF", "Typed-Hull-Only", "Envelope-NoMaster", "Typed-Benders-Certified"]
+    arms = ["Monolithic-DF", "Typed-Hull-Only", "Envelope-NoMaster", "Typed-Benders-Certified", "SyCert-v2"]
     arm_labels = [
-        "Mono-DF (SCIP Oracle)",
+        "Mono-DF (SCIP)",
         "SyCert (Hull-Only)",
-        "SyCert (Envelope-NoMaster)",
+        "SyCert (Env-NoMaster)",
         "SyCert (Full Benders)",
+        "SyCert+ (Sem. Cuts + Decomp.)",
     ]
-    colors = ["#7f8c8d", "#d35400", "#2471a3", "#146b5e"]
+    colors = ["#7f8c8d", "#d35400", "#2471a3", "#146b5e", "#0e4d64"]
     x = np.arange(len(sizes))
-    w = 0.20
+    w = 0.16
     for idx, (arm, lab, col) in enumerate(zip(arms, arm_labels, colors)):
+        if ("public", 100, arm) not in sa:
+            continue
         vals = [100 * sa[("public", n, arm)]["status_counts"].get("certified", 0) / 16.0 for n in sizes]
-        bars = ax.bar(x + (idx - 1.5) * w, vals, w, label=lab, color=col)
+        bars = ax.bar(x + (idx - 2.0) * w, vals, w, label=lab, color=col)
         for bar, v in zip(bars, vals):
             ax.text(
                 bar.get_x() + bar.get_width() / 2,
-                v + 1.4,
-                f"{v:.0f}%" if v in (0.0, 25.0, 50.0) else f"{v:.1f}%",
+                v + 1.3,
+                f"{v:.0f}%" if v in (0.0, 25.0, 50.0, 75.0) else f"{v:.1f}%",
                 ha="center",
                 va="bottom",
-                fontsize=7.0,
+                fontsize=6.5,
+                fontweight="bold" if arm == "SyCert-v2" else "normal",
             )
     ax.set_xticks(x)
     ax.set_xticklabels(["N = 100", "N = 1,000", "N = 10,000"])
-    ax.set_ylim(0, 92)
+    ax.set_ylim(0, 98)
     ax.set_ylabel("Certified Minimum Depth (%)")
-    ax.set_title("(a) Study A Isolation: Outer-Envelopes vs. Master Cuts (16 Public)")
-    ax.legend(loc="upper right", frameon=True, ncol=2, fontsize=7.0)
+    ax.set_title("(a) Study A Isolation: Envelopes, Master Cuts & SyCert+ (16 Public)")
+    ax.legend(loc="upper right", frameon=True, ncol=2, fontsize=6.6)
 
     # Panel (b): Depth-by-Depth Certified Risk Frontier L(B,d) & U(B,d) on 24 Blind Families
     ax = axes[0, 1]
@@ -814,6 +979,148 @@ def make_manuscript_figures(res_dir: Path, fig_dir: Path) -> None:
     fig.savefig(fig_dir / "fig2_axis2_llm_causal.png", dpi=240)
     plt.close(fig)
 
+    # Figure 3: Semantic Nonlinear Cuts & Multi-Hypothesis Structural Decomposition
+    d1_p = res_dir / "studyD1_semantic_ablation.json"
+    d2_p = res_dir / "studyD2_decomp_ablation.json"
+    if d1_p.exists() and d2_p.exists() and v2_tab_p.exists():
+        d1 = json.load(open(d1_p, encoding="utf-8"))
+        d2 = json.load(open(d2_p, encoding="utf-8"))
+        d1_by = {(r["cohort"], r["arm"]): r for r in d1["summary"]}
+        d2_by = {(r["cohort"], r["arm"]): r for r in d2["summary"]}
+
+        fig, axes = plt.subplots(1, 3, figsize=(15.6, 4.75))
+
+        # (a) Depth-2 Exclusion Jump on d>=3 Laws + Semantic Cut Attribution
+        ax = axes[0]
+        arms_d1 = ["base_v1", "canonical", "sem_cuts"]
+        xlabs = ["Base\n(Envelopes)", "+Canonical\nHypergraph", "+Semantic\nCuts"]
+        pub_rates = [100 * d1_by[("public", a)]["excluded_rate"] for a in arms_d1]
+        bld_rates = [100 * d1_by[("blind", a)]["excluded_rate"] for a in arms_d1]
+        x = np.arange(len(arms_d1))
+        w = 0.34
+        b1 = ax.bar(x - w / 2, pub_rates, w, label="Public d>=3 (6 laws)", color="#1b365d")
+        b2 = ax.bar(x + w / 2, bld_rates, w, label="Blind d>=3 (18 families)", color="#146b5e")
+        for bar, v in zip(b1, pub_rates):
+            ax.text(bar.get_x() + bar.get_width() / 2, v + 1.8, f"{v:.1f}%", ha="center", va="bottom", fontsize=7.6)
+        for bar, v in zip(b2, bld_rates):
+            ax.text(bar.get_x() + bar.get_width() / 2, v + 1.8, f"{v:.1f}%", ha="center", va="bottom", fontsize=7.8, fontweight="bold", color="#146b5e")
+        ct = d1_by[("blind", "sem_cuts")]["cut_totals"]
+        ax.text(
+            0.03,
+            0.73,
+            f"Blind verified prunes ({sum(ct.values()):,}):\n"
+            f"  Joint-box: {ct['joint_box_prunes']:,} | Ray: {ct['interval_ray_prunes']:,}\n"
+            f"  MVT: {ct['mvt_pair_prunes']:,} | Rat-Q: {ct['rational_quot_prunes']:,}\n"
+            f"  FBBT: {ct['fbbt_prunes']:,} | Dom: {ct['domain_conflicts']:,}",
+            transform=ax.transAxes,
+            fontsize=6.8,
+            bbox=dict(boxstyle="round,pad=0.35", facecolor="#f3f6fa", edgecolor="#4a5d73", lw=0.6),
+        )
+        ax.set_xticks(x)
+        ax.set_xticklabels(xlabs, fontsize=8.0)
+        ax.set_ylim(0, 108)
+        ax.set_ylabel("Depth-2 Certified Exclusion (%)")
+        ax.set_title("(a) Semantic Cuts Break Depth-2 Barrier (15s)")
+        ax.legend(loc="upper left", frameon=True, fontsize=7.2)
+
+        # (b) Study A Blind Closure & Mean Gap Contraction (SyCert vs SyCert+)
+        ax = axes[1]
+        ns = [100, 1000, 10000]
+        c_v1 = [100 * sa[("blind", n, "Typed-Benders-Certified")]["status_counts"].get("certified", 0) / 24.0 for n in ns]
+        c_v2 = [100 * sa[("blind", n, "SyCert-v2")]["status_counts"].get("certified", 0) / 24.0 for n in ns]
+        g_v1 = [sa[("blind", n, "Typed-Benders-Certified")]["gap"]["mean"] for n in ns]
+        g_v2 = [sa[("blind", n, "SyCert-v2")]["gap"]["mean"] for n in ns]
+        x = np.arange(len(ns))
+        w = 0.34
+        b1 = ax.bar(x - w / 2, c_v1, w, label="SyCert Full Benders (Cert. %)", color="#7f8c8d", alpha=0.85)
+        b2 = ax.bar(x + w / 2, c_v2, w, label="SyCert+ (Cert. %)", color="#0e4d64")
+        for bar, v in zip(b1, c_v1):
+            ax.text(bar.get_x() + bar.get_width() / 2, v + 0.9, f"{v:.1f}%", ha="center", va="bottom", fontsize=7.4)
+        for bar, v in zip(b2, c_v2):
+            ax.text(bar.get_x() + bar.get_width() / 2, v + 0.9, f"{v:.1f}%", ha="center", va="bottom", fontsize=7.8, fontweight="bold", color="#0e4d64")
+        ax2 = ax.twinx()
+        ax2.spines["top"].set_visible(False)
+        ax2.plot(x, g_v1, "s--", color="#a93226", lw=1.8, markersize=5.4, label="SyCert Mean Gap")
+        ax2.plot(x, g_v2, "o-", color="#146b5e", lw=2.0, markersize=5.8, label="SyCert+ Mean Gap")
+        for xi, gv in zip(x, g_v1):
+            ax2.text(
+                xi,
+                gv + 0.015,
+                f"{gv:.3f}",
+                ha="center",
+                fontsize=7.0,
+                color="#a93226",
+                fontweight="bold",
+            )
+        for xi, gv in zip(x, g_v2):
+            ax2.text(
+                xi,
+                gv + 0.018,
+                f"{gv:.3f}",
+                ha="center",
+                fontsize=7.0,
+                color="#0e4d64",
+                fontweight="bold",
+                bbox=dict(boxstyle="round,pad=0.16", facecolor="white", edgecolor="#146b5e", lw=0.5, alpha=0.92),
+            )
+        ax2.set_ylabel("Blind Mean Risk Gap", color="#a93226")
+        ax2.tick_params(axis="y", labelcolor="#a93226")
+        ax2.set_ylim(0, 0.45)
+        ax.set_xticks(x)
+        ax.set_xticklabels(["N = 100", "N = 1,000", "N = 10,000"])
+        ax.set_ylim(0, 52)
+        ax.set_ylabel("Blind Min-Depth Certified (%)")
+        ax.set_title("(b) Study A Blind Closure & Gap Contraction (24s)")
+        h1, l1 = ax.get_legend_handles_labels()
+        h2, l2 = ax2.get_legend_handles_labels()
+        ax.legend(h1 + h2, l1 + l2, loc="upper right", frameon=True, fontsize=6.5, ncol=2)
+
+        # (c) Multi-Hypothesis Structural Decomposition on Depth 4-6 & Outliers
+        ax = axes[2]
+        d2_arms = ["local_search", "greedy", "full"]
+        d2_xlabs = ["Local\nSearch", "Greedy\nDecomp.", "Full Decomp.\n+ Sem. LNS"]
+        rec_bld = [100 * d2_by[("blind_clean", a)]["d45_exact_rate"] for a in d2_arms]
+        rec_phy = [100 * d2_by[("physics_d46", a)]["exact_rate"] for a in d2_arms]
+        mse_out = [d2_by[("blind_outlier_5pct", a)]["median_test_mse_d45"] for a in d2_arms]
+        x = np.arange(len(d2_arms))
+        w = 0.34
+        b1 = ax.bar(x - w / 2, rec_bld, w, label="Blind D4-5 Exact (%)", color="#2471a3")
+        b2 = ax.bar(x + w / 2, rec_phy, w, label="Physics D4-6 Exact (%)", color="#146b5e")
+        for bar, v in zip(b1, rec_bld):
+            ax.text(bar.get_x() + bar.get_width() / 2, v + 1.8, f"{v:.1f}%", ha="center", va="bottom", fontsize=7.5)
+        for bar, v in zip(b2, rec_phy):
+            ax.text(bar.get_x() + bar.get_width() / 2, v + 1.8, f"{v:.0f}%", ha="center", va="bottom", fontsize=7.6, fontweight="bold", color="#146b5e")
+        ax2 = ax.twinx()
+        ax2.spines["top"].set_visible(False)
+        ax2.plot(x, mse_out, "D-", color="#a93226", lw=1.9, markersize=5.5, label="5% Outlier D4-5 MSE")
+        ax2.set_yscale("log")
+        ax2.set_ylim(1e-5, 3e-2)
+        ax2.set_ylabel("5% Outlier Clean Test MSE (log)", color="#a93226")
+        ax2.tick_params(axis="y", labelcolor="#a93226")
+        for xi, mv in zip(x, mse_out):
+            ax2.text(
+                xi,
+                mv * (1.55 if xi < 2 else 0.52),
+                f"{mv:.1e}",
+                ha="center",
+                fontsize=6.9,
+                color="#a93226",
+                fontweight="bold",
+                bbox=dict(boxstyle="round,pad=0.16", facecolor="white", edgecolor="#a93226", lw=0.5, alpha=0.93),
+            )
+        ax.set_xticks(x)
+        ax.set_xticklabels(d2_xlabs, fontsize=8.0)
+        ax.set_ylim(0, 122)
+        ax.set_ylabel("Clean Depth 4-6 Exact Recovery (%)")
+        ax.set_title("(c) Depth 4-6 Structural Decomposition & Outliers")
+        h1, l1 = ax.get_legend_handles_labels()
+        h2, l2 = ax2.get_legend_handles_labels()
+        ax.legend(h1 + h2, l1 + l2, loc="upper left", frameon=True, fontsize=6.6)
+
+        plt.tight_layout()
+        fig.savefig(fig_dir / "fig3_semantic_and_decomp.png", dpi=260)
+        plt.close(fig)
+
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -832,8 +1139,9 @@ def main(argv: list[str] | None = None) -> None:
     write_tab_studyB(args.results_dir, tab_dir)
     write_tab_studyC(args.results_dir, args.cert_dir, tab_dir)
     write_tab_studyD(args.results_dir, tab_dir)
+    write_tab_semantic_and_decomp(args.results_dir, tab_dir)
     make_manuscript_figures(args.results_dir, fig_dir)
-    print(f"Generated 8 LaTeX tables in {tab_dir} and 2 figures in {fig_dir}.")
+    print(f"Generated 10 LaTeX tables in {tab_dir} and 3 figures in {fig_dir}.")
 
 
 if __name__ == "__main__":

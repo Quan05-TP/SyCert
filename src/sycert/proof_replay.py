@@ -12,9 +12,10 @@ from fractions import Fraction as F
 import numpy as np
 
 if __package__:
-    from . import loss_bounds as lb, typed_grammar as tg
+    from . import loss_bounds as lb, semantic_cuts as sc, typed_grammar as tg
 else:
     import loss_bounds as lb
+    import semantic_cuts as sc
     import typed_grammar as tg
 
 
@@ -60,7 +61,13 @@ def sample_data(X, y):
 
 def grammar(p, d, deadline=None):
     return tg.reachable_typed_states(
-        p["units"], p["target"], p["operators"], p["max_nodes"], d, deadline=deadline
+        p["units"],
+        p["target"],
+        p["operators"],
+        p["max_nodes"],
+        d,
+        deadline=deadline,
+        canonical=bool(p.get("canonical", False)),
     )
 
 
@@ -181,6 +188,122 @@ def bound_proof(action, tree, domains, p, X, y, record=None, deadline=None):
             and selection["defer"] is True
         ):
             return {"action": selection, "value": "0", "parts": []}
+        elif template == "joint_box" and set(selection) == {"template", "block"}:
+            block = selection["block"]
+            if (
+                not isinstance(block, list)
+                or len(block) != 2
+                or any(type(i) is not int for i in block)
+                or not 0 <= block[0] < block[1] <= len(y)
+            ):
+                raise ValueError("Invalid joint_box block")
+            lo, hi = block
+            rows = list(range(lo, hi))
+            box = sc.joint_tree_box(tree, X[rows], p["constant_domain"], domains=domains)
+            if box is None:
+                val, desc = lb.INF, {"empty": True}
+            else:
+                desc = {"intervals": [[str(a), str(b)] for a, b in zip(box.lower, box.upper)]}
+                val = lb.box_risk(
+                    box, spec_for(p, y[rows], rows), round_long_sums=p.get("round_long_sums", False)
+                )
+            if (
+                p.get("round_long_sums")
+                and isinstance(val, F)
+                and (len(y) > 256 or val.denominator.bit_length() > 2048)
+            ):
+                val = lb.dyadic_bound(val)
+            total = lb.INF if val == lb.INF else val * len(rows) / len(y)
+            return {
+                "action": selection,
+                "value": str(total),
+                "parts": [{"rows": rows, "envelope": desc, "duals": [], "mean": str(val)}],
+            }
+        elif template == "mvt_pairs" and set(selection) == {"template", "pairs"}:
+            loss_kind = "mse" if p["loss"] == "bic" else p["loss"]
+            if loss_kind not in ("mse", "l1", "huber") or p["scale_s"] is not None:
+                raise ValueError("mvt_pairs requires unscaled mse, l1, or huber loss")
+            val, parts = sc.mvt_multi_pair_bound(
+                tree, X, y, selection["pairs"], loss_kind, p["constant_domain"],
+                domains=domains, huber_kappa=F(p["kappa"]),
+            )
+            if (
+                p.get("round_long_sums")
+                and isinstance(val, F)
+                and (len(y) > 256 or val.denominator.bit_length() > 2048)
+            ):
+                val = lb.dyadic_bound(val)
+            return {"action": selection, "value": str(val), "parts": parts}
+        elif template == "interval_ray" and set(selection) == {"template", "groups"}:
+            loss_kind = "mse" if p["loss"] == "bic" else p["loss"]
+            if loss_kind not in ("mse", "l1", "huber") or p["scale_s"] is not None:
+                raise ValueError("interval_ray requires unscaled mse, l1, or huber loss")
+            val, parts = sc.interval_ray_bound(
+                tree, X, y, selection["groups"], loss_kind, huber_kappa=F(p["kappa"]),
+            )
+            if (
+                p.get("round_long_sums")
+                and isinstance(val, F)
+                and (len(y) > 256 or val.denominator.bit_length() > 2048)
+            ):
+                val = lb.dyadic_bound(val)
+            return {"action": selection, "value": str(val), "parts": parts}
+        elif template == "rational_quotient" and set(selection) == {"template", "block"}:
+            loss_kind = "mse" if p["loss"] == "bic" else p["loss"]
+            if loss_kind not in ("mse", "l1", "huber") or p["scale_s"] is not None:
+                raise ValueError("rational_quotient requires unscaled mse, l1, or huber loss")
+            block = selection["block"]
+            if (
+                not isinstance(block, list)
+                or len(block) != 2
+                or any(type(i) is not int for i in block)
+                or not 0 <= block[0] < block[1] <= len(y)
+            ):
+                raise ValueError("Invalid rational_quotient block")
+            lo, hi = block
+            wit_in = None if record is None else record["parts"][0]["witness"]
+            sum_val, wit_out = sc.rational_quotient_bound(
+                tree, X[lo:hi], y[lo:hi], loss_kind, p["constant_domain"],
+                domains=domains, huber_kappa=F(p["kappa"]), witness=wit_in,
+            )
+            mean_val = lb.INF if sum_val == lb.INF else sum_val / len(y)
+            if (
+                p.get("round_long_sums")
+                and isinstance(mean_val, F)
+                and (len(y) > 256 or mean_val.denominator.bit_length() > 2048)
+            ):
+                mean_val = lb.dyadic_bound(mean_val)
+            return {
+                "action": selection,
+                "value": str(mean_val),
+                "parts": [{"rows": [lo, hi], "witness": wit_out, "sum_loss": str(sum_val)}],
+            }
+        elif template == "fbbt_threshold" and set(selection) == {"template", "block", "tau"}:
+            if p["loss"] not in ("mse", "bic") or p["scale_s"] is not None:
+                raise ValueError("fbbt_threshold requires unscaled mse or bic loss")
+            if domains is None or list(tg.holes(tree)) or len(domains) != 1:
+                raise ValueError("fbbt_threshold requires a completed 1-parameter AST")
+            block = selection["block"]
+            if (
+                not isinstance(block, list)
+                or len(block) != 2
+                or any(type(i) is not int for i in block)
+                or not 0 <= block[0] < block[1] <= len(y)
+            ):
+                raise ValueError("Invalid fbbt_threshold block")
+            tau_val = F(selection["tau"])
+            if tau_val < 0:
+                raise ValueError("Invalid fbbt_threshold tau")
+            lo, hi = block
+            tightened = sc.fbbt_check_infeasible(
+                tree, X[lo:hi], y[lo:hi], domains, tau_val, total_n=len(y)
+            )
+            cert_val = tau_val if tightened is None else F(0)
+            return {
+                "action": selection,
+                "value": str(cert_val),
+                "parts": [{"rows": [lo, hi], "infeasible": tightened is None}],
+            }
         else:
             raise ValueError("Unknown proof selection")
     if action not in ("nonnegative", "span", "blocks", "parameter_box", "pairs"):
@@ -368,6 +491,12 @@ def verify_certificate(cert, X_tr, y_tr):
                     if extra != checked:
                         raise ValueError("Invalid parameter enclosure")
                     bound = max(bound, objective(p, tree, number(checked["value"]), len(y)))
+                if "semantic_proof" in node:
+                    sem = node["semantic_proof"]
+                    checked_s = bound_proof(sem["action"], tree, domains, p, X, y, sem)
+                    if sem != checked_s:
+                        raise ValueError("Invalid semantic cut witness")
+                    bound = max(bound, objective(p, tree, number(checked_s["value"]), len(y)))
                 if "objective_lower" in node and number(node["objective_lower"]) != bound:
                     raise ValueError("Invalid objective transform")
                 branch = node.get("split")

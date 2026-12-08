@@ -18,11 +18,12 @@ import numpy as np
 from scipy.optimize import least_squares
 
 if __package__:
-    from . import proof_replay as proof, loss_bounds as lb, typed_grammar as tg
+    from . import proof_replay as proof, loss_bounds as lb, semantic_cuts as sc, typed_grammar as tg
     from . import scip_policy as spolicy
 else:
     import proof_replay as proof
     import loss_bounds as lb
+    import semantic_cuts as sc
     import typed_grammar as tg
     import scip_policy as spolicy
 
@@ -173,6 +174,8 @@ class CertifiedSymbolicSolver:
         primal_sweep=256,
         variance_floor=1e-12,
         hull_only=False,
+        canonical=False,
+        semantic_cuts=False,
     ):
         """Return checked-scope risk interval, minimum depth if proved, and JSON certificate.
 
@@ -226,6 +229,8 @@ class CertifiedSymbolicSolver:
                 else list(map(str, map(lb.rational, np.broadcast_to(scale_s, y.shape))))
             ),
         }
+        if canonical:
+            p["canonical"] = True
         if loss_type == "bic":
             if variance_floor <= 0 or scale_s is not None:
                 raise ValueError("BIC requires a positive variance floor and unscaled observations")
@@ -239,11 +244,16 @@ class CertifiedSymbolicSolver:
         for d in depths:
             # Share time across nested decisions, leaving time to find a deeper incumbent.
             now = time.monotonic()
-            end = (
-                deadline
-                if risk_threshold is None
-                else now + max(0.0, deadline - now) / (max_depth - d + 1)
-            )
+            rem = max(0.0, deadline - now)
+            if risk_threshold is None:
+                end = deadline
+            elif semantic_cuts and d < max_depth:
+                # Front-load active frontier depths (e.g. d=2) with 55% of remaining budget
+                # rather than starving d=2 when a cached primal oracle handles deeper witnesses fast.
+                share = max(rem / (max_depth - d + 1), rem * 0.55) if d >= 2 else max(rem / (max_depth - d + 1), min(rem, 5.5))
+                end = now + min(rem, share)
+            else:
+                end = now + rem / (max_depth - d + 1)
             level = self._level(
                 p,
                 X,
@@ -260,6 +270,7 @@ class CertifiedSymbolicSolver:
                 primal_sweep,
                 hull_only,
                 cert["levels"][-1] if cert["levels"] else None,
+                semantic_cuts,
             )
             inherited = {0: F(0)}
             for i, node in enumerate(level["nodes"]):
@@ -268,6 +279,11 @@ class CertifiedSymbolicSolver:
                     proof.number(node.get("objective_lower", node["proof"]["value"])),
                     (
                         proof.number(node.get("parameter_proof", {"value": "0"})["value"])
+                        if loss_type != "bic"
+                        else F(0)
+                    ),
+                    (
+                        proof.number(node.get("semantic_proof", {"value": "0"})["value"])
                         if loss_type != "bic"
                         else F(0)
                     ),
@@ -327,6 +343,7 @@ class CertifiedSymbolicSolver:
         primal_sweep,
         hull_only,
         last_level,
+        semantic_cuts=False,
     ):
         started = time.monotonic()
         typed = getattr(policy, "typed_actions", False)
@@ -343,6 +360,15 @@ class CertifiedSymbolicSolver:
             "effective_cuts": 0,
             "cuts_added": 0,
         }
+        if semantic_cuts:
+            level["semantic_stats"] = {
+                "domain_conflicts": 0,
+                "joint_box_prunes": 0,
+                "interval_ray_prunes": 0,
+                "rational_quot_prunes": 0,
+                "mvt_pair_prunes": 0,
+                "fbbt_prunes": 0,
+            }
         tau = None if p["threshold"] is None else F(p["threshold"])
         try:
             dag = proof.grammar(p, d, deadline=end)
@@ -354,6 +380,8 @@ class CertifiedSymbolicSolver:
 
         def accept(tree, values):
             nonlocal upper
+            if getattr(dag, "canonical", False) and len(values) == proof.parameters(tree):
+                tree, values = tg.canonicalize_ast(tree, dag.var_units, values)
             if (
                 not dag.accepts(tree)
                 or len(values) != proof.parameters(tree)
@@ -392,9 +420,10 @@ class CertifiedSymbolicSolver:
             prev_excl = bool(
                 last_level is not None and tau is not None and prev_low is not None and prev_low > tau
             )
+            wants_refl = "prev_reflection" in inspect.signature(oracle).parameters
             prev_refl = (
                 spolicy.residual_statistics(proof.grammar(p, d - 1).root, X, y)
-                if prev_excl and d > 0
+                if wants_refl and prev_excl and d > 0
                 else None
             )
             prop = _oracle_candidate(
@@ -496,6 +525,24 @@ class CertifiedSymbolicSolver:
         decisions = 0
         seen_cuts = set()
         gains = {}
+        # Precompute which DAG states can reach non-subspace nonlinear operators (sin/cos/exp/log/sqrt)
+        _nl_ops = {"sin", "cos", "exp", "log", "sqrt"}
+        _state_has_nl = {}
+        if semantic_cuts and not typed:
+            def _has_nl(state):
+                if state in _state_has_nl:
+                    return _state_has_nl[state]
+                res = False
+                for eid in dag.outgoing.get(state, ()):
+                    e = dag.edges[eid]
+                    if e.op in _nl_ops or any(_has_nl(c) for c in e.children):
+                        res = True
+                        break
+                _state_has_nl[state] = res
+                return res
+            for st in list(dag.outgoing):
+                _has_nl(st)
+
         while (
             pending
             and time.monotonic() < end
@@ -540,8 +587,12 @@ class CertifiedSymbolicSolver:
                 master_dirty = False
 
             def priority(i):
-                _, _, lower, selected = pending[i]
+                tr_i, _, lower, selected = pending[i]
                 mismatch = bool(preferred and not preferred.issuperset(selected))
+                if semantic_cuts and not typed:
+                    # Among tied lower bounds, resolve branches with fewer holes first (avoids BFS memory/time stall)
+                    n_holes = sum(1 for _ in tg.holes(tr_i))
+                    return (lower, mismatch if decisions % 8 != 7 else False, n_holes, i)
                 return (lower, mismatch if decisions % 8 != 7 else False, i)
 
             ids = sorted(pending, key=priority)
@@ -581,14 +632,40 @@ class CertifiedSymbolicSolver:
                 )
                 ctx["edge_literals"] = literals
                 ctx["parameter_box"] = tuple((str(lo), str(hi)) for lo, hi in (domains or ()))
+            def _has_transcendental_above_hole(t):
+                if isinstance(t, tg.Hole):
+                    return False
+                if len(t) == 1:
+                    return False
+                if t[0] in ("sin", "cos", "exp", "log", "sqrt") and any(tg.holes(t)):
+                    return True
+                return any(_has_transcendental_above_hole(c) for c in t[1:])
+
             if slots:
                 # Very large unresolved families can be split before any costly enclosure.
-                big = any(dag.count(h.state) > (256 if typed else 4096) for h in slots.values())
-                choices = (
-                    ["nonnegative", "blocks", "span"] if big else ["span", "blocks", "nonnegative"]
-                )
+                # Keep wide algebraic holes (<=512) eligible for 1-shot Theorem 2 subspace pruning!
+                hole_cap = 512 if (semantic_cuts and not typed) else (256 if typed else 4096)
+                big = any(dag.count(h.state) > hole_cap for h in slots.values())
+                if semantic_cuts and not typed:
+                    # Only skip compute_envelope on big nonlinear holes (>16 completions) or transcendental-above-hole
+                    has_big_nl_hole = any(
+                        _state_has_nl.get(h.state, False) and dag.count(h.state) > 16
+                        for h in slots.values()
+                    )
+                    if big or has_big_nl_hole or _has_transcendental_above_hole(tree):
+                        choices = ["nonnegative"]
+                    else:
+                        blk_act = {"template": "project_span", "block": [0, min(16, len(y))]}
+                        choices = [blk_act, "nonnegative"]
+                else:
+                    choices = (
+                        ["nonnegative", "blocks", "span"] if big else ["span", "blocks", "nonnegative"]
+                    )
             else:
-                choices = ["parameter_box", "span", "blocks"]
+                if semantic_cuts and not typed:
+                    choices = [{"template": "project_span", "block": [0, min(16, len(y))]}, "parameter_box"]
+                else:
+                    choices = ["parameter_box", "span", "blocks"]
             if p["loss"] in ("mse", "l1", "huber") and p["scale_s"] is None and len(y) >= 2:
                 choices.append("pairs")
             if typed:
@@ -600,12 +677,123 @@ class CertifiedSymbolicSolver:
                 ctx = dict(ctx, kind="proof", features=[{**base, **f} for f in feats])
                 if hasattr(policy, "observe_proofs"):
                     policy.observe_proofs(ctx, choices, tree, domains, inherited, p, X, y)
+            def _run_semantic_cuts(cur_bound):
+                """Try verified nonlinear semantic cuts in speed order; return (best_bound, best_witness)."""
+                best_b, best_w = cur_bound, None
+                pruned = lambda b: b >= upper or (tau is not None and b > tau)
+                blk_hi = min(4 if (not slots and not domains) else 8, len(y))
+                # 1. Fast joint-sample bounded-Theta box + multi-layer domain conflict check
+                jb_act = {"template": "joint_box", "block": [0, blk_hi]}
+                jb_w = proof.bound_proof(jb_act, tree, domains, p, X, y, deadline=end)
+                jb_b = proof.objective(p, tree, proof.number(jb_w["value"]), len(y))
+                if jb_b > best_b:
+                    best_b, best_w = jb_b, jb_w
+                    if jb_b == lb.INF:
+                        level["semantic_stats"]["domain_conflicts"] += 1
+                    elif pruned(jb_b):
+                        level["semantic_stats"]["joint_box_prunes"] += 1
+                if pruned(best_b):
+                    return best_b, best_w
+                # 2. Complete-tree cross-sample nonlinear cuts (interval_ray, rational_quotient, mvt_pairs, fbbt_threshold)
+                loss_ok = p["loss"] in ("mse", "l1", "huber", "bic") and p["scale_s"] is None
+                if not slots and loss_ok and len(y) >= 2:
+                    if sc.decompose_interval_ray(tree) is not None:
+                        groups = sc.select_interval_ray_groups(tree, X, y, max_groups=3)
+                        if groups:
+                            ir_act = {"template": "interval_ray", "groups": groups}
+                            ir_w = proof.bound_proof(ir_act, tree, domains, p, X, y, deadline=end)
+                            ir_b = proof.objective(p, tree, proof.number(ir_w["value"]), len(y))
+                            if ir_b > best_b:
+                                best_b, best_w = ir_b, ir_w
+                                if pruned(ir_b):
+                                    level["semantic_stats"]["interval_ray_prunes"] += 1
+                            if pruned(best_b):
+                                return best_b, best_w
+                    if tree[0] == "/":
+                        rq_act = {"template": "rational_quotient", "block": [0, min(16, len(y))]}
+                        rq_w = proof.bound_proof(rq_act, tree, domains, p, X, y, deadline=end)
+                        rq_b = proof.objective(p, tree, proof.number(rq_w["value"]), len(y))
+                        if rq_b > best_b:
+                            best_b, best_w = rq_b, rq_w
+                            if pruned(rq_b):
+                                level["semantic_stats"]["rational_quot_prunes"] += 1
+                        if pruned(best_b):
+                            return best_b, best_w
+                    pairs = sc.select_mvt_pairs(tree, X, y, max_pairs=4)
+                    if pairs:
+                        mv_act = {"template": "mvt_pairs", "pairs": pairs}
+                        mv_w = proof.bound_proof(mv_act, tree, domains, p, X, y, deadline=end)
+                        mv_b = proof.objective(p, tree, proof.number(mv_w["value"]), len(y))
+                        if mv_b > best_b:
+                            best_b, best_w = mv_b, mv_w
+                            if pruned(mv_b):
+                                level["semantic_stats"]["mvt_pair_prunes"] += 1
+                        if pruned(best_b):
+                            return best_b, best_w
+                    if (
+                        domains
+                        and len(domains) == 1
+                        and tau is not None
+                        and p["loss"] in ("mse", "bic")
+                    ):
+                        tau_plus = tau * F(1001, 1000) + F(1, 10**15)
+                        fb_act = {
+                            "template": "fbbt_threshold",
+                            "block": [0, min(16, len(y))],
+                            "tau": str(tau_plus),
+                        }
+                        fb_w = proof.bound_proof(fb_act, tree, domains, p, X, y, deadline=end)
+                        fb_b = proof.objective(p, tree, proof.number(fb_w["value"]), len(y))
+                        if fb_b > best_b:
+                            best_b, best_w = fb_b, fb_w
+                            if pruned(fb_b):
+                                level["semantic_stats"]["fbbt_prunes"] += 1
+                return best_b, best_w
+
             action = _choose(policy, "select_proof_action", ctx, choices, level["policy"])
-            witness = proof.bound_proof(action, tree, domains, p, X, y, deadline=end)
-            nodes[idx]["proof"] = witness
-            bound = max(inherited, proof.objective(p, tree, proof.number(witness["value"]), len(y)))
+            if semantic_cuts and not typed:
+                # For algebraic partial trees, run 1-shot subspace projection FIRST; for transcendental/complete trees, run semantic cuts FIRST!
+                if slots and action != "nonnegative":
+                    witness = proof.bound_proof(action, tree, domains, p, X, y, deadline=end)
+                    nodes[idx]["proof"] = witness
+                    bound = max(
+                        inherited, proof.objective(p, tree, proof.number(witness["value"]), len(y))
+                    )
+                    if not (bound >= upper or (tau is not None and bound > tau)):
+                        sem_b, sem_w = _run_semantic_cuts(bound)
+                        if sem_w is not None and sem_b > bound:
+                            nodes[idx]["semantic_proof"] = sem_w
+                            bound = sem_b
+                else:
+                    sem_b, sem_w = _run_semantic_cuts(inherited)
+                    if sem_w is not None and (sem_b >= upper or (tau is not None and sem_b > tau)):
+                        witness = sem_w
+                        nodes[idx]["proof"] = witness
+                        bound = sem_b
+                    else:
+                        witness = proof.bound_proof(action, tree, domains, p, X, y, deadline=end)
+                        nodes[idx]["proof"] = witness
+                        bound = max(
+                            inherited, proof.objective(p, tree, proof.number(witness["value"]), len(y))
+                        )
+                        if sem_w is not None and sem_b > bound:
+                            nodes[idx]["semantic_proof"] = sem_w
+                            bound = sem_b
+            else:
+                witness = proof.bound_proof(action, tree, domains, p, X, y, deadline=end)
+                nodes[idx]["proof"] = witness
+                bound = max(
+                    inherited, proof.objective(p, tree, proof.number(witness["value"]), len(y))
+                )
+                if semantic_cuts and not (bound >= upper or (tau is not None and bound > tau)):
+                    sem_b, sem_w = _run_semantic_cuts(bound)
+                    if sem_w is not None and sem_b > bound:
+                        nodes[idx]["semantic_proof"] = sem_w
+                        bound = sem_b
             if (
                 not slots
+                and not semantic_cuts
+                and not (bound >= upper or (tau is not None and bound > tau))
                 and action != "parameter_box"
                 and not (isinstance(action, dict) and action["template"] == "split_sign")
             ):
@@ -686,7 +874,8 @@ class CertifiedSymbolicSolver:
 
             mid = tuple((a + b) / 2 for a, b in domains)
             try_primal(tree, mid)
-            if domains and all(a < b for a, b in domains):
+            run_lsq = (not semantic_cuts) or whole_domain or upper == lb.INF
+            if run_lsq and domains and all(a < b for a, b in domains):
                 # Local fit proposes a point only. The interval branch still covers
                 # every real parameter value, including both endpoints.
                 try:
@@ -750,6 +939,8 @@ class CertifiedSymbolicSolver:
                     features=[dict(span=float(domains[j][1] - domains[j][0])) for j in movable],
                 )
             j = _choose(policy, "select_branch", ctx, movable, level["policy"], decisions % 8 == 0)
+            if semantic_cuts and not sign and domains[j][0] < 0 < domains[j][1]:
+                sign = True
             children = []
             for box in proof.bisect(domains, j, sign):
                 child = len(nodes)
