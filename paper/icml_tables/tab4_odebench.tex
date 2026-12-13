@@ -1,6 +1,6 @@
 \begin{table*}[t]
 \centering
-\caption{\textbf{ODEBench-63} (\OdeValidCount{} systems, 3 seeds, train-only preprocessing $[0,0.75T]$ and raw-state validation $[0.75T,T]$). Top block: \emph{matched-library} comparison sharing the exact degree-3 polynomial + 1st-frequency Fourier basis. Bottom block: \emph{native} $\mathcal{G}_{\mathrm{elem}}$ weak library with and without QIP rational fallback. Reported as \% achieving RK45 rollout $R^2{>}0.90$ on unseen future $[T,1.5T]$ (Fut.) and unseen 2nd IC $\mathbf{x}_0^{(2)}$ (IC2).}
+\caption{\textbf{ODEBench-63} (\OdeValidCount{} systems, 3 seeds, train-only preprocessing $[0,0.75T]$ and raw-state validation $[0.75T,T]$). Top block: \emph{matched-library} comparison sharing the degree-3 polynomial + 1st-frequency Fourier basis ($d{\le}3$). Bottom block: \emph{native} $\mathcal{G}_{\mathrm{elem}}$ weak library with and without QIP rational fallback. Reported as \% achieving RK45 rollout $R^2{>}0.90$ on unseen future $[T,1.5T]$ (Fut.) and unseen 2nd IC $\mathbf{x}_0^{(2)}$ (IC2).}
 \label{tab:odebench}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccc}

@@ -278,42 +278,45 @@ def srsd_official_ned_detail(pred_expr: sp.Expr | None, true_expr: sp.Expr | Non
         return 1.0, "none", "invalid"
     try:
         from sympy.utilities.misc import func_name
-        p_e = pred_expr.evalf()
-        t_e = true_expr.evalf()
-        if sp.count_ops(p_e) > 120 or sp.count_ops(t_e) > 120:
+        if sp.count_ops(pred_expr) > 120 or sp.count_ops(true_expr) > 120:
             return 1.0, "none", "too_large"
+        with _sympy_time_guard(3):
+            p_e = pred_expr.evalf()
+            t_e = true_expr.evalf()
+            if sp.count_ops(p_e) > 120 or sp.count_ops(t_e) > 120:
+                return 1.0, "none", "too_large"
 
-        def _build_local(nd: sp.Basic) -> _TreeNode:
-            if nd.is_number:
-                lbl = "Const"
-            elif isinstance(nd, sp.Symbol):
-                lbl = str(nd)
-            else:
-                lbl = func_name(nd)
-            return _TreeNode(lbl, [_build_local(c) for c in nd.args])
+            def _build_local(nd: sp.Basic) -> _TreeNode:
+                if nd.is_number:
+                    lbl = "Const"
+                elif isinstance(nd, sp.Symbol):
+                    lbl = str(nd)
+                else:
+                    lbl = func_name(nd)
+                return _TreeNode(lbl, [_build_local(c) for c in nd.args])
 
-        try:
-            from zss import Node as ZNode, simple_distance
+            try:
+                from zss import Node as ZNode, simple_distance
 
-            def _build_zss(nd: sp.Basic):
-                lbl = "Const" if nd.is_number else (str(nd) if isinstance(nd, sp.Symbol) else func_name(nd))
-                z = ZNode(lbl)
-                for c in nd.args:
-                    z.addkid(_build_zss(c))
-                return z
+                def _build_zss(nd: sp.Basic):
+                    lbl = "Const" if nd.is_number else (str(nd) if isinstance(nd, sp.Symbol) else func_name(nd))
+                    z = ZNode(lbl)
+                    for c in nd.args:
+                        z.addkid(_build_zss(c))
+                    return z
 
-            def _count_z(zn) -> int:
-                return 1 + sum(_count_z(c) for c in zn.children)
+                def _count_z(zn) -> int:
+                    return 1 + sum(_count_z(c) for c in zn.children)
 
-            zp, zt = _build_zss(p_e), _build_zss(t_e)
-            n_gt = max(_count_z(zt), 1)
-            dist = simple_distance(zp, zt)
-            return float(min(dist, n_gt) / n_gt), "zss", "ok"
-        except ImportError:
-            tp, tt = _build_local(p_e), _build_local(t_e)
-            n_gt = max(_tree_size(tt), 1)
-            dist = zhang_shasha_ted(tp, tt)
-            return float(min(dist, n_gt) / n_gt), "fallback", "ok"
+                zp, zt = _build_zss(p_e), _build_zss(t_e)
+                n_gt = max(_count_z(zt), 1)
+                dist = simple_distance(zp, zt)
+                return float(min(dist, n_gt) / n_gt), "zss", "ok"
+            except ImportError:
+                tp, tt = _build_local(p_e), _build_local(t_e)
+                n_gt = max(_tree_size(tt), 1)
+                dist = zhang_shasha_ted(tp, tt)
+                return float(min(dist, n_gt) / n_gt), "fallback", "ok"
     except Exception:
         return 1.0, "none", "invalid"
 
@@ -519,13 +522,29 @@ def symbolic_equivalence_check(
     elif ned_status != "ok":
         unknown_reason = ned_status
     elif p_vars == t_vars and zero_consistent and sp.count_ops(pred_expr) <= 35 and sp.count_ops(true_expr) <= 35:
+        # Fast exact-probe pre-filter: if pred and true disagree numerically at clean probe points,
+        # they cannot be algebraically identical (avoids pathological SymPy trigsimp/together hangs on floats).
+        probe_may_match = True
         try:
-            with _sympy_time_guard(2):
-                diff = sp.simplify(sp.together(pred_expr - true_expr))
-                if diff == 0:
-                    exact_identity = True
+            syms_p = [sp.Symbol(f"x{j}") for j in range(n_vars)]
+            f_p = sp.lambdify(syms_p, pred_expr, "numpy")
+            f_t = sp.lambdify(syms_p, true_expr, "numpy")
+            Xp = np.asarray([[1.13 + 0.31 * k + 0.17 * j for j in range(n_vars)] for k in range(5)], dtype=float)
+            vp = np.asarray(f_p(*[Xp[:, j] for j in range(n_vars)]), dtype=float)
+            vt = np.asarray(f_t(*[Xp[:, j] for j in range(n_vars)]), dtype=float)
+            if vp.shape == vt.shape and np.all(np.isfinite(vp)) and np.all(np.isfinite(vt)):
+                if float(np.max(np.abs(vp - vt))) > 1e-5 * max(1.0, float(np.max(np.abs(vt)))):
+                    probe_may_match = False
         except Exception:
-            unknown_reason = "sympy_timeout"
+            pass
+        if probe_may_match:
+            try:
+                with _sympy_time_guard(2):
+                    diff = sp.simplify(sp.together(pred_expr - true_expr))
+                    if diff == 0:
+                        exact_identity = True
+            except Exception:
+                unknown_reason = "sympy_timeout"
 
     return dict(
         exact_identity=exact_identity,

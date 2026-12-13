@@ -103,10 +103,13 @@ def _fit_pyoperon_core(
                                 pass
                         if "model" in item:
                             cand_strs.append(str(item["model"]))
+            model_str = None
             try:
-                cand_strs.append(reg.get_model_string(reg.model_, precision=12))
+                model_str = reg.get_model_string(reg.model_, precision=12)
+                cand_strs.append(model_str)
             except Exception:
                 pass
+            model_expr = _parse_operon_expr(model_str, n_vars) if model_str is not None else None
             parsed_any = False
             for cs in cand_strs:
                 e = _parse_operon_expr(cs, n_vars)
@@ -120,15 +123,21 @@ def _fit_pyoperon_core(
                         val_nr, best_expr = rv, e
             if not parsed_any:
                 status = "parse_error"
-            # Check native reg.predict as well
-            try:
-                pn = np.asarray(reg.predict(np.asarray(X_val, dtype=np.float64)), dtype=float)
-                if np.all(np.isfinite(pn)):
-                    rn = calc_nrmse(y_val, pn)
-                    if rn <= val_nr + 1e-12:
-                        best_native = reg
-            except Exception:
-                pass
+            # Strict single-tree consistency: only attach native reg.predict if reg.model_
+            # BOTH parses into SymPy AND ties/beats the Pareto selection on validation;
+            # when selected, sync best_expr = model_expr so numerical and symbolic metrics
+            # ALWAYS evaluate the exact same tree!
+            if model_expr is not None:
+                try:
+                    pn = np.asarray(reg.predict(np.asarray(X_val, dtype=np.float64)), dtype=float)
+                    if np.all(np.isfinite(pn)):
+                        rn = calc_nrmse(y_val, pn)
+                        if rn <= val_nr + 1e-12:
+                            best_native = reg
+                            best_expr = model_expr
+                            val_nr = rn
+                except Exception:
+                    pass
     except _HardTimeout:
         timed_out = True
         status = "timeout"

@@ -10,8 +10,10 @@ import sympy as sp
 
 from sycert.blind_suite import (
     load_blind_suite,
+    load_boundary_cluster_suite,
     load_scale_intervention_suite,
     sample_blind_task,
+    sample_boundary_cluster_task,
     sample_scale_intervention,
 )
 from sycert.qip_sr import (
@@ -20,6 +22,7 @@ from sycert.qip_sr import (
     calc_nrmse,
     compute_scale_equivariance,
     engine_sha256,
+    fit_two_monomial_sum,
     safe_sym_eval,
     solve_qip_sr,
 )
@@ -228,3 +231,68 @@ def test_12_qip_sr_and_disjoint_weak_ode_end_to_end():
             t_fut, X_obs_clean[-1], X_fut_clean, t_obs, np.array([2.2, 0.7]), X_ic2_clean,
         )
         assert ev["future_r2"] > 0.95 and ev["ic2_r2"] > 0.95
+
+
+def test_13_theorem2_half_integer_and_implementation_scope():
+    """Verify Theorem 2 half-integer 0.5 recovery AND exact documented implementation boundaries of fit_two_monomial_sum."""
+    x0, x1, x2, x3 = sp.symbols("x0 x1 x2 x3")
+    vs = [x0, x1, x2, x3]
+    rng = np.random.default_rng(1234)
+    n, h = 160, 80
+
+    # 1. Exact half-integer exponent (alpha = 0.5) inside documented [-3, 3] range and well-separated tails
+    lx0 = rng.uniform(-1.2, 1.2, size=n)
+    lx2 = rng.uniform(-1.2, 1.2, size=n)
+    lx1_p = rng.uniform(-1.2, 1.2, size=h)
+    lx3_p = lx1_p + np.log(rng.uniform(0.005, 0.02, size=h))
+    lx3_n = rng.uniform(-1.2, 1.2, size=h)
+    lx1_n = lx3_n + np.log(rng.uniform(0.005, 0.02, size=h))
+    X = np.exp(np.column_stack([lx0, np.concatenate([lx1_p, lx1_n]), lx2, np.concatenate([lx3_p, lx3_n])]))
+    y_half = (X[:, 0] ** 0.5) * X[:, 1] / X[:, 2] - (X[:, 0] ** 0.5) * X[:, 3] / X[:, 2]
+    cands_half = fit_two_monomial_sum(X, y_half, vs)
+    assert cands_half, "Expected half-integer 0.5 recovery in fit_two_monomial_sum"
+    pred_h = safe_sym_eval(cands_half[0][1], X, 4)
+    assert pred_h is not None and calc_nrmse(y_half, pred_h) < 1e-6
+
+    # 2. Documented implementation boundary A: estimated slope in (0.25, 0.35) is zero-thresholded by |v| >= 0.35
+    # Verify idealized nearest-half-integer rounding gives 0.5 while solver's 0.35 gate zeros out v=0.30
+    v_boundary = 0.30
+    ideal_half = sp.Rational(int(round(2.0 * v_boundary)), 2)
+    impl_half = (
+        sp.Rational(int(round(2.0 * v_boundary)), 2)
+        if (abs(v_boundary) >= 0.35 and -6 <= round(2.0 * v_boundary) <= 6)
+        else sp.S(0)
+    )
+    assert ideal_half == sp.Rational(1, 2) and impl_half == sp.S(0)
+
+    # 3. Documented implementation boundary B: half-integer exponent outside [-3, 3] (e.g. alpha = 3.5) is outside
+    # fit_two_monomial_sum's [-6/2, 6/2] half-integer lattice cap (and integer fallback is capped at [-4, 4])
+    y_out = (X[:, 0] ** 3.5) * X[:, 1] / X[:, 2] - (X[:, 0] ** 3.5) * X[:, 3] / X[:, 2]
+    cands_out = fit_two_monomial_sum(X, y_out, vs)
+    if cands_out:
+        # Must NOT claim exact recovery of exponent 3.5 under the [-3, 3] cap
+        assert "x0**(7/2)" not in str(cands_out[0][1])
+
+    # 4. Boundary-crossing clustering suite: Clustered assigns equal scales to (x0, x1) while Independent splits them 10x
+    bc = load_boundary_cluster_suite()
+    assert len(bc) == 10
+    Xtr, ytr, Xva, yva, Xte, yte = sample_boundary_cluster_task(bc[0], seed=0)
+    s_cl, _, _ = compute_scale_equivariance(Xtr, ytr, mode="clustered")
+    s_in, _, _ = compute_scale_equivariance(Xtr, ytr, mode="independent")
+    assert s_cl[0] == s_cl[1] == 1.0
+    assert s_in[0] == 1.0 and s_in[1] == 10.0
+
+
+def test_14_symbolic_tier_operational_boundaries():
+    """Document exact operational boundaries of floating-point SymPy ExactIdentity and zss StructureExact."""
+    x0 = sp.Symbol("x0")
+    # Floating-point SymPy arithmetic limitation: 1.0*x0 vs ((10^20+1)/10^20)*x0 collapses under float64 subtraction
+    chk_fp = symbolic_equivalence_check(sp.Float(1.0) * x0, sp.Rational(10**20 + 1, 10**20) * x0, 1, id_nrmse=0.0)
+    assert chk_fp["exact_identity"] is True  # Documented float64 SymPy simplification boundary
+
+    # Matsubara zss skeleton collapses numeric exponent values into constant tokens (x0^3 vs x0^2 -> NED=0)
+    chk_deg = symbolic_equivalence_check(x0**3, x0**2, 1, id_nrmse=0.5)
+    assert chk_deg["exact_identity"] is False
+    assert chk_deg["coeff_approx"] is False  # Blocked by strict NRMSE < 1e-4 gate
+    assert chk_deg["structure_exact"] is True  # Skeleton tree match under Matsubara zss definition
+

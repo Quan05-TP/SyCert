@@ -1,16 +1,17 @@
 \begin{table*}[t]
 \centering
-\caption{Strict single-core wall-clock compliance (exact $>\HardBudgetSec{}$s count with zero tolerance) and official \texttt{zss} NED evaluation audit across all main \HardBudgetSec{}s algebraic runs.}
+\caption{Strict single-core wall-clock compliance (exact $>\HardBudgetSec{}$s count with zero tolerance), official \texttt{zss} NED evaluation audit, and native-vs-SymPy prediction parity ($>10^{-4}$ NRMSE difference on evaluated native predictors; \texttt{gplearn} differences reflect protected \texttt{div}/\texttt{log} operators) across all main \HardBudgetSec{}s algebraic runs.}
 \label{tab:runtime}
-\begin{tabular}{lccccccc}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
 \toprule
-Method & Runs & Median & Mean & P95 & Max & $>\HardBudgetSec{}$s (strict) & Official \texttt{zss} OK \\
+Method & Runs & SRSD Med. & Pooled Med. & P95 & Max & $>\HardBudgetSec{}$s (strict) & Official \texttt{zss} OK & Native/SymPy $>10^{-4}$ \\
 \midrule
-\textbf{QIP-SR (Ours)} & 990 & 0.97s & 1.96s & 6.52s & 7.856s & 0/990 & 990/990 \\
-PyOperon-Scaled & 990 & 7.16s & 6.90s & 7.37s & 7.649s & 0/990 & 990/990 \\
-PyOperon (raw) & 990 & 7.08s & 6.32s & 7.32s & 7.675s & 0/990 & 990/990 \\
-gplearn & 870 & 3.65s & 3.90s & 6.41s & 7.888s & 0/870 & 844/870 \\
-OMP-$\mathcal{G}_{\mathrm{elem}}$ & 870 & 0.02s & 0.03s & 0.10s & 0.300s & 0/870 & 870/870 \\
+\textbf{QIP-SR (Ours)} & 990 & 0.20s & 0.97s & 6.52s & 7.856s & 0/990 & 990/990 & -- \\
+PyOperon-Scaled & 990 & 3.99s & 5.07s & 7.20s & 7.357s & 0/990 & 990/990 & 1/47 \\
+PyOperon (raw) & 990 & 3.07s & 3.84s & 7.20s & 7.414s & 0/990 & 990/990 & 78/134 \\
+gplearn & 870 & 3.99s & 3.65s & 6.41s & 7.888s & 0/870 & 844/870 & 421/827 \\
+OMP-$\mathcal{G}_{\mathrm{elem}}$ & 870 & 0.02s & 0.02s & 0.10s & 0.300s & 0/870 & 870/870 & -- \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table*}

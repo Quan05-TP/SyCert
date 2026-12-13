@@ -244,3 +244,41 @@ def sample_scale_intervention(
         X_sc[n_tr + n_val :], y_sc[n_tr + n_val :],
         true_sc, sx, sy,
     )
+
+
+def load_boundary_cluster_suite() -> list[dict]:
+    """10 nonlinear intra-cluster additive laws explicitly straddling the 10^{0.5} independent-rounding boundary.
+
+    Cluster A = (x0, x1) has x0 in [1.0, 2.2] (median 1.6, log10=0.20 -> independent s0=10^0)
+    and x1 in [3.5, 5.0] (median 4.25, log10=0.63 -> independent s1=10^1), separated by only
+    0.43 decades (<= Delta=1.5), so complete-linkage clustering assigns BOTH s_r=10^0 while
+    independent scaling splits them by 10x and breaks nonlinear additive arguments (x0 +- x1).
+    Cluster B = (x2[, x3]) carries physical magnitudes spanning up to S = 10^{24}.
+    """
+    x0, x1, x2, x3 = sp.symbols("x0 x1 x2 x3")
+    items = [
+        ("BC-01-SinDiffPref",  x2 * sp.sin(x0 - x1),          3, [(1.0, 2.2), (3.5, 5.0), (1e16, 4e16)]),
+        ("BC-02-CosDiffPref",  x2 * sp.cos(x0 - x1),          3, [(1.0, 2.2), (3.5, 5.0), (1e16, 4e16)]),
+        ("BC-03-SinSumPref",   x2 * sp.sin(x0 + x1),          3, [(1.0, 2.2), (3.5, 5.0), (1e16, 4e16)]),
+        ("BC-04-CosSumPref",   x2 * sp.cos(x0 + x1),          3, [(1.0, 2.2), (3.5, 5.0), (1e16, 4e16)]),
+        ("BC-05-SinDiffRatio", (x2 / x3) * sp.sin(x0 - x1),   4, [(1.0, 2.2), (3.5, 5.0), (1e12, 4e12), (1e-12, 4e-12)]),
+        ("BC-06-CosDiffRatio", (x2 / x3) * sp.cos(x0 - x1),   4, [(1.0, 2.2), (3.5, 5.0), (1e12, 4e12), (1e-12, 4e-12)]),
+        ("BC-07-SinSumRatio",  (x2 / x3) * sp.sin(x0 + x1),   4, [(1.0, 2.2), (3.5, 5.0), (1e12, 4e12), (1e-12, 4e-12)]),
+        ("BC-08-CosSumRatio",  (x2 / x3) * sp.cos(x0 + x1),   4, [(1.0, 2.2), (3.5, 5.0), (1e12, 4e12), (1e-12, 4e-12)]),
+        ("BC-09-SinDiffBias",  x2 * (1 + sp.sin(x0 - x1)),    3, [(1.0, 2.2), (3.5, 5.0), (1e16, 4e16)]),
+        ("BC-10-CosDiffBias",  x2 * (1 + sp.cos(x0 - x1)),    3, [(1.0, 2.2), (3.5, 5.0), (1e16, 4e16)]),
+    ]
+    return [dict(name=nm, expr=e, dim=d, bounds=bnds) for nm, e, d, bnds in items]
+
+
+def sample_boundary_cluster_task(
+    item: dict, *, n_tr: int = 80, n_val: int = 60, n_tst: int = 200, seed: int = 0
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    rng = np.random.default_rng(seed)
+    n_tot = n_tr + n_val + n_tst
+    d = item["dim"]
+    X = np.column_stack([rng.uniform(lo, hi, size=n_tot) for lo, hi in item["bounds"]])
+    syms = [sp.Symbol(f"x{j}") for j in range(d)]
+    fn = sp.lambdify(syms, item["expr"], "numpy")
+    y = np.asarray(fn(*[X[:, j] for j in range(d)]), dtype=float)
+    return X[:n_tr], y[:n_tr], X[n_tr : n_tr + n_val], y[n_tr : n_tr + n_val], X[n_tr + n_val :], y[n_tr + n_val :]

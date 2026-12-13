@@ -55,8 +55,10 @@ if str(ROOT / "src") not in sys.path:
 from sycert.baselines import run_gplearn, run_omp_elem, run_pyoperon, run_pyoperon_scaled
 from sycert.blind_suite import (
     load_blind_suite,
+    load_boundary_cluster_suite,
     load_scale_intervention_suite,
     sample_blind_task,
+    sample_boundary_cluster_task,
     sample_scale_intervention,
 )
 from sycert.qip_sr import (
@@ -693,7 +695,80 @@ def _load_odebench_systems(ode_dir: str) -> list[dict]:
     return systems
 
 
+def _worker_boundary_cluster(job: dict) -> dict:
+    """Study 8: Boundary-crossing nonlinear intra-cluster additive intervention."""
+    item = job["item"]
+    seed = int(job["seed"])
+    method = job["method"]
+    try:
+        X_tr, y_tr, X_val, y_val, X_tst, y_tst = sample_boundary_cluster_task(
+            item, n_tr=80, n_val=60, n_tst=200, seed=9000 + 100 * seed + int(job["idx"])
+        )
+        if method == "qip_clustered":
+            res = solve_qip_sr(X_tr, y_tr, X_val, y_val, time_limit=job["time_limit"], seed=42 + seed, scale_mode="clustered", enforce_hard_timeout=True)
+        elif method == "qip_independent":
+            res = solve_qip_sr(X_tr, y_tr, X_val, y_val, time_limit=job["time_limit"], seed=42 + seed, scale_mode="independent", enforce_hard_timeout=True)
+        elif method == "qip_unscaled":
+            res = solve_qip_sr(X_tr, y_tr, X_val, y_val, time_limit=job["time_limit"], seed=42 + seed, scale_mode="none", enforce_hard_timeout=True)
+        elif method == "pyoperon_scaled":
+            res = run_pyoperon_scaled(X_tr, y_tr, X_val, y_val, time_limit=job["time_limit"], seed=42 + seed)
+        elif method == "pyoperon":
+            res = run_pyoperon(X_tr, y_tr, X_val, y_val, time_limit=job["time_limit"], seed=42 + seed)
+        else:
+            raise ValueError(method)
+
+        pred_expr = res["best_expr"]
+        p_tst, agree = _eval_pred_with_native(res, X_tst, item["dim"])
+        tst_nrmse = calc_nrmse(y_tst, p_tst) if p_tst is not None else 1e6
+        chk = symbolic_equivalence_check(pred_expr, item["expr"], item["dim"], id_nrmse=tst_nrmse)
+        return dict(
+            suite="boundary_cluster", name=item["name"], method=method, seed=seed,
+            time_limit=float(job["time_limit"]),
+            ok_1e4=bool(tst_nrmse < 1e-4),
+            exact_identity=bool(chk["exact_identity"]),
+            structure_exact=bool(chk["structure_exact"]),
+            coeff_approx=bool(chk["coeff_approx"]),
+            ned=float(chk["ned"]),
+            ned_backend=chk["ned_backend"],
+            ned_status=chk["ned_status"],
+            tst_nrmse=float(min(tst_nrmse, 1e6)),
+            native_sympy_diff=float(min(agree, 1e6)) if agree is not None and math.isfinite(agree) else None,
+            elapsed=round(float(res["elapsed"]), 4),
+            timed_out=bool(res.get("timed_out", False)),
+            true_expr=str(item["expr"]),
+            pred_expr=str(pred_expr),
+        )
+    except Exception as exc:
+        return dict(
+            suite="boundary_cluster", name=item["name"], method=method, seed=seed,
+            time_limit=float(job["time_limit"]), ok_1e4=False, exact_identity=False,
+            structure_exact=False, coeff_approx=False, ned=1.0, ned_backend="none",
+            ned_status="invalid", tst_nrmse=1e6, elapsed=0.0, timed_out=False, err=str(exc)[:100],
+        )
+
+
+def _build_dataset_manifest(data_root: Path) -> dict:
+    out = {}
+    candidates = [
+        ("srsd_feynman_py", data_root / "srsd-benchmark" / "datasets" / "feynman.py"),
+        ("llmsr_hdf5", data_root / "llm_srbench_hf" / "lsr_bench_data.hdf5"),
+        ("odebench_equations_py", data_root / "odebench" / "odebench" / "strogatz_equations.py"),
+    ]
+    for _, _, pq_fn in LLMSR_SPLITS:
+        candidates.append((f"llmsr_{pq_fn}", data_root / "llm_srbench_hf" / "data" / pq_fn))
+    for k, p in candidates:
+        if p.exists() and p.is_file():
+            h = hashlib.sha256()
+            with p.open("rb") as f:
+                for chunk in iter(lambda: f.read(1 << 20), b""):
+                    h.update(chunk)
+            out[k] = dict(sha256=h.hexdigest(), bytes=p.stat().st_size)
+    return out
+
+
 def _build_source_manifest() -> dict:
+    import importlib.metadata as imeta
+
     files = [
         "src/sycert/qip_sr.py",
         "src/sycert/blind_suite.py",
@@ -701,6 +776,7 @@ def _build_source_manifest() -> dict:
         "src/sycert/baselines.py",
         "src/sycert/sr_metrics.py",
         "scripts/run_icml2026_suite.py",
+        "scripts/build_icml_paper_artifacts.py",
     ]
     hashes = {}
     for rel in files:
@@ -708,12 +784,20 @@ def _build_source_manifest() -> dict:
         if p.exists():
             hashes[rel] = hashlib.sha256(p.read_bytes()).hexdigest()
     pkgs = {}
+    dist_map = {"sklearn": "scikit-learn"}
     for mod in ("numpy", "scipy", "sympy", "sklearn", "pandas", "h5py", "pyoperon", "gplearn", "pysindy", "zss"):
+        ver = None
         try:
-            m = __import__(mod)
-            pkgs[mod] = str(getattr(m, "__version__", "installed"))
+            ver = imeta.version(dist_map.get(mod, mod))
         except Exception:
-            pkgs[mod] = "missing"
+            pass
+        if not ver:
+            try:
+                m = __import__(mod)
+                ver = str(getattr(m, "__version__", "installed"))
+            except Exception:
+                ver = "missing"
+        pkgs[mod] = str(ver)
     cpu_model = platform.processor()
     if Path("/proc/cpuinfo").exists():
         for line in Path("/proc/cpuinfo").read_text(encoding="utf-8", errors="ignore").splitlines():
@@ -818,17 +902,26 @@ def main():
             for eq in ode_cat:
                 ode_jobs.append(dict(eq=eq, noise=noise, seed=seed, time_limit=args.time_limit))
 
-    total_jobs = len(srsd_jobs) + len(blind_jobs) + len(si_jobs) + len(llmsr_jobs) + len(ode_jobs)
+    # Study 8: Boundary-crossing nonlinear intra-cluster additive intervention (10 laws x 3 seeds x 5 methods)
+    bc_cat = load_boundary_cluster_suite()
+    bc_jobs = []
+    for seed in (0, 1, 2):
+        for method in ("qip_clustered", "qip_independent", "qip_unscaled", "pyoperon_scaled", "pyoperon"):
+            for i_bc, item in enumerate(bc_cat):
+                bc_jobs.append(dict(idx=i_bc, item=item, method=method, seed=seed, time_limit=args.time_limit))
+
+    total_jobs = len(srsd_jobs) + len(blind_jobs) + len(si_jobs) + len(bc_jobs) + len(llmsr_jobs) + len(ode_jobs)
     manifest = _build_source_manifest()
+    manifest["dataset_sha256"] = _build_dataset_manifest(data_root)
     print(f"=== ICML 2026 Frozen QIP-SR Suite v2 (workers={args.workers}, HARD cap={args.time_limit:.1f}s) ===", flush=True)
     print(f"    ENGINE_SHA256 = {manifest['engine_sha256']}", flush=True)
-    print(f"    Jobs: SRSD={len(srsd_jobs)}, Holdout50={len(blind_jobs)}, ScaleInt={len(si_jobs)}, LLM-SR={len(llmsr_jobs)}, ODE={len(ode_jobs)} (Total={total_jobs})", flush=True)
+    print(f"    Jobs: SRSD={len(srsd_jobs)}, Holdout50={len(blind_jobs)}, ScaleInt={len(si_jobs)}, BoundaryCl={len(bc_jobs)}, LLM-SR={len(llmsr_jobs)}, ODE={len(ode_jobs)} (Total={total_jobs})", flush=True)
 
     # Study 7: Run Theorem 2 finite-sample noisy phase-transition experiment first (~10s)
-    thm2_phase = run_theorem2_phase_verification()
+    thm2_phase = run_theorem2_phase_verification(workers=min(8, args.workers))
     print(f"    Completed Theorem 2 phase-transition verification ({len(thm2_phase)} grid points) in {time.perf_counter()-t_start:.1f}s", flush=True)
 
-    srsd_res, blind_res, si_res, llmsr_res, ode_res = [], [], [], [], []
+    srsd_res, blind_res, si_res, bc_res, llmsr_res, ode_res = [], [], [], [], [], []
     done_cnt = 0
 
     def _collect(futs, bucket, label):
@@ -841,11 +934,13 @@ def main():
 
     with ProcessPoolExecutor(max_workers=args.workers) as ex:
         # Submit smallest/fastest suites first so progress streams continuously!
+        fbc = [ex.submit(_worker_boundary_cluster, j) for j in bc_jobs]
         fsi = [ex.submit(_worker_scale_intervention, j) for j in si_jobs]
         fo = [ex.submit(_worker_ode, j) for j in ode_jobs]
         fb = [ex.submit(_worker_blind, j) for j in blind_jobs]
         fl = [ex.submit(_worker_llmsr, j) for j in llmsr_jobs]
         fs = [ex.submit(_worker_srsd, j) for j in srsd_jobs]
+        _collect(fbc, bc_res, "BoundaryCl")
         _collect(fsi, si_res, "ScaleInt")
         _collect(fo, ode_res, "ODEBench")
         _collect(fb, blind_res, "Holdout50")
@@ -856,7 +951,7 @@ def main():
     print(f"\nCompleted {total_jobs} jobs in {dt_all:.1f}s!", flush=True)
 
     # Strict hard-budget audit across ALL 8.0s runs (zero soft tolerance!)
-    el_8s = [r["elapsed"] for r in srsd_res + blind_res + si_res + llmsr_res if r.get("time_limit", args.time_limit) == args.time_limit]
+    el_8s = [r["elapsed"] for r in srsd_res + blind_res + si_res + bc_res + llmsr_res if r.get("time_limit", args.time_limit) == args.time_limit]
     if el_8s:
         a = np.asarray(el_8s, dtype=float)
         print(f"Strict 8.0s Hard-Budget Audit: median={np.median(a):.2f}s | p95={np.quantile(a, 0.95):.2f}s | max={np.max(a):.3f}s | >8.00s={int(np.sum(a > args.time_limit))}/{len(a)} | >8.10s={int(np.sum(a > args.time_limit + 0.1))}/{len(a)}", flush=True)
@@ -874,6 +969,7 @@ def main():
         srsd120=srsd_res,
         blind50=blind_res,
         scale_intervention=si_res,
+        boundary_cluster=bc_res,
         llmsrbench=llmsr_res,
         odebench=ode_res,
         theorem2_phase=thm2_phase,

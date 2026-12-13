@@ -1,6 +1,6 @@
 \begin{table*}[t]
 \centering
-\caption{Top: \textbf{Controlled Scale-Equivariance Intervention} across 20 fixed-structure equations stretched over inter-cluster spans $S\in\{10^0,\dots,10^{24}\}$ (reported as $\mathrm{NRMSE}{<}10^{-4}$ / $\mathrm{StructureExact}$ \%). Bottom: \textbf{Wall-Clock Budget Sweep} ($2\text{s} / 8\text{s} / 30\text{s}$, SRSD-120 seed 0).}
+\caption{Top: \textbf{Controlled Scale-Equivariance Intervention} across 20 fixed-structure equations stretched over spans $S\in\{10^0,\dots,10^{24}\}$ (note \texttt{SI-08-ThinLens} is single-cluster; reported as $\mathrm{NRMSE}{<}10^{-4}$ / $\mathrm{StructureExact}$ \%). Middle: \textbf{Boundary-Crossing Nonlinear Clustering} ($M{=}10$ equations where $(x_0,x_1)$ straddle the $10^{0.5}$ independent-rounding boundary). Bottom: \textbf{Wall-Clock Budget Sweep} ($2\text{s} / 8\text{s} / 30\text{s}$, SRSD-120 seed 0).}
 \label{tab:scale_budget}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccc}
@@ -10,8 +10,21 @@ Scale Intervention ($M{=}20$) & $S=10^0$ & $S=10^4$ & $S=10^8$ & $S=10^{16}$ & $
 \textbf{QIP-SR (Clustered)} & 85.0 / 15.0 & 80.0 / 30.0 & 80.0 / 30.0 & 80.0 / 30.0 & 80.0 / 25.0 \\
 QIP-SR (Independent) & 85.0 / 15.0 & 80.0 / 25.0 & 80.0 / 30.0 & 80.0 / 35.0 & 80.0 / 35.0 \\
 QIP-SR (Unscaled) & 85.0 / 15.0 & 85.0 / 20.0 & 80.0 / 15.0 & 65.0 / 20.0 & 45.0 / 20.0 \\
-PyOperon-Scaled & 75.0 / 0.0 & 90.0 / 0.0 & 90.0 / 0.0 & 90.0 / 0.0 & 90.0 / 0.0 \\
-PyOperon (raw) & 70.0 / 0.0 & 70.0 / 0.0 & 75.0 / 0.0 & 55.0 / 0.0 & 30.0 / 10.0 \\
+PyOperon-Scaled & 90.0 / 0.0 & 95.0 / 0.0 & 95.0 / 0.0 & 95.0 / 0.0 & 95.0 / 0.0 \\
+PyOperon (raw) & 85.0 / 0.0 & 70.0 / 0.0 & 75.0 / 0.0 & 55.0 / 0.0 & 30.0 / 10.0 \\
+\bottomrule
+\end{tabular}}
+\vspace{6pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Boundary-Crossing Nonlinear Clustering ($M{=}10$, 3 seeds, $S{\in}[10^{16},10^{24}]$) & $<10^{-4}$ (\%) & $p_{\mathrm{Holm}}$ vs.\ Clust. & StructExact (\%) & NED$\downarrow$ \\
+\midrule
+\textbf{QIP-SR (Clustered)} & 80.0 \scriptsize{[56.7, 100.0]} & -- & 0.0 & 0.293 \\
+QIP-SR (Independent) & 6.7 \scriptsize{[0.0, 16.7]} & 0.01 & 0.0 & 0.915 \\
+QIP-SR (Unscaled) & 80.0 \scriptsize{[56.7, 100.0]} & 1.00 & 80.0 & 0.181 \\
+PyOperon-Scaled & 93.3 \scriptsize{[83.3, 100.0]} & 0.74 & 0.0 & 0.891 \\
+PyOperon (raw) & 43.3 \scriptsize{[20.0, 66.7]} & 0.32 & 0.0 & 0.887 \\
 \bottomrule
 \end{tabular}}
 \vspace{6pt}
@@ -22,8 +35,8 @@ PyOperon (raw) & 70.0 / 0.0 & 70.0 / 0.0 & 75.0 / 0.0 & 55.0 / 0.0 & 30.0 / 10.0
 Budget Sweep (SRSD-120, Seed 0) & $<10^{-4}$ & CoeffAppr & NED$\downarrow$ & $<10^{-4}$ & CoeffAppr & NED$\downarrow$ & $<10^{-4}$ & CoeffAppr & NED$\downarrow$ \\
 \midrule
 \textbf{QIP-SR (Ours)} & 70.0 & 31.7 & 0.476 & 75.0 & 31.7 & 0.457 & 75.0 & 31.7 & 0.460 \\
-PyOperon-Scaled & 54.2 & 10.0 & 0.770 & 65.0 & 12.5 & 0.743 & 67.5 & 11.7 & 0.739 \\
-PyOperon (raw) & 38.3 & 7.5 & 0.747 & 46.7 & 9.2 & 0.749 & 46.7 & 9.2 & 0.744 \\
+PyOperon-Scaled & 60.8 & 10.0 & 0.751 & 67.5 & 11.7 & 0.736 & 67.5 & 11.7 & 0.736 \\
+PyOperon (raw) & 45.0 & 9.2 & 0.756 & 46.7 & 10.0 & 0.740 & 46.7 & 10.0 & 0.743 \\
 \bottomrule
 \end{tabular}}
 \end{table*}

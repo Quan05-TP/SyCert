@@ -26,6 +26,7 @@ paper/*.out
 paper/*.synctex.gz
 paper/*.toc
 paper/*.pdf
+!paper/icml2026_qipsr.pdf
 
 # OS / Editor
 .DS_Store

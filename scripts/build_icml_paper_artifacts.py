@@ -15,6 +15,7 @@ Statistical rigor (fixing all pseudoreplication & multiplicity critiques):
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -114,6 +115,15 @@ def fmt_p_holm(p: float) -> str:
     return f"{p:.2f}"
 
 
+def fmt_p_holm_math(p: float) -> str:
+    """Math-mode comparator+value (e.g. '$p_{\\mathrm{Holm}}\\Macro{}$') avoiding nested '$'."""
+    if p < 1e-3:
+        return r"<10^{-3}"
+    if p < 1e-2:
+        return f"={p:.3f}"
+    return f"={p:.2f}"
+
+
 def fmt_diff_ci_pp(pt: dict) -> str:
     sign = "+" if pt["diff"] >= 0 else ""
     return f"{sign}{100*pt['diff']:.1f} \\scriptsize{{[{100*pt['lo']:.1f}, {100*pt['hi']:.1f}]}}"
@@ -197,6 +207,7 @@ def main():
     srsd = data["srsd120"]
     blind = data["blind50"]
     si = data["scale_intervention"]
+    bc = data.get("boundary_cluster", [])
     llmsr = data["llmsrbench"]
     ode = [r for r in data["odebench"] if r.get("valid")]
     thm2_phase = data.get("theorem2_phase", [])
@@ -206,12 +217,26 @@ def main():
     tab_dir.mkdir(parents=True, exist_ok=True)
     fig_dir.mkdir(parents=True, exist_ok=True)
 
+    repro_hashes = {}
+    for rel in (
+        "paper/icml2026.sty",
+        "paper/icml2026.bst",
+        "paper/icml2026_qipsr.pdf",
+        "scripts/build_icml_paper_artifacts.py",
+        "requirements-linux-lock.txt",
+    ):
+        p_r = ROOT / rel
+        if p_r.exists():
+            repro_hashes[rel] = hashlib.sha256(p_r.read_bytes()).hexdigest()
+
     summary: dict = {
         "meta": meta,
+        "reproducibility_sha256": repro_hashes,
         "srsd120": {},
         "holdout_classical30": {},
         "holdout_realscale20": {},
         "scale_intervention": {},
+        "boundary_cluster": {},
         "budget_sweep": {},
         "llmsr_transform": {},
         "llmsr_synth": {},
@@ -386,21 +411,42 @@ def main():
     # ------------------------------------------------------------------
     qip_srsd_s0 = [r for r in srsd if r["tag"] == "clean" and r["method"] == "qip_sr" and r["seed"] == 0]
     qip_llm_all = [r for r in llmsr if r["tag"] == "main" and r["method"] == "qip_sr"]
-    p_abl_s_raw, p_abl_l_raw = {}, {}
-    abl_pair_s, abl_pair_l = {}, {}
+    qip_llm_tr = [r for r in qip_llm_all if not r["has_ood"]]
+    qip_llm_sy = [r for r in qip_llm_all if r["has_ood"]]
+
+    # Unique target-expression sensitivity check on SRSD-120 clean (QIP-SR vs PyOperon-Scaled)
+    opsc_srsd_clean = [r for r in srsd if r["tag"] == "clean" and r["method"] == "pyoperon_scaled"]
+    uniq_target_key = lambda r: str(r.get("true_expr", r["name"]))
+    uniq_sens = clustered_paired_test(qip_srsd_clean, opsc_srsd_clean, uniq_target_key, lambda r: float(r["ok_1e4"]))
+    summary["srsd120_unique_target_sensitivity"] = {
+        "n_unique_targets": len({uniq_target_key(r) for r in qip_srsd_clean}),
+        **uniq_sens,
+    }
+
+    p_abl_s_raw, p_abl_l_raw, p_abl_lt_raw, p_abl_ls_raw = {}, {}, {}, {}
+    abl_pair_s, abl_pair_l, abl_pair_lt, abl_pair_ls = {}, {}, {}, {}
     for arm in ABL_ORDER[1:]:
         a_s = [r for r in srsd if r["tag"] == f"abl_{arm}"]
         a_l = [r for r in llmsr if r["tag"] == f"abl_{arm}"]
+        a_lt = [r for r in a_l if not r["has_ood"]]
+        a_ls = [r for r in a_l if r["has_ood"]]
         # Match exact seeds present in arm (3 seeds for core arms, seed 0 for others)
         seeds_arm = sorted({r["seed"] for r in a_s})
         ref_s = [r for r in qip_srsd_clean if r["seed"] in seeds_arm]
         abl_pair_s[arm] = clustered_paired_test(a_s, ref_s, eq_name, lambda r: float(r["ok_1e4"]))
         abl_pair_l[arm] = clustered_paired_test(a_l, qip_llm_all, eq_name, lambda r: float(r["strict_num"]))
+        abl_pair_lt[arm] = clustered_paired_test(a_lt, qip_llm_tr, eq_name, lambda r: float(r["strict_num"]))
+        abl_pair_ls[arm] = clustered_paired_test(a_ls, qip_llm_sy, eq_name, lambda r: float(r["strict_num"]))
         p_abl_s_raw[arm] = abl_pair_s[arm]["p_raw"]
         p_abl_l_raw[arm] = abl_pair_l[arm]["p_raw"]
+        p_abl_lt_raw[arm] = abl_pair_lt[arm]["p_raw"]
+        p_abl_ls_raw[arm] = abl_pair_ls[arm]["p_raw"]
     p_abl_s_holm = holm_adjust(p_abl_s_raw)
     p_abl_l_holm = holm_adjust(p_abl_l_raw)
+    p_abl_lt_holm = holm_adjust(p_abl_lt_raw)
+    p_abl_ls_holm = holm_adjust(p_abl_ls_raw)
 
+    full_s0_ned = clustered_bootstrap_ci(qip_srsd_s0, eq_name, lambda r: float(r["ned"]))[0]
     tab3_rows = []
     for arm in ABL_ORDER:
         a_s = qip_srsd_clean if arm == "full" else [r for r in srsd if r["tag"] == f"abl_{arm}"]
@@ -413,6 +459,8 @@ def main():
             "srsd_ok1e4": ci_s, "srsd_ned": ci_sn, "llm_tr_strict": ci_lt, "llm_sy_strict": ci_ls,
             "paired_srsd_vs_full": None if arm == "full" else {**abl_pair_s[arm], "p_holm": p_abl_s_holm[arm]},
             "paired_llm_vs_full": None if arm == "full" else {**abl_pair_l[arm], "p_holm": p_abl_l_holm[arm]},
+            "paired_llm_tr_vs_full": None if arm == "full" else {**abl_pair_lt[arm], "p_holm": p_abl_lt_holm[arm]},
+            "paired_llm_sy_vs_full": None if arm == "full" else {**abl_pair_ls[arm], "p_holm": p_abl_ls_holm[arm]},
         }
         ds_str = "ref." if arm == "full" else fmt_diff_ci_pp(abl_pair_s[arm])
         ps_str = "--" if arm == "full" else fmt_p_holm(p_abl_s_holm[arm])
@@ -430,7 +478,7 @@ def main():
     tab3_tex = (
         "\\begin{table*}[t]\n"
         "\\centering\n"
-        f"\\caption{{Mechanistic 10-arm controlled ablation isolating each individual component (scaling mode, 2-monomial tail solver, quotient peeling, ratio coordinates, pullbacks, constant snapping, deduplication, and LP-BP under identical tolerance schedule). Core arms evaluate 3 seeds (Full ref.\\ {full_s3_pct:.1f}\\%); auxiliary arms marked $^\\dagger$ evaluate seed 0 (Full ref.\\ {full_s0_pct:.1f}\\%); every paired $\\Delta$ is computed strictly on matched seeds vs.\\ Full QIP-SR (pp) with equation-clustered asymmetric 95\\% bootstrap CI and Holm-adjusted randomization $p$-value.}}\n"
+        f"\\caption{{Mechanistic 10-arm controlled ablation isolating each individual component (scaling mode, 2-monomial tail solver, quotient peeling, ratio coordinates, pullbacks, constant snapping, deduplication, and LP-BP under identical tolerance schedule). Core arms evaluate 3 seeds (Full ref.\\ {full_s3_pct:.1f}\\%, NED {summary['ablation']['full']['srsd_ned'][0]:.3f}); auxiliary arms marked $^\\dagger$ evaluate seed 0 (Full ref.\\ {full_s0_pct:.1f}\\%, NED {full_s0_ned:.3f}); every paired $\\Delta$ uses matched seeds vs.\\ Full QIP-SR (pp) with equation-clustered asymmetric 95\\% bootstrap CI and within-family Holm-adjusted $p$-value ($\\Delta_{{\\mathrm{{LLM}}}}$ pools all 240 LLM-SRBench tasks; split-specific Transform/Synth Holm tests appear in text).}}\n"
         "\\label{tab:ablation}\n"
         "\\resizebox{\\textwidth}{!}{%\n"
         "\\begin{tabular}{lcccc|ccc}\n"
@@ -488,7 +536,7 @@ def main():
     tab4_tex = (
         "\\begin{table*}[t]\n"
         "\\centering\n"
-        "\\caption{\\textbf{ODEBench-63} (\\OdeValidCount{} systems, 3 seeds, train-only preprocessing $[0,0.75T]$ and raw-state validation $[0.75T,T]$). Top block: \\emph{matched-library} comparison sharing the exact degree-3 polynomial + 1st-frequency Fourier basis. Bottom block: \\emph{native} $\\mathcal{G}_{\\mathrm{elem}}$ weak library with and without QIP rational fallback. Reported as \\% achieving RK45 rollout $R^2{>}0.90$ on unseen future $[T,1.5T]$ (Fut.) and unseen 2nd IC $\\mathbf{x}_0^{(2)}$ (IC2).}\n"
+        "\\caption{\\textbf{ODEBench-63} (\\OdeValidCount{} systems, 3 seeds, train-only preprocessing $[0,0.75T]$ and raw-state validation $[0.75T,T]$). Top block: \\emph{matched-library} comparison sharing the degree-3 polynomial + 1st-frequency Fourier basis ($d{\\le}3$). Bottom block: \\emph{native} $\\mathcal{G}_{\\mathrm{elem}}$ weak library with and without QIP rational fallback. Reported as \\% achieving RK45 rollout $R^2{>}0.90$ on unseen future $[T,1.5T]$ (Fut.) and unseen 2nd IC $\\mathbf{x}_0^{(2)}$ (IC2).}\n"
         "\\label{tab:odebench}\n"
         "\\resizebox{\\textwidth}{!}{%\n"
         "\\begin{tabular}{lcccccc}\n"
@@ -532,6 +580,26 @@ def main():
             cs.append(f"{fmt_pct_only(ci_ok)} / {fmt_pct_only(ci_st)}")
         si_rows.append(f"{si_tex_lbl[m]} & " + " & ".join(cs) + r" \\")
 
+    # Study 8: Boundary-crossing nonlinear intra-cluster additive intervention (10 laws x 3 seeds)
+    bc_rows = []
+    if bc:
+        bc_cl = [r for r in bc if r["method"] == "qip_clustered"]
+        bc_p_raw = {}
+        for m in si_methods:
+            if m != "qip_clustered":
+                sub_m = [r for r in bc if r["method"] == m]
+                bc_p_raw[m] = clustered_paired_test(bc_cl, sub_m, eq_name, lambda r: float(r["ok_1e4"]))["p_raw"]
+        bc_p_holm = holm_adjust(bc_p_raw)
+        for m in si_methods:
+            sub_m = [r for r in bc if r["method"] == m]
+            ci_ok = clustered_bootstrap_ci(sub_m, eq_name, lambda r: float(r["ok_1e4"]))
+            ci_st = clustered_bootstrap_ci(sub_m, eq_name, lambda r: float(r["structure_exact"]))
+            ci_ned = clustered_bootstrap_ci(sub_m, eq_name, lambda r: float(r["ned"]))
+            ph = 1.0 if m == "qip_clustered" else bc_p_holm[m]
+            summary["boundary_cluster"][m] = {"ok1e4": ci_ok, "struct": ci_st, "ned": ci_ned, "p_holm_vs_cl": ph}
+            ph_s = "--" if m == "qip_clustered" else fmt_p_holm(ph)
+            bc_rows.append(f"{si_tex_lbl[m]} & {fmt_pct_ci_asym(ci_ok)} & {ph_s} & {fmt_pct_only(ci_st)} & {fmt_dec(ci_ned)} \\\\")
+
     # Budget sweep on SRSD-120 seed 0 (2s / 8s / 30s)
     bs_methods = ["qip_sr", "pyoperon_scaled", "pyoperon"]
     bs_rows = []
@@ -543,14 +611,28 @@ def main():
             ci_ok = clustered_bootstrap_ci(sub, eq_name, lambda r: float(r["ok_1e4"]))
             ci_ca = clustered_bootstrap_ci(sub, eq_name, lambda r: float(r["coeff_approx"]))
             ci_ned = clustered_bootstrap_ci(sub, eq_name, lambda r: float(r["ned"]))
-            summary["budget_sweep"][m][f"{bsec}s"] = {"ok1e4": ci_ok, "coeff_approx": ci_ca, "ned": ci_ned}
+            med_t = float(np.median([float(r["elapsed"]) for r in sub])) if sub else 0.0
+            summary["budget_sweep"][m][f"{bsec}s"] = {"ok1e4": ci_ok, "coeff_approx": ci_ca, "ned": ci_ned, "median_s": med_t}
             cs.append(f"{fmt_pct_only(ci_ok)} & {fmt_pct_only(ci_ca)} & {fmt_dec(ci_ned)}")
         bs_rows.append(f"{METHOD_TEX[m]} & " + " & ".join(cs) + r" \\")
+
+    bc_block = ""
+    if bc_rows:
+        bc_block = (
+            "\\vspace{6pt}\n"
+            "\\resizebox{\\textwidth}{!}{%\n"
+            "\\begin{tabular}{lcccc}\n"
+            "\\toprule\n"
+            "Boundary-Crossing Nonlinear Clustering ($M{=}10$, 3 seeds, $S{\\in}[10^{16},10^{24}]$) & $<10^{-4}$ (\\%) & $p_{\\mathrm{Holm}}$ vs.\\ Clust. & StructExact (\\%) & NED$\\downarrow$ \\\\\n"
+            "\\midrule\n"
+            + "\n".join(bc_rows)
+            + "\n\\bottomrule\n\\end{tabular}}\n"
+        )
 
     tab5_tex = (
         "\\begin{table*}[t]\n"
         "\\centering\n"
-        "\\caption{Top: \\textbf{Controlled Scale-Equivariance Intervention} across 20 fixed-structure equations stretched over inter-cluster spans $S\\in\\{10^0,\\dots,10^{24}\\}$ (reported as $\\mathrm{NRMSE}{<}10^{-4}$ / $\\mathrm{StructureExact}$ \\%). Bottom: \\textbf{Wall-Clock Budget Sweep} ($2\\text{s} / 8\\text{s} / 30\\text{s}$, SRSD-120 seed 0).}\n"
+        "\\caption{Top: \\textbf{Controlled Scale-Equivariance Intervention} across 20 fixed-structure equations stretched over spans $S\\in\\{10^0,\\dots,10^{24}\\}$ (note \\texttt{SI-08-ThinLens} is single-cluster; reported as $\\mathrm{NRMSE}{<}10^{-4}$ / $\\mathrm{StructureExact}$ \\%). Middle: \\textbf{Boundary-Crossing Nonlinear Clustering} ($M{=}10$ equations where $(x_0,x_1)$ straddle the $10^{0.5}$ independent-rounding boundary). Bottom: \\textbf{Wall-Clock Budget Sweep} ($2\\text{s} / 8\\text{s} / 30\\text{s}$, SRSD-120 seed 0).}\n"
         "\\label{tab:scale_budget}\n"
         "\\resizebox{\\textwidth}{!}{%\n"
         "\\begin{tabular}{lccccc}\n"
@@ -559,7 +641,8 @@ def main():
         "\\midrule\n"
         + "\n".join(si_rows)
         + "\n\\bottomrule\n\\end{tabular}}\n"
-        "\\vspace{6pt}\n"
+        + bc_block
+        + "\\vspace{6pt}\n"
         "\\resizebox{\\textwidth}{!}{%\n"
         "\\begin{tabular}{lccc|ccc|ccc}\n"
         "\\toprule\n"
@@ -583,31 +666,38 @@ def main():
             and not str(r.get("tag", "")).startswith(("abl_", "budget_"))
             and float(r.get("time_limit", lim)) == lim
         ]
+        sub_srsd_clean = [r for r in srsd if r["tag"] == "clean" and r["method"] == m]
         arr = np.asarray([float(r["elapsed"]) for r in sub], dtype=float)
+        arr_sc = np.asarray([float(r["elapsed"]) for r in sub_srsd_clean], dtype=float)
         over_strict = int(np.sum(arr > lim))
         over_01 = int(np.sum(arr > lim + 0.1))
         zss_ok = sum(1 for r in sub if r.get("ned_backend") == "zss" and r.get("ned_status") == "ok")
+        nat_chk = [r for r in sub if r.get("native_sympy_diff") is not None]
+        nat_gt = sum(1 for r in nat_chk if float(r["native_sympy_diff"]) > 1e-4)
         summary["runtime"][m] = {
-            "n_runs": len(arr), "median_s": float(np.median(arr)), "mean_s": float(np.mean(arr)),
-            "p95_s": float(np.quantile(arr, 0.95)), "max_s": float(np.max(arr)),
+            "n_runs": len(arr), "median_s": float(np.median(arr)), "srsd_clean_median_s": float(np.median(arr_sc)),
+            "mean_s": float(np.mean(arr)), "p95_s": float(np.quantile(arr, 0.95)), "max_s": float(np.max(arr)),
             "over_strict_8s": over_strict, "over_8_1s": over_01, "zss_ok": zss_ok,
+            "native_sympy_checked": len(nat_chk), "native_sympy_gt_1e4": nat_gt,
         }
+        nat_str = f"{nat_gt}/{len(nat_chk)}" if nat_chk else "--"
         rt_rows.append(
-            f"{METHOD_TEX[m]} & {len(arr)} & {np.median(arr):.2f}s & {np.mean(arr):.2f}s & {np.quantile(arr, 0.95):.2f}s & "
-            f"{np.max(arr):.3f}s & {over_strict}/{len(arr)} & {zss_ok}/{len(arr)} \\\\"
+            f"{METHOD_TEX[m]} & {len(arr)} & {np.median(arr_sc):.2f}s & {np.median(arr):.2f}s & {np.quantile(arr, 0.95):.2f}s & "
+            f"{np.max(arr):.3f}s & {over_strict}/{len(arr)} & {zss_ok}/{len(arr)} & {nat_str} \\\\"
         )
 
     tab6_tex = (
         "\\begin{table*}[t]\n"
         "\\centering\n"
-        "\\caption{Strict single-core wall-clock compliance (exact $>\\HardBudgetSec{}$s count with zero tolerance) and official \\texttt{zss} NED evaluation audit across all main \\HardBudgetSec{}s algebraic runs.}\n"
+        "\\caption{Strict single-core wall-clock compliance (exact $>\\HardBudgetSec{}$s count with zero tolerance), official \\texttt{zss} NED evaluation audit, and native-vs-SymPy prediction parity ($>10^{-4}$ NRMSE difference on evaluated native predictors; \\texttt{gplearn} differences reflect protected \\texttt{div}/\\texttt{log} operators) across all main \\HardBudgetSec{}s algebraic runs.}\n"
         "\\label{tab:runtime}\n"
-        "\\begin{tabular}{lccccccc}\n"
+        "\\resizebox{\\textwidth}{!}{%\n"
+        "\\begin{tabular}{lcccccccc}\n"
         "\\toprule\n"
-        "Method & Runs & Median & Mean & P95 & Max & $>\\HardBudgetSec{}$s (strict) & Official \\texttt{zss} OK \\\\\n"
+        "Method & Runs & SRSD Med. & Pooled Med. & P95 & Max & $>\\HardBudgetSec{}$s (strict) & Official \\texttt{zss} OK & Native/SymPy $>10^{-4}$ \\\\\n"
         "\\midrule\n"
         + "\n".join(rt_rows)
-        + "\n\\bottomrule\n\\end{tabular}\n\\end{table*}\n"
+        + "\n\\bottomrule\n\\end{tabular}}\n\\end{table*}\n"
     )
     (tab_dir / "tab6_runtime.tex").write_text(tab6_tex, encoding="utf-8")
 
@@ -679,17 +769,63 @@ def main():
     _m("OpScLlmSyNed", f"{summary['llmsr_synth']['pyoperon_scaled']['ned'][0]:.3f}")
 
     _m("AblQpeelSrsdDelta", f"{100*summary['ablation']['no_qpeel']['paired_srsd_vs_full']['diff']:+.1f}")
+    _m("AblQpeelSrsdPHolm", fmt_p_holm_math(summary['ablation']['no_qpeel']['paired_srsd_vs_full']['p_holm']))
     _m("AblQpeelLlmDelta", f"{100*summary['ablation']['no_qpeel']['paired_llm_vs_full']['diff']:+.1f}")
+    _m("AblQpeelLlmPHolm", fmt_p_holm_math(summary['ablation']['no_qpeel']['paired_llm_vs_full']['p_holm']))
     _m("AblPullSrsdDelta", f"{100*summary['ablation']['no_pullback']['paired_srsd_vs_full']['diff']:+.1f}")
+    _m("AblPullSrsdPHolm", fmt_p_holm_math(summary['ablation']['no_pullback']['paired_srsd_vs_full']['p_holm']))
     _m("AblPullLlmDelta", f"{100*summary['ablation']['no_pullback']['paired_llm_vs_full']['diff']:+.1f}")
+    _m("AblPullLlmPHolm", fmt_p_holm_math(summary['ablation']['no_pullback']['paired_llm_vs_full']['p_holm']))
+    _m("AblTwoMonSrsdDelta", f"{100*summary['ablation']['no_two_mon']['paired_srsd_vs_full']['diff']:+.1f}")
+    _m("AblTwoMonSrsdPHolm", fmt_p_holm_math(summary['ablation']['no_two_mon']['paired_srsd_vs_full']['p_holm']))
+    _m("AblTwoMonLlmDelta", f"{100*summary['ablation']['no_two_mon']['paired_llm_vs_full']['diff']:+.1f}")
+    _m("AblTwoMonLlmPHolm", fmt_p_holm_math(summary['ablation']['no_two_mon']['paired_llm_vs_full']['p_holm']))
     _m("AblScaleNoneSrsdDelta", f"{100*summary['ablation']['scale_none']['paired_srsd_vs_full']['diff']:+.1f}")
+    _m("AblScaleNoneSrsdPHolm", fmt_p_holm_math(summary['ablation']['scale_none']['paired_srsd_vs_full']['p_holm']))
     _m("AblScaleNoneLlmDelta", f"{100*summary['ablation']['scale_none']['paired_llm_vs_full']['diff']:+.1f}")
+    _m("AblScaleNoneLlmPHolm", fmt_p_holm_math(summary['ablation']['scale_none']['paired_llm_vs_full']['p_holm']))
+    _m("AblScaleNoneTrDelta", f"{100*summary['ablation']['scale_none']['paired_llm_tr_vs_full']['diff']:+.1f}")
+    _m("AblScaleNoneSynDelta", f"{100*summary['ablation']['scale_none']['paired_llm_sy_vs_full']['diff']:+.1f}")
+    _m("AblScaleNoneSynPHolm", fmt_p_holm_math(summary['ablation']['scale_none']['paired_llm_sy_vs_full']['p_holm']))
     _m("AblScaleNoneLlmSyn", f"{100*summary['ablation']['scale_none']['llm_sy_strict'][0]:.1f}")
     _m("AblOmpLlmDelta", f"{100*summary['ablation']['omp_only']['paired_llm_vs_full']['diff']:+.1f}")
+    _m("AblOmpLlmPHolm", fmt_p_holm_math(summary['ablation']['omp_only']['paired_llm_vs_full']['p_holm']))
     _m("AblIrlSrsdDelta", f"{100*summary['ablation']['lp_bp_matched']['paired_srsd_vs_full']['diff']:+.1f}")
+    _m("AblIrlSrsdPHolm", fmt_p_holm_math(summary['ablation']['lp_bp_matched']['paired_srsd_vs_full']['p_holm']))
     _m("AblIrlLlmDelta", f"{100*summary['ablation']['lp_bp_matched']['paired_llm_vs_full']['diff']:+.1f}")
+    _m("AblIrlLlmPHolm", fmt_p_holm_math(summary['ablation']['lp_bp_matched']['paired_llm_vs_full']['p_holm']))
     _m("AblSnapSrsdDelta", f"{100*summary['ablation']['no_snap']['paired_srsd_vs_full']['diff']:+.1f}")
     _m("AblSnapSrsdNed", f"{summary['ablation']['no_snap']['srsd_ned'][0]:.3f}")
+    _m("FullSrsdSeedZeroNed", f"{full_s0_ned:.3f}")
+
+    _m("SrsdQipVsOpScPHolm", fmt_p_holm_math(summary['srsd120']['pyoperon_scaled']['paired_ok_vs_qip']['p_holm']))
+    _m("SrsdNedVsOpScPHolm", fmt_p_holm_math(summary['srsd120']['pyoperon_scaled']['paired_ned_vs_qip']['p_holm']))
+    _m("SrsdCoeffRatio", f"{summary['srsd120']['qip_sr']['clean_coeff_approx'][0] / max(summary['srsd120']['pyoperon_scaled']['clean_coeff_approx'][0], 1e-9):.1f}")
+    _m("SrsdUniqueTargetCount", f"{summary['srsd120_unique_target_sensitivity']['n_unique_targets']}")
+    _m("SrsdUniqueTargetP", f"{summary['srsd120_unique_target_sensitivity']['p_raw']:.3f}")
+
+    thm2_total = sum(int(r.get("n_trials", 0)) for r in thm2_phase)
+    thm2_cert_cnt = sum(int(round(r["thm2_cert_rate"] * r["n_trials"])) for r in thm2_phase)
+    thm2_cert_emp_ok = all(r["empirical_recovery_rate"] >= r["thm2_cert_rate"] for r in thm2_phase)
+    _m("ThmTwoTotalTrials", f"{thm2_total}")
+    _m("ThmTwoCertCount", f"{thm2_cert_cnt}")
+    _m("ThmTwoCertRecPct", "100.0" if thm2_cert_emp_ok else "partial")
+
+    if summary["boundary_cluster"]:
+        _m("BcClOk", f"{100*summary['boundary_cluster']['qip_clustered']['ok1e4'][0]:.1f}")
+        _m("BcClNed", f"{summary['boundary_cluster']['qip_clustered']['ned'][0]:.3f}")
+        _m("BcIndOk", f"{100*summary['boundary_cluster']['qip_independent']['ok1e4'][0]:.1f}")
+        _m("BcIndNed", f"{summary['boundary_cluster']['qip_independent']['ned'][0]:.3f}")
+        _m("BcUnOk", f"{100*summary['boundary_cluster']['qip_unscaled']['ok1e4'][0]:.1f}")
+        _m("BcOpScOk", f"{100*summary['boundary_cluster']['pyoperon_scaled']['ok1e4'][0]:.1f}")
+        _m("BcOpScNed", f"{summary['boundary_cluster']['pyoperon_scaled']['ned'][0]:.3f}")
+        _m("BcClVsIndPHolm", fmt_p_holm_math(summary['boundary_cluster']['qip_independent']['p_holm_vs_cl']))
+    else:
+        for k in ("BcClOk", "BcClNed", "BcIndOk", "BcIndNed", "BcUnOk", "BcOpScOk", "BcOpScNed", "BcClVsIndPHolm"):
+            _m(k, "--")
+
+    _m("OpScNatDiffCount", f"{summary['runtime']['pyoperon_scaled']['native_sympy_gt_1e4']}/{summary['runtime']['pyoperon_scaled']['native_sympy_checked']}")
+    _m("OpRawNatDiffCount", f"{summary['runtime']['pyoperon']['native_sympy_gt_1e4']}/{summary['runtime']['pyoperon']['native_sympy_checked']}")
 
     _m("OdeMatchZeroFut", f"{100*summary['odebench']['weak_qip_matched']['noise_0.0']['future_r2_90'][0]:.1f}")
     _m("OdeMatchZeroIc", f"{100*summary['odebench']['weak_qip_matched']['noise_0.0']['ic2_r2_90'][0]:.1f}")
@@ -707,12 +843,21 @@ def main():
     _m("OdePsWeakOneIc", f"{100*summary['odebench']['pysindy_weak']['noise_0.01']['ic2_r2_90'][0]:.1f}")
     _m("OdePsWeakFiveFut", f"{100*summary['odebench']['pysindy_weak']['noise_0.05']['future_r2_90'][0]:.1f}")
     _m("OdePsWeakFiveIc", f"{100*summary['odebench']['pysindy_weak']['noise_0.05']['ic2_r2_90'][0]:.1f}")
+    ode_match_ps = [
+        summary["odebench"]["pysindy_weak"][f"noise_{nl}"][k]
+        for nl in (0.0, 0.01, 0.05)
+        for k in ("p_holm_fut_vs_matched", "p_holm_ic2_vs_matched")
+    ]
+    _m("OdeMatchMinPHolm", fmt_p_holm_math(min(ode_match_ps)))
 
+    _m("QipSrsdMedianSec", f"{summary['runtime']['qip_sr']['srsd_clean_median_s']:.2f}")
+    _m("OpScSrsdMedianSec", f"{summary['runtime']['pyoperon_scaled']['srsd_clean_median_s']:.2f}")
     _m("QipMedianSec", f"{summary['runtime']['qip_sr']['median_s']:.2f}")
     _m("OpScMedianSec", f"{summary['runtime']['pyoperon_scaled']['median_s']:.2f}")
+    _m("OpScBudThirtyMedianSec", f"{summary['budget_sweep']['pyoperon_scaled']['30s']['median_s']:.2f}")
     _m("QipMaxSec", f"{summary['runtime']['qip_sr']['max_s']:.2f}")
     _m("QipOverStrict", f"{summary['runtime']['qip_sr']['over_strict_8s']}")
-    _m("TotalMethodEvals", f"{len(srsd) + len(blind) + len(si) + len(llmsr) + 6 * len(ode)}")
+    _m("TotalMethodEvals", f"{len(srsd) + len(blind) + len(si) + len(bc) + len(llmsr) + 6 * len(ode)}")
 
     (tab_dir / "macros_metrics.tex").write_text("\n".join(macros) + "\n", encoding="utf-8")
     Path(args.stats_out).write_text(json.dumps(summary, indent=2), encoding="utf-8")
