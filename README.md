@@ -13,6 +13,7 @@ SyCert/
 │   ├── loss_bounds.py       # Prediction outer-envelopes, dual bounds, BIC, pair cuts (Theorem 3)
 │   ├── semantic_cuts.py     # Joint-sample box/MUS, MVT pairs, interval-ray, pole-free quotient, FBBT (Theorem 4)
 │   ├── structural_decomp.py # Multi-hypothesis structural decomposition & semantic-backpropagation LNS oracle
+│   ├── aif_sycert.py        # AIF-SyCert: replacing AI Feynman's brute-force module with SyCert & LP-BP/LAD peeling
 │   ├── certified_search.py  # Anytime branch-and-certify engine (Algorithm 1, Theorem 5)
 │   ├── proof_replay.py      # Solver-independent exact rational/interval verifier
 │   ├── scip_policy.py       # ProofActionValidator, verifiable search policies, SyCert-PD (Prop. 6)
@@ -30,7 +31,8 @@ SyCert/
 │   └── evo_minlp_ext.py
 ├── scripts/
 │   ├── verify_certificates.py          # Offline replay of all 120 archived certificates (no SCIP/GPU)
-│   ├── build_paper_artifacts.py        # Regenerates all 10 LaTeX tables and 3 figures from results/
+│   ├── build_paper_artifacts.py        # Regenerates all 11 LaTeX tables and 4 figures from results/
+│   ├── run_feynman71_benchmark.py      # 6-arm + 4-regime Feynman-71 benchmark (AIF-SyCert vs MINLP/STreCH/AIF-BF)
 │   ├── run_t13_n10k.py                 # Reproduces N=10,000 T13 minimum-depth=3 certification
 │   ├── run_studyA_envelope_ablation.py # Study A Envelope-NoMaster isolation ablation (120 runs)
 │   ├── run_studyA_sycert_v2.py         # Study A SyCert+ full-sample benchmark up to N=10,000 (120 runs)

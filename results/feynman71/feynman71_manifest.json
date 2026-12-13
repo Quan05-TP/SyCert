@@ -1,0 +1,3525 @@
+[
+  {
+    "id": 4,
+    "formula_raw": "sqrt((x2-x1)^2+(y2-y1)^2)",
+    "var_names": [
+      "x2",
+      "x1",
+      "y2",
+      "y1"
+    ],
+    "expr_x": "sqrt((x0 - x1)**2 + (x2 - x3)**2)",
+    "num_vars": 4,
+    "depth_est": 5,
+    "var_units": [
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 5,
+    "formula_raw": "G*m1*m2/((x2-x1)^2+(y2-y1)^2+(z2-z1)^2)",
+    "var_names": [
+      "G",
+      "m1",
+      "m2",
+      "x2",
+      "x1",
+      "y2",
+      "y1",
+      "z2",
+      "z1"
+    ],
+    "expr_x": "x0*x1*x2/((x3 - x4)**2 + (x5 - x6)**2 + (x7 - x8)**2)",
+    "num_vars": 9,
+    "depth_est": 6,
+    "var_units": [
+      [
+        -1,
+        3,
+        -2,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      1,
+      -2,
+      0,
+      0
+    ],
+    "tr_clean_err": 2.1841168398950581e-16,
+    "val_rel_err": 1.9826548876292725e-16,
+    "tst_rel_err": 2.5928095109612486e-16
+  },
+  {
+    "id": 6,
+    "formula_raw": "m_0/sqrt(1-v^2/c^2)",
+    "var_names": [
+      "m_0",
+      "v",
+      "c"
+    ],
+    "expr_x": "x0/sqrt(-x1**2/x2**2 + 1)",
+    "num_vars": 3,
+    "depth_est": 7,
+    "var_units": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 7,
+    "formula_raw": "x1*y1+x2*y2+x3*y3",
+    "var_names": [
+      "x1",
+      "x2",
+      "x3",
+      "y1",
+      "y2",
+      "y3"
+    ],
+    "expr_x": "x0*x3 + x1*x4 + x2*x5",
+    "num_vars": 6,
+    "depth_est": 3,
+    "var_units": [
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 8,
+    "formula_raw": "mu*Nn",
+    "var_names": [
+      "mu",
+      "Nn"
+    ],
+    "expr_x": "x0*x1",
+    "num_vars": 2,
+    "depth_est": 1,
+    "var_units": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        -2,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      1,
+      -2,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 9,
+    "formula_raw": "1/2*m*(v^2+u^2+w^2)",
+    "var_names": [
+      "m",
+      "v",
+      "u",
+      "w"
+    ],
+    "expr_x": "x0*(x1**2 + x2**2 + x3**2)/2",
+    "num_vars": 4,
+    "depth_est": 4,
+    "var_units": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      2,
+      -2,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 10,
+    "formula_raw": "q1*q2*r/(4*pi*epsilon*r^3)",
+    "var_names": [
+      "q1",
+      "q2",
+      "epsilon",
+      "r"
+    ],
+    "expr_x": "x0*x1/(4*pi*x2*x3**2)",
+    "num_vars": 4,
+    "depth_est": 3,
+    "var_units": [
+      [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        -1,
+        -3,
+        4,
+        2,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      1,
+      -2,
+      0,
+      0
+    ],
+    "tr_clean_err": 1.8286714900207835e-16,
+    "val_rel_err": 2.1358567072162849e-16,
+    "tst_rel_err": 1.7742545847644262e-16
+  },
+  {
+    "id": 11,
+    "formula_raw": "q1*r/(4*pi*epsilon*r^3)",
+    "var_names": [
+      "q1",
+      "epsilon",
+      "r"
+    ],
+    "expr_x": "x0/(4*pi*x1*x2**2)",
+    "num_vars": 3,
+    "depth_est": 3,
+    "var_units": [
+      [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        -1,
+        -3,
+        4,
+        2,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      1,
+      -3,
+      -1,
+      0
+    ],
+    "tr_clean_err": 3.175915329856599e-16,
+    "val_rel_err": 2.642454895206821e-16,
+    "tst_rel_err": 1.4447671311167952e-16
+  },
+  {
+    "id": 12,
+    "formula_raw": "q2*Ef",
+    "var_names": [
+      "q2",
+      "Ef"
+    ],
+    "expr_x": "x0*x1",
+    "num_vars": 2,
+    "depth_est": 1,
+    "var_units": [
+      [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        -3,
+        -1,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      1,
+      -2,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 14,
+    "formula_raw": "G*m1*m2*(1/r2-1/r1)",
+    "var_names": [
+      "G",
+      "m1",
+      "r1",
+      "r2",
+      "m2"
+    ],
+    "expr_x": "x0*x1*x4*(1/x3 - 1/x2)",
+    "num_vars": 5,
+    "depth_est": 3,
+    "var_units": [
+      [
+        -1,
+        3,
+        -2,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      2,
+      -2,
+      0,
+      0
+    ],
+    "tr_clean_err": 2.112179307422045e-16,
+    "val_rel_err": 2.2311524901818e-16,
+    "tst_rel_err": 2.2673755511971246e-16
+  },
+  {
+    "id": 15,
+    "formula_raw": "m*g*z",
+    "var_names": [
+      "m",
+      "g",
+      "z"
+    ],
+    "expr_x": "x0*x1*x2",
+    "num_vars": 3,
+    "depth_est": 2,
+    "var_units": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -2,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      2,
+      -2,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 16,
+    "formula_raw": "1/2*k_spring*x^2",
+    "var_names": [
+      "k_spring",
+      "x"
+    ],
+    "expr_x": "x0*x1**2/2",
+    "num_vars": 2,
+    "depth_est": 2,
+    "var_units": [
+      [
+        1,
+        0,
+        -2,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      2,
+      -2,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 17,
+    "formula_raw": "(x-u*t)/sqrt(1-u^2/c^2)",
+    "var_names": [
+      "x",
+      "u",
+      "c",
+      "t"
+    ],
+    "expr_x": "(x0 - x1*x3)/sqrt(-x1**2/x2**2 + 1)",
+    "num_vars": 4,
+    "depth_est": 7,
+    "var_units": [
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 18,
+    "formula_raw": "(t-u*x/c^2)/sqrt(1-u^2/c^2)",
+    "var_names": [
+      "x",
+      "c",
+      "u",
+      "t"
+    ],
+    "expr_x": "(-x0*x2/x1**2 + x3)/sqrt(1 - x2**2/x1**2)",
+    "num_vars": 4,
+    "depth_est": 7,
+    "var_units": [
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 19,
+    "formula_raw": "m_0*v/sqrt(1-v^2/c^2)",
+    "var_names": [
+      "m_0",
+      "v",
+      "c"
+    ],
+    "expr_x": "x0*x1/sqrt(-x1**2/x2**2 + 1)",
+    "num_vars": 3,
+    "depth_est": 7,
+    "var_units": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      1,
+      -1,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 20,
+    "formula_raw": "(u+v)/(1+u*v/c^2)",
+    "var_names": [
+      "c",
+      "u",
+      "v"
+    ],
+    "expr_x": "(x1 + x2)/(1 + x1*x2/x0**2)",
+    "num_vars": 3,
+    "depth_est": 4,
+    "var_units": [
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      1,
+      -1,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 21,
+    "formula_raw": "(m1*r1+m2*r2)/(m1+m2)",
+    "var_names": [
+      "m1",
+      "m2",
+      "r1",
+      "r2"
+    ],
+    "expr_x": "(x0*x2 + x1*x3)/(x0 + x1)",
+    "num_vars": 4,
+    "depth_est": 3,
+    "var_units": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 24,
+    "formula_raw": "1/2*m*(omega^2+omega_0^2)*1/2*x^2",
+    "var_names": [
+      "m",
+      "omega",
+      "omega_0",
+      "x"
+    ],
+    "expr_x": "x0*x3**2*(x1**2 + x2**2)/4",
+    "num_vars": 4,
+    "depth_est": 3,
+    "var_units": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      2,
+      -2,
+      0,
+      0
+    ],
+    "tr_clean_err": 1.5730748426352744e-16,
+    "val_rel_err": 1.3564518358935028e-16,
+    "tst_rel_err": 1.9966437075159029e-16
+  },
+  {
+    "id": 25,
+    "formula_raw": "q/C",
+    "var_names": [
+      "q",
+      "C"
+    ],
+    "expr_x": "x0/x1",
+    "num_vars": 2,
+    "depth_est": 1,
+    "var_units": [
+      [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        -1,
+        -2,
+        4,
+        2,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      2,
+      -3,
+      -1,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 27,
+    "formula_raw": "1/(1/d1+n/d2)",
+    "var_names": [
+      "d1",
+      "d2",
+      "n"
+    ],
+    "expr_x": "1/(x2/x1 + 1/x0)",
+    "num_vars": 3,
+    "depth_est": 3,
+    "var_units": [
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 28,
+    "formula_raw": "omega/c",
+    "var_names": [
+      "omega",
+      "c"
+    ],
+    "expr_x": "x0/x1",
+    "num_vars": 2,
+    "depth_est": 1,
+    "var_units": [
+      [
+        0,
+        0,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      -1,
+      0,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 32,
+    "formula_raw": "q^2*a^2/(6*pi*epsilon*c^3)",
+    "var_names": [
+      "q",
+      "a",
+      "epsilon",
+      "c"
+    ],
+    "expr_x": "x0**2*x1**2/(6*pi*x2*x3**3)",
+    "num_vars": 4,
+    "depth_est": 4,
+    "var_units": [
+      [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        -2,
+        0,
+        0
+      ],
+      [
+        -1,
+        -3,
+        4,
+        2,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      2,
+      -3,
+      0,
+      0
+    ],
+    "tr_clean_err": 2.441277533078595e-16,
+    "val_rel_err": 3.136405704130572e-16,
+    "tst_rel_err": 4.1424416739563064e-16
+  },
+  {
+    "id": 33,
+    "formula_raw": "(1/2*epsilon*c*Ef^2)*(8*pi*r^2/3)*(omega^4/(omega^2-omega_0^2)^2)",
+    "var_names": [
+      "epsilon",
+      "c",
+      "Ef",
+      "r",
+      "omega",
+      "omega_0"
+    ],
+    "expr_x": "4*pi*x0*x1*x2**2*x3**2*x4**4/(3*(x4**2 - x5**2)**2)",
+    "num_vars": 6,
+    "depth_est": 5,
+    "var_units": [
+      [
+        -1,
+        -3,
+        4,
+        2,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        -3,
+        -1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      2,
+      -3,
+      0,
+      0
+    ],
+    "tr_clean_err": 3.16880312343114e-16,
+    "val_rel_err": 4.248156180737284e-16,
+    "tst_rel_err": 2.6728668694659347e-16
+  },
+  {
+    "id": 34,
+    "formula_raw": "q*v*B/p",
+    "var_names": [
+      "q",
+      "v",
+      "B",
+      "p"
+    ],
+    "expr_x": "x0*x1*x2/x3",
+    "num_vars": 4,
+    "depth_est": 2,
+    "var_units": [
+      [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        -2,
+        -1,
+        0
+      ],
+      [
+        1,
+        1,
+        -1,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      0,
+      -1,
+      0,
+      0
+    ],
+    "tr_clean_err": 1.7429392602054413e-16,
+    "val_rel_err": 2.2858613606582996e-16,
+    "tst_rel_err": 2.2106041418764979e-16
+  },
+  {
+    "id": 35,
+    "formula_raw": "omega_0/(1-v/c)",
+    "var_names": [
+      "c",
+      "v",
+      "omega_0"
+    ],
+    "expr_x": "x2/(1 - x1/x0)",
+    "num_vars": 3,
+    "depth_est": 4,
+    "var_units": [
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      0,
+      -1,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 36,
+    "formula_raw": "(1+v/c)/sqrt(1-v^2/c^2)*omega_0",
+    "var_names": [
+      "c",
+      "v",
+      "omega_0"
+    ],
+    "expr_x": "x2*(1 + x1/x0)/sqrt(1 - x1**2/x0**2)",
+    "num_vars": 3,
+    "depth_est": 7,
+    "var_units": [
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      0,
+      -1,
+      0,
+      0
+    ],
+    "tr_clean_err": 1.7827593300226907e-16,
+    "val_rel_err": 1.8889605868826098e-16,
+    "tst_rel_err": 2.1358997912559318e-16
+  },
+  {
+    "id": 37,
+    "formula_raw": "(h/(2*pi))*omega",
+    "var_names": [
+      "h",
+      "omega"
+    ],
+    "expr_x": "x0*x1/(2*pi)",
+    "num_vars": 2,
+    "depth_est": 2,
+    "var_units": [
+      [
+        1,
+        2,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      2,
+      -2,
+      0,
+      0
+    ],
+    "tr_clean_err": 1.1966733255638065e-16,
+    "val_rel_err": 1.6644745852713613e-16,
+    "tst_rel_err": 1.5424318333773995e-16
+  },
+  {
+    "id": 39,
+    "formula_raw": "4*pi*epsilon*(h/(2*pi))^2/(m*q^2)",
+    "var_names": [
+      "m",
+      "q",
+      "h",
+      "epsilon"
+    ],
+    "expr_x": "x2**2*x3/(pi*x0*x1**2)",
+    "num_vars": 4,
+    "depth_est": 3,
+    "var_units": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        2,
+        -1,
+        0,
+        0
+      ],
+      [
+        -1,
+        -3,
+        4,
+        2,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "tr_clean_err": 3.3325157361331856e-16,
+    "val_rel_err": 2.13750694717796e-16,
+    "tst_rel_err": 4.114969357083636e-16
+  },
+  {
+    "id": 40,
+    "formula_raw": "3/2*pr*V",
+    "var_names": [
+      "pr",
+      "V"
+    ],
+    "expr_x": "3*x0*x1/2",
+    "num_vars": 2,
+    "depth_est": 2,
+    "var_units": [
+      [
+        1,
+        -1,
+        -2,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      2,
+      -2,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 1.2858832562082778e-16,
+    "tst_rel_err": 1.9097696637588995e-16
+  },
+  {
+    "id": 41,
+    "formula_raw": "1/(gamma-1)*pr*V",
+    "var_names": [
+      "gamma",
+      "pr",
+      "V"
+    ],
+    "expr_x": "x1*x2/(x0 - 1)",
+    "num_vars": 3,
+    "depth_est": 2,
+    "var_units": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        -1,
+        -2,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      2,
+      -2,
+      0,
+      0
+    ],
+    "tr_clean_err": 2.066673324781488e-16,
+    "val_rel_err": 1.9493101583033057e-16,
+    "tst_rel_err": 2.0480867555478027e-16
+  },
+  {
+    "id": 42,
+    "formula_raw": "n*kb*T/V",
+    "var_names": [
+      "n",
+      "kb",
+      "V",
+      "T"
+    ],
+    "expr_x": "x0*x1*x3/x2",
+    "num_vars": 4,
+    "depth_est": 2,
+    "var_units": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        -2,
+        0,
+        -1
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "target_unit": [
+      1,
+      -1,
+      -2,
+      0,
+      0
+    ],
+    "tr_clean_err": 2.4428602530705257e-16,
+    "val_rel_err": 2.0432286891892528e-16,
+    "tst_rel_err": 2.2658037216949554e-16
+  },
+  {
+    "id": 45,
+    "formula_raw": "mu_drift*q*Volt/d",
+    "var_names": [
+      "mu_drift",
+      "q",
+      "Volt",
+      "d"
+    ],
+    "expr_x": "x0*x1*x2/x3",
+    "num_vars": 4,
+    "depth_est": 2,
+    "var_units": [
+      [
+        -1,
+        0,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        2,
+        -3,
+        -1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "tr_clean_err": 2.3990366639399886e-16,
+    "val_rel_err": 1.3153480430203866e-16,
+    "tst_rel_err": 1.69048371764168e-16
+  },
+  {
+    "id": 46,
+    "formula_raw": "mob*kb*T",
+    "var_names": [
+      "mob",
+      "kb",
+      "T"
+    ],
+    "expr_x": "x0*x1*x2",
+    "num_vars": 3,
+    "depth_est": 2,
+    "var_units": [
+      [
+        -1,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        -2,
+        0,
+        -1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "target_unit": [
+      0,
+      2,
+      -1,
+      0,
+      0
+    ],
+    "tr_clean_err": 2.189465642505948e-16,
+    "val_rel_err": 1.8257966346242205e-16,
+    "tst_rel_err": 1.3649058934457498e-16
+  },
+  {
+    "id": 47,
+    "formula_raw": "1/(gamma-1)*kb*v/A",
+    "var_names": [
+      "gamma",
+      "kb",
+      "A",
+      "v"
+    ],
+    "expr_x": "x1*x3/(x2*(x0 - 1))",
+    "num_vars": 4,
+    "depth_est": 3,
+    "var_units": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        -2,
+        0,
+        -1
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      1,
+      -3,
+      0,
+      -1
+    ],
+    "tr_clean_err": 2.2415665344539585e-16,
+    "val_rel_err": 2.0029939308911016e-16,
+    "tst_rel_err": 2.15393271548615e-16
+  },
+  {
+    "id": 49,
+    "formula_raw": "sqrt(gamma*pr/rho)",
+    "var_names": [
+      "gamma",
+      "pr",
+      "rho"
+    ],
+    "expr_x": "sqrt(x0*x1/x2)",
+    "num_vars": 3,
+    "depth_est": 3,
+    "var_units": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        -1,
+        -2,
+        0,
+        0
+      ],
+      [
+        1,
+        -3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      1,
+      -1,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 50,
+    "formula_raw": "m*c^2/sqrt(1-v^2/c^2)",
+    "var_names": [
+      "m",
+      "v",
+      "c"
+    ],
+    "expr_x": "x0*x2**2/sqrt(-x1**2/x2**2 + 1)",
+    "num_vars": 3,
+    "depth_est": 7,
+    "var_units": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      2,
+      -2,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 52,
+    "formula_raw": "kappa*(T2-T1)*A/d",
+    "var_names": [
+      "kappa",
+      "T1",
+      "T2",
+      "A",
+      "d"
+    ],
+    "expr_x": "x0*x3*(-x1 + x2)/x4",
+    "num_vars": 5,
+    "depth_est": 3,
+    "var_units": [
+      [
+        1,
+        1,
+        -3,
+        0,
+        -1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      2,
+      -3,
+      0,
+      0
+    ],
+    "tr_clean_err": 1.838395138909402e-16,
+    "val_rel_err": 2.3159544678713257e-16,
+    "tst_rel_err": 2.170585854993098e-16
+  },
+  {
+    "id": 53,
+    "formula_raw": "Pwr/(4*pi*r^2)",
+    "var_names": [
+      "Pwr",
+      "r"
+    ],
+    "expr_x": "x0/(4*pi*x1**2)",
+    "num_vars": 2,
+    "depth_est": 2,
+    "var_units": [
+      [
+        1,
+        2,
+        -3,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      0,
+      -3,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 54,
+    "formula_raw": "q/(4*pi*epsilon*r)",
+    "var_names": [
+      "q",
+      "epsilon",
+      "r"
+    ],
+    "expr_x": "x0/(4*pi*x1*x2)",
+    "num_vars": 3,
+    "depth_est": 2,
+    "var_units": [
+      [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        -1,
+        -3,
+        4,
+        2,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      2,
+      -3,
+      -1,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 56,
+    "formula_raw": "p_d/(4*pi*epsilon)*3*z/r^5*sqrt(x^2+y^2)",
+    "var_names": [
+      "epsilon",
+      "p_d",
+      "r",
+      "x",
+      "y",
+      "z"
+    ],
+    "expr_x": "3*x1*x5*sqrt(x3**2 + x4**2)/(4*pi*x0*x2**5)",
+    "num_vars": 6,
+    "depth_est": 5,
+    "var_units": [
+      [
+        -1,
+        -3,
+        4,
+        2,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      1,
+      -3,
+      -1,
+      0
+    ],
+    "tr_clean_err": 3.184839956295584e-16,
+    "val_rel_err": 3.3804341693745214e-16,
+    "tst_rel_err": 2.7472134913746304e-16
+  },
+  {
+    "id": 58,
+    "formula_raw": "3/5*q^2/(4*pi*epsilon*d)",
+    "var_names": [
+      "q",
+      "epsilon",
+      "d"
+    ],
+    "expr_x": "3*x0**2/(20*pi*x1*x2)",
+    "num_vars": 3,
+    "depth_est": 3,
+    "var_units": [
+      [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        -1,
+        -3,
+        4,
+        2,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      2,
+      -2,
+      0,
+      0
+    ],
+    "tr_clean_err": 2.1093761504790668e-16,
+    "val_rel_err": 1.8096983531380452e-16,
+    "tst_rel_err": 3.0608965523271636e-16
+  },
+  {
+    "id": 59,
+    "formula_raw": "epsilon*Ef^2/2",
+    "var_names": [
+      "epsilon",
+      "Ef"
+    ],
+    "expr_x": "x0*x1**2/2",
+    "num_vars": 2,
+    "depth_est": 2,
+    "var_units": [
+      [
+        -1,
+        -3,
+        4,
+        2,
+        0
+      ],
+      [
+        1,
+        1,
+        -3,
+        -1,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      -1,
+      -2,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 60,
+    "formula_raw": "sigma_den/epsilon*1/(1+chi)",
+    "var_names": [
+      "sigma_den",
+      "epsilon",
+      "chi"
+    ],
+    "expr_x": "x0/(x1*(x2 + 1))",
+    "num_vars": 3,
+    "depth_est": 2,
+    "var_units": [
+      [
+        0,
+        -2,
+        1,
+        1,
+        0
+      ],
+      [
+        -1,
+        -3,
+        4,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      1,
+      -3,
+      -1,
+      0
+    ],
+    "tr_clean_err": 1.8554575512427212e-16,
+    "val_rel_err": 2.1747828712618182e-16,
+    "tst_rel_err": 2.104679624085169e-16
+  },
+  {
+    "id": 61,
+    "formula_raw": "q*Ef/(m*(omega_0^2-omega^2))",
+    "var_names": [
+      "q",
+      "Ef",
+      "m",
+      "omega_0",
+      "omega"
+    ],
+    "expr_x": "x0*x1/(x2*(x3**2 - x4**2))",
+    "num_vars": 5,
+    "depth_est": 4,
+    "var_units": [
+      [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        -3,
+        -1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 63,
+    "formula_raw": "n_rho*p_d^2*Ef/(3*kb*T)",
+    "var_names": [
+      "n_rho",
+      "p_d",
+      "Ef",
+      "kb",
+      "T"
+    ],
+    "expr_x": "x0*x1**2*x2/(3*x3*x4)",
+    "num_vars": 5,
+    "depth_est": 3,
+    "var_units": [
+      [
+        0,
+        -3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        -3,
+        -1,
+        0
+      ],
+      [
+        1,
+        2,
+        -2,
+        0,
+        -1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "target_unit": [
+      0,
+      -2,
+      1,
+      1,
+      0
+    ],
+    "tr_clean_err": 2.568491316516778e-16,
+    "val_rel_err": 2.935955814369663e-16,
+    "tst_rel_err": 2.247244772878679e-16
+  },
+  {
+    "id": 64,
+    "formula_raw": "n*alpha/(1-(n*alpha/3))*epsilon*Ef",
+    "var_names": [
+      "n",
+      "alpha",
+      "epsilon",
+      "Ef"
+    ],
+    "expr_x": "x0*x1*x2*x3/(-x0*x1/3 + 1)",
+    "num_vars": 4,
+    "depth_est": 4,
+    "var_units": [
+      [
+        0,
+        -3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        -1,
+        -3,
+        4,
+        2,
+        0
+      ],
+      [
+        1,
+        1,
+        -3,
+        -1,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      -2,
+      1,
+      1,
+      0
+    ],
+    "tr_clean_err": 2.7431605400214125e-16,
+    "val_rel_err": 2.378777099240639e-16,
+    "tst_rel_err": 2.321699109940941e-16
+  },
+  {
+    "id": 65,
+    "formula_raw": "1+n*alpha/(1-(n*alpha/3))",
+    "var_names": [
+      "n",
+      "alpha"
+    ],
+    "expr_x": "x0*x1/(-x0*x1/3 + 1) + 1",
+    "num_vars": 2,
+    "depth_est": 5,
+    "var_units": [
+      [
+        0,
+        -3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 66,
+    "formula_raw": "1/(4*pi*epsilon*c^2)*2*I/r",
+    "var_names": [
+      "epsilon",
+      "c",
+      "I",
+      "r"
+    ],
+    "expr_x": "x2/(2*pi*x0*x1**2*x3)",
+    "num_vars": 4,
+    "depth_est": 3,
+    "var_units": [
+      [
+        -1,
+        -3,
+        4,
+        2,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      0,
+      -2,
+      -1,
+      0
+    ],
+    "tr_clean_err": 2.196802714176944e-16,
+    "val_rel_err": 2.1090995592480688e-16,
+    "tst_rel_err": 3.2445991247418933e-16
+  },
+  {
+    "id": 67,
+    "formula_raw": "rho_c_0/sqrt(1-v^2/c^2)",
+    "var_names": [
+      "rho_c_0",
+      "v",
+      "c"
+    ],
+    "expr_x": "x0/sqrt(-x1**2/x2**2 + 1)",
+    "num_vars": 3,
+    "depth_est": 7,
+    "var_units": [
+      [
+        0,
+        -3,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      -3,
+      1,
+      1,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 68,
+    "formula_raw": "rho_c_0*v/sqrt(1-v^2/c^2)",
+    "var_names": [
+      "rho_c_0",
+      "v",
+      "c"
+    ],
+    "expr_x": "x0*x1/sqrt(-x1**2/x2**2 + 1)",
+    "num_vars": 3,
+    "depth_est": 7,
+    "var_units": [
+      [
+        0,
+        -3,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      -2,
+      0,
+      1,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 71,
+    "formula_raw": "q/(4*pi*epsilon*r*(1-v/c))",
+    "var_names": [
+      "q",
+      "epsilon",
+      "r",
+      "v",
+      "c"
+    ],
+    "expr_x": "x0/(4*pi*x1*x2*(-x3/x4 + 1))",
+    "num_vars": 5,
+    "depth_est": 4,
+    "var_units": [
+      [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        -1,
+        -3,
+        4,
+        2,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      2,
+      -3,
+      -1,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 72,
+    "formula_raw": "sqrt(omega^2/c^2-pi^2/d^2)",
+    "var_names": [
+      "omega",
+      "c",
+      "d"
+    ],
+    "expr_x": "sqrt(x0**2/x1**2 - pi**2/x2**2)",
+    "num_vars": 3,
+    "depth_est": 4,
+    "var_units": [
+      [
+        0,
+        0,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      -1,
+      0,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 73,
+    "formula_raw": "epsilon*c*Ef^2",
+    "var_names": [
+      "epsilon",
+      "c",
+      "Ef"
+    ],
+    "expr_x": "x0*x1*x2**2",
+    "num_vars": 3,
+    "depth_est": 2,
+    "var_units": [
+      [
+        -1,
+        -3,
+        4,
+        2,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        -3,
+        -1,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      0,
+      -3,
+      0,
+      0
+    ],
+    "tr_clean_err": 1.2862188496989075e-16,
+    "val_rel_err": 2.0310047395425174e-16,
+    "tst_rel_err": 2.091696303599002e-16
+  },
+  {
+    "id": 74,
+    "formula_raw": "epsilon*Ef^2",
+    "var_names": [
+      "epsilon",
+      "Ef"
+    ],
+    "expr_x": "x0*x1**2",
+    "num_vars": 2,
+    "depth_est": 2,
+    "var_units": [
+      [
+        -1,
+        -3,
+        4,
+        2,
+        0
+      ],
+      [
+        1,
+        1,
+        -3,
+        -1,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      -1,
+      -2,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 75,
+    "formula_raw": "q*v/(2*pi*r)",
+    "var_names": [
+      "q",
+      "v",
+      "r"
+    ],
+    "expr_x": "x0*x1/(2*pi*x2)",
+    "num_vars": 3,
+    "depth_est": 2,
+    "var_units": [
+      [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 76,
+    "formula_raw": "q*v*r/2",
+    "var_names": [
+      "q",
+      "v",
+      "r"
+    ],
+    "expr_x": "x0*x1*x2/2",
+    "num_vars": 3,
+    "depth_est": 2,
+    "var_units": [
+      [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      2,
+      0,
+      1,
+      0
+    ],
+    "tr_clean_err": 1.4696049921643897e-16,
+    "val_rel_err": 2.0723561504115994e-16,
+    "tst_rel_err": 2.1791759106895846e-16
+  },
+  {
+    "id": 77,
+    "formula_raw": "g_*q*B/(2*m)",
+    "var_names": [
+      "g_",
+      "q",
+      "B",
+      "m"
+    ],
+    "expr_x": "x0*x1*x2/(2*x3)",
+    "num_vars": 4,
+    "depth_est": 3,
+    "var_units": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        -2,
+        -1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      0,
+      -1,
+      0,
+      0
+    ],
+    "tr_clean_err": 1.3142033931819946e-16,
+    "val_rel_err": 2.65443878707494e-16,
+    "tst_rel_err": 3.726518593287547e-16
+  },
+  {
+    "id": 78,
+    "formula_raw": "q*h/(4*pi*m)",
+    "var_names": [
+      "q",
+      "h",
+      "m"
+    ],
+    "expr_x": "x0*x1/(4*pi*x2)",
+    "num_vars": 3,
+    "depth_est": 2,
+    "var_units": [
+      [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        2,
+        -1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      2,
+      0,
+      1,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 79,
+    "formula_raw": "g_*mom*B*Jz/(h/(2*pi))",
+    "var_names": [
+      "g_",
+      "h",
+      "mom",
+      "B",
+      "Jz"
+    ],
+    "expr_x": "2*pi*x0*x2*x3*x4/x1",
+    "num_vars": 5,
+    "depth_est": 3,
+    "var_units": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        -2,
+        -1,
+        0
+      ],
+      [
+        1,
+        2,
+        -1,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      2,
+      -2,
+      0,
+      0
+    ],
+    "tr_clean_err": 2.0192417368869217e-16,
+    "val_rel_err": 2.5574022734786536e-16,
+    "tst_rel_err": 4.3582414789844954e-16
+  },
+  {
+    "id": 82,
+    "formula_raw": "mom*H/(kb*T)+(mom*alpha)/(epsilon*c^2*kb*T)*M",
+    "var_names": [
+      "mom",
+      "H",
+      "kb",
+      "T",
+      "alpha",
+      "epsilon",
+      "c",
+      "M"
+    ],
+    "expr_x": "x0*x1/(x2*x3) + x0*x4*x7/(x2*x3*x5*x6**2)",
+    "num_vars": 8,
+    "depth_est": 4,
+    "var_units": [
+      [
+        0,
+        2,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        -2,
+        -1,
+        0
+      ],
+      [
+        1,
+        2,
+        -2,
+        0,
+        -1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        -1,
+        -3,
+        4,
+        2,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0,
+        1,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tr_clean_err": 1.6264989567164183e-16,
+    "val_rel_err": 2.347388264608507e-16,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 83,
+    "formula_raw": "mom*(1+chi)*B",
+    "var_names": [
+      "mom",
+      "B",
+      "chi"
+    ],
+    "expr_x": "x0*x1*(x2 + 1)",
+    "num_vars": 3,
+    "depth_est": 2,
+    "var_units": [
+      [
+        0,
+        2,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        -2,
+        -1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      2,
+      -2,
+      0,
+      0
+    ],
+    "tr_clean_err": 2.051827955080425e-16,
+    "val_rel_err": 2.631338117539495e-16,
+    "tst_rel_err": 2.153368118902458e-16
+  },
+  {
+    "id": 84,
+    "formula_raw": "Y*A*x/d",
+    "var_names": [
+      "Y",
+      "A",
+      "d",
+      "x"
+    ],
+    "expr_x": "x0*x1*x3/x2",
+    "num_vars": 4,
+    "depth_est": 2,
+    "var_units": [
+      [
+        1,
+        -1,
+        -2,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      1,
+      -2,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 85,
+    "formula_raw": "Y/(2*(1+sigma))",
+    "var_names": [
+      "Y",
+      "sigma"
+    ],
+    "expr_x": "x0/(2*x1 + 2)",
+    "num_vars": 2,
+    "depth_est": 3,
+    "var_units": [
+      [
+        1,
+        -1,
+        -2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      -1,
+      -2,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 88,
+    "formula_raw": "2*mom*B/(h/(2*pi))",
+    "var_names": [
+      "mom",
+      "B",
+      "h"
+    ],
+    "expr_x": "4*pi*x0*x1/x2",
+    "num_vars": 3,
+    "depth_est": 2,
+    "var_units": [
+      [
+        0,
+        2,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        -2,
+        -1,
+        0
+      ],
+      [
+        1,
+        2,
+        -1,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      0,
+      -1,
+      0,
+      0
+    ],
+    "tr_clean_err": 1.7104905401364884e-16,
+    "val_rel_err": 2.458051884926128e-16,
+    "tst_rel_err": 2.1920548715471168e-16
+  },
+  {
+    "id": 91,
+    "formula_raw": "mom*sqrt(Bx^2+By^2+Bz^2)",
+    "var_names": [
+      "mom",
+      "Bx",
+      "By",
+      "Bz"
+    ],
+    "expr_x": "x0*sqrt(x1**2 + x2**2 + x3**2)",
+    "num_vars": 4,
+    "depth_est": 5,
+    "var_units": [
+      [
+        0,
+        2,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        -2,
+        -1,
+        0
+      ],
+      [
+        1,
+        0,
+        -2,
+        -1,
+        0
+      ],
+      [
+        1,
+        0,
+        -2,
+        -1,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      2,
+      -2,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 92,
+    "formula_raw": "n*(h/(2*pi))",
+    "var_names": [
+      "n",
+      "h"
+    ],
+    "expr_x": "x0*x1/(2*pi)",
+    "num_vars": 2,
+    "depth_est": 2,
+    "var_units": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        -1,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      2,
+      -1,
+      0,
+      0
+    ],
+    "tr_clean_err": 2.059365881103812e-16,
+    "val_rel_err": 2.728013051309043e-16,
+    "tst_rel_err": 1.9495009282782104e-16
+  },
+  {
+    "id": 93,
+    "formula_raw": "2*E_n*d^2*k/(h/(2*pi))",
+    "var_names": [
+      "E_n",
+      "d",
+      "k",
+      "h"
+    ],
+    "expr_x": "4*pi*x0*x1**2*x2/x3",
+    "num_vars": 4,
+    "depth_est": 3,
+    "var_units": [
+      [
+        1,
+        2,
+        -2,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        -1,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      1,
+      -1,
+      0,
+      0
+    ],
+    "tr_clean_err": 3.036806972698512e-16,
+    "val_rel_err": 1.748596316227767e-16,
+    "tst_rel_err": 2.223804943426676e-16
+  },
+  {
+    "id": 96,
+    "formula_raw": "(h/(2*pi))^2/(2*E_n*d^2)",
+    "var_names": [
+      "h",
+      "E_n",
+      "d"
+    ],
+    "expr_x": "x0**2/(8*pi**2*x1*x2**2)",
+    "num_vars": 3,
+    "depth_est": 3,
+    "var_units": [
+      [
+        1,
+        2,
+        -1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        -2,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tr_clean_err": 2.377338697021096e-16,
+    "val_rel_err": 2.955766663470434e-16,
+    "tst_rel_err": 3.3646392003934304e-16
+  },
+  {
+    "id": 97,
+    "formula_raw": "2*pi*alpha/(n*d)",
+    "var_names": [
+      "alpha",
+      "n",
+      "d"
+    ],
+    "expr_x": "2*pi*x0/(x1*x2)",
+    "num_vars": 3,
+    "depth_est": 2,
+    "var_units": [
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tr_clean_err": 0.0,
+    "val_rel_err": 0.0,
+    "tst_rel_err": 0.0
+  },
+  {
+    "id": 99,
+    "formula_raw": "-m*q^4/(2*(4*pi*epsilon)^2*(h/(2*pi))^2)*(1/n^2)",
+    "var_names": [
+      "m",
+      "q",
+      "epsilon",
+      "h",
+      "n"
+    ],
+    "expr_x": "-x0*x1**4/(8*x2**2*x3**2*x4**2)",
+    "num_vars": 5,
+    "depth_est": 4,
+    "var_units": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        -1,
+        -3,
+        4,
+        2,
+        0
+      ],
+      [
+        1,
+        2,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      1,
+      2,
+      -2,
+      0,
+      0
+    ],
+    "tr_clean_err": 5.415454944295506e-16,
+    "val_rel_err": 2.6270690279354663e-16,
+    "tst_rel_err": 4.370153839723781e-16
+  },
+  {
+    "id": 100,
+    "formula_raw": "-rho_c_0*q*A_vec/m",
+    "var_names": [
+      "rho_c_0",
+      "q",
+      "A_vec",
+      "m"
+    ],
+    "expr_x": "-x0*x1*x2/x3",
+    "num_vars": 4,
+    "depth_est": 3,
+    "var_units": [
+      [
+        0,
+        -3,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        -2,
+        -1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "target_unit": [
+      0,
+      -2,
+      0,
+      1,
+      0
+    ],
+    "tr_clean_err": 2.1492421786137144e-16,
+    "val_rel_err": 2.0482733415091033e-16,
+    "tst_rel_err": 1.7875371075161638e-16
+  }
+]

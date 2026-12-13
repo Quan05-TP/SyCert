@@ -1121,6 +1121,229 @@ def make_manuscript_figures(res_dir: Path, fig_dir: Path) -> None:
         fig.savefig(fig_dir / "fig3_semantic_and_decomp.png", dpi=260)
         plt.close(fig)
 
+    # Figure 4 (EC): Replacing AI Feynman's Brute-Force Module with SyCert on Feynman-71
+    f71_dir = res_dir / "feynman71"
+    if (f71_dir / "feynman71_main_sycert.json").exists() and (f71_dir / "feynman71_main_scip60.json").exists():
+        m_syc = json.load(open(f71_dir / "feynman71_main_sycert.json", encoding="utf-8"))
+        m_scip = json.load(open(f71_dir / "feynman71_main_scip60.json", encoding="utf-8"))
+        by_arm: dict[str, list[dict]] = {}
+        for r in m_syc["rows"] + m_scip["rows"]:
+            by_arm.setdefault(r["arm"], []).append(r)
+
+        def rates_for(arm: str) -> list[float]:
+            rs = by_arm[arm]
+            return [
+                100.0 * float(np.mean([r["kim_discovered"] for r in rs if r["depth_kim"] <= 2])),
+                100.0 * float(np.mean([r["kim_discovered"] for r in rs if r["depth_kim"] == 3])),
+                100.0 * float(np.mean([r["kim_discovered"] for r in rs if r["depth_kim"] >= 4])),
+                100.0 * float(np.mean([r["kim_discovered"] for r in rs])),
+            ]
+
+        fig, axes = plt.subplots(1, 3, figsize=(16.8, 5.25))
+
+        # (a) Recovery Rate by Tree Depth
+        ax = axes[0]
+        buckets = [r"$d \leq 2$ (29)", r"$d = 3$ (22)", r"$d \geq 4$ (20)", "Overall (71)"]
+        x = np.arange(len(buckets))
+        series = [
+            ("MINLP (Live SCIP, 60s)", rates_for("minlp_scip"), "#8c8c8c"),
+            ("STreCH (Live SCIP, 60s)", rates_for("strech_scip"), "#85c1e9"),
+            ("STreCH (Kim '23, 3600s)", [100.0, 59.1, 0.0, 59.2], "#1b365d"),
+            ("AI Feynman (Kim '23, 3600s)", [100.0, 27.2, 10.0, 52.1], "#d68910"),
+            ("AIF-BruteForce (Ctrl, 2.8s)", rates_for("aif_bf"), "#a93226"),
+            ("AIF w/ Unit* (Kim '23, 3600s)", [100.0, 95.5, 80.0, 93.0], "#7d3c98"),
+            ("AIF-SyCert (No Units, 2.6s)", rates_for("aif_sycert_nu"), "#146b5e"),
+            ("AIF-SyCert (With Units, 2.2s)", rates_for("aif_sycert_u"), "#0b3d35"),
+        ]
+        w = 0.105
+        offsets = np.linspace(-3.5 * w, 3.5 * w, len(series))
+        for off, (lbl, vals, col) in zip(offsets, series):
+            ax.bar(x + off, vals, width=w, label=lbl, color=col, edgecolor="white", linewidth=0.35)
+        ax.set_xticks(x)
+        ax.set_xticklabels(buckets, fontsize=8.2)
+        ax.set_ylim(0, 112)
+        ax.set_ylabel("Exact Recovery Rate (%)")
+        ax.set_title("(a) Recovery Rate by Tree Depth (Feynman-71)")
+        ax.legend(fontsize=6.9, loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=2, frameon=True)
+
+        # (b) Unseen Test RMSE Data Profile (Kim et al. Fig. 9)
+        ax = axes[1]
+        grid = np.logspace(-16, 1.5, 400)
+        arm_styles = [
+            ("aif_sycert_u", "AIF-SyCert (With Units, 2.2s)", "#0b3d35", "-", 2.5),
+            ("aif_sycert_nu", "AIF-SyCert (No Units, 2.6s)", "#146b5e", "--", 2.2),
+            ("aif_bf", "AIF-BruteForce (Control, 2.8s)", "#a93226", "-.", 1.8),
+            ("strech_scip", "STreCH (Live SCIP 10.0, 60s)", "#1b365d", "-", 1.8),
+            ("minlp_scip", "MINLP Imp-FI (Live SCIP 10.0, 60s)", "#7f8c8d", ":", 1.8),
+            ("sycert_direct", "SyCert-Direct (No Decomp., 12.0s)", "#7d3c98", (0, (3, 1, 1, 1)), 1.6),
+        ]
+        for arm, lbl, col, ls, lw in arm_styles:
+            vals = np.array([min(r["tst_rmse"], 1e3) for r in by_arm[arm]])
+            cdf = [100.0 * float(np.mean(vals <= t)) for t in grid]
+            ax.plot(grid, cdf, label=lbl, color=col, linestyle=ls, linewidth=lw)
+        ax.set_xscale("log")
+        ax.set_xlim(1e-16, 30)
+        ax.set_ylim(0, 105)
+        ax.set_xlabel(r"Unseen Test RMSE Threshold $\tau$ (log scale)")
+        ax.set_ylabel(r"Equations Solved with Test RMSE $\leq \tau$ (%)")
+        ax.set_title("(b) Unseen Test RMSE Data Profile (Kim et al. Fig. 9)")
+        ax.axvline(1e-4, color="#555555", linestyle=":", linewidth=1.0)
+        ax.text(1.8e-4, 52, "Noise floor\n(1e-4)", fontsize=7.6, color="#444444")
+        ax.legend(fontsize=6.9, loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=2, frameon=True)
+
+        # (c) Noise & Validation Robustness Across 4 Regimes
+        ax = axes[2]
+        regimes = [
+            ("Clean\n(N=10)", "feynman71_clean.json"),
+            ("Official\nNoisy 1e-4", "feynman71_main_sycert.json"),
+            ("Noisy Val\n(1e-4 both)", "feynman71_noisy_val.json"),
+            ("10x Noise\n(1e-3 both)", "feynman71_noise_1e3.json"),
+        ]
+        xr = np.arange(len(regimes))
+        wr = 0.25
+        reg_arms = [
+            ("aif_bf", "AIF-BruteForce", "#a93226"),
+            ("aif_sycert_nu", "AIF-SyCert (No Units)", "#146b5e"),
+            ("aif_sycert_u", "AIF-SyCert (With Units)", "#0b3d35"),
+        ]
+        for idx_a, (arm, lbl, col) in enumerate(reg_arms):
+            ys = []
+            for _, fn in regimes:
+                d = json.load(open(f71_dir / fn, encoding="utf-8"))
+                s = next(x for x in d["summary"] if x["arm"] == arm)
+                ys.append(100.0 * s["disc_all"] / s["runs"])
+            bars = ax.bar(xr + (idx_a - 1) * wr, ys, width=wr * 0.92, label=lbl, color=col, edgecolor="white", linewidth=0.5)
+            for b, val in zip(bars, ys):
+                y_off = 1.6 if idx_a != 1 else 5.4
+                ax.text(b.get_x() + b.get_width() / 2, val + y_off, f"{val:.0f}%", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color=col if idx_a == 1 else "#222222")
+        ax.set_xticks(xr)
+        ax.set_xticklabels([r[0] for r in regimes], fontsize=7.8)
+        ax.set_ylim(0, 114)
+        ax.set_ylabel("Exact Recovery Rate (%)")
+        ax.set_title("(c) Noise & Validation Regime Robustness")
+        ax.legend(fontsize=7.3, loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=1, frameon=True)
+
+        plt.tight_layout()
+        plt.subplots_adjust(bottom=0.28)
+        fig.savefig(fig_dir / "fig4_feynman71_aif_sycert.png", dpi=260, bbox_inches="tight")
+        plt.close(fig)
+
+
+def write_tab_feynman71(res_dir: Path, tab_dir: Path) -> None:
+    f71_dir = res_dir / "feynman71"
+    main_syc_p = f71_dir / "feynman71_main_sycert.json"
+    main_scip_p = f71_dir / "feynman71_main_scip60.json"
+    clean_p = f71_dir / "feynman71_clean.json"
+    nval_p = f71_dir / "feynman71_noisy_val.json"
+    n1e3_p = f71_dir / "feynman71_noise_1e3.json"
+    if not (main_syc_p.exists() and main_scip_p.exists()):
+        return
+
+    main_syc = {s["arm"]: s for s in json.load(open(main_syc_p, encoding="utf-8"))["summary"]}
+    main_scip = {s["arm"]: s for s in json.load(open(main_scip_p, encoding="utf-8"))["summary"]}
+    all_main = {**main_syc, **main_scip}
+
+    def fmt_sci(v: float) -> str:
+        s = f"{v:.2e}"
+        m, e = s.split("e")
+        return f"${m}\\times 10^{{{int(e)}}}$"
+
+    def fmt_live(label: str, arm: str, units_str: str, budget: str, bold: bool = False) -> str:
+        s = all_main[arm]
+        d2 = f"{100*s['disc_le2']/s['n_le2']:.1f}\\%"
+        d3 = f"{100*s['disc_3']/s['n_3']:.1f}\\%"
+        d4 = f"{100*s['disc_ge4']/s['n_ge4']:.1f}\\%"
+        dall = f"{s['disc_all']}/{s['runs']} ({100*s['disc_all']/s['runs']:.1f}\\%)"
+        ood = f"{s['ood_lt_1e3']}/{s['runs']}"
+        med = fmt_sci(s["med_tst_rmse"])
+        p90 = fmt_sci(s["p90_tst_rmse"])
+        tstr = f"{s['mean_elapsed']:.2f}"
+        if bold:
+            return (
+                f"\\textbf{{{label}}} & {budget} & {units_str} & \\textbf{{{d2}}} & \\textbf{{{d3}}} & "
+                f"\\textbf{{{d4}}} & \\textbf{{{dall}}} & \\textbf{{{ood}}} & {med} & {p90} & \\textbf{{{tstr}}} \\\\"
+            )
+        return f"{label} & {budget} & {units_str} & {d2} & {d3} & {d4} & {dall} & {ood} & {med} & {p90} & {tstr} \\\\"
+
+    panel_a = [
+        r"\texttt{MINLP} \citep{kim2023learning}$^\dagger$ & 3{,}600\,s & No & 100.0\% & 54.5\% & 0.0\% & 41/71 (57.7\%) & --- & --- & --- & $\le$3{,}600 \\",
+        r"\texttt{STreCH} \citep{kim2023learning}$^\dagger$ & 3{,}600\,s & No & 100.0\% & 59.1\% & 0.0\% & 42/71 (59.2\%) & --- & --- & --- & $\le$3{,}600 \\",
+        r"\texttt{AI Feynman} \citep{kim2023learning}$^\dagger$ & 3{,}600\,s & No & 100.0\% & 27.2\% & 10.0\% & 37/71 (52.1\%) & --- & --- & --- & $\le$3{,}600 \\",
+        r"\texttt{AIF w/ Unit*} \citep{kim2023learning}$^\dagger$ & 3{,}600\,s & Yes & 100.0\% & 95.5\% & 80.0\% & 66/71 (93.0\%) & --- & --- & --- & $\le$3{,}600 \\",
+        r"\midrule",
+        fmt_live(r"\texttt{MINLP (Imp-FI)} (Live SCIP)", "minlp_scip", "No", r"60\,s"),
+        fmt_live(r"\texttt{STreCH} (Live SCIP)", "strech_scip", "No", r"60\,s"),
+        fmt_live(r"\texttt{SyCert-Direct} (No Decomp.)", "sycert_direct", "No", r"15\,s"),
+        fmt_live(r"\texttt{AIF-BruteForce} (RPN Control)", "aif_bf", "No", r"15\,s"),
+        fmt_live(r"\texttt{AIF-SyCert} (No Units)", "aif_sycert_nu", "No", r"15\,s", bold=True),
+        fmt_live(r"\texttt{AIF-SyCert} (With SI Units)", "aif_sycert_u", "Yes", r"15\,s", bold=True),
+    ]
+
+    panel_b = []
+    if clean_p.exists() and nval_p.exists() and n1e3_p.exists():
+        reg_specs = [
+            (r"Clean ($N=10$ noiseless)", clean_p),
+            (r"Official Noisy ($10^{-4}$ train, clean val)", main_syc_p),
+            (r"Noisy Validation ($10^{-4}$ train \& val)", nval_p),
+            (r"$10\times$ Noise ($10^{-3}$ train \& val)", n1e3_p),
+        ]
+        for rlab, rp in reg_specs:
+            d = json.load(open(rp, encoding="utf-8"))
+            s_by = {s["arm"]: s for s in d["summary"]}
+            r_by = {arm: [r for r in d["rows"] if r["arm"] == arm] for arm in ("aif_bf", "aif_sycert_nu", "aif_sycert_u")}
+            bf = s_by["aif_bf"]
+            nu = s_by["aif_sycert_nu"]
+            uu = s_by["aif_sycert_u"]
+            nu_ood2 = sum(r["ood_nrmse"] < 1e-2 for r in r_by["aif_sycert_nu"])
+            uu_ood2 = sum(r["ood_nrmse"] < 1e-2 for r in r_by["aif_sycert_u"])
+            panel_b.append(
+                f"{rlab} & {bf['disc_all']}/71 ({100*bf['disc_all']/71:.1f}\\%) & "
+                f"\\textbf{{{nu['disc_all']}/71 ({100*nu['disc_all']/71:.1f}\\%)}} & "
+                f"{fmt_sci(nu['p90_tst_rmse'])} & {nu_ood2}/71 & "
+                f"\\textbf{{{uu['disc_all']}/71 ({100*uu['disc_all']/71:.1f}\\%)}} & "
+                f"{fmt_sci(uu['p90_tst_rmse'])} & {uu_ood2}/71 \\\\"
+            )
+
+    tex = (
+        r"""\begin{table}[t]
+\centering
+\caption{Replacing AI Feynman's Brute-Force Module with \texttt{SyCert} on All 71 Official \citet{kim2023learning} Feynman Equations ($N_{\mathrm{train}}=10$, Relative Noise $10^{-4}$, Strict Train/Validation/Test Separation, 1{,}065 Total Solves). $^\dagger$Published 3{,}600\,s BARON/AI-Feynman baselines from Table~7 of \citet{kim2023learning}.}
+\label{tab:feynman71}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+\multicolumn{11}{@{}l}{\textbf{Panel A: Six-Arm Main Comparison on Official $10^{-4}$ Noisy Feynman-71 vs.\ \citet{kim2023learning} Table~7}} \\
+\midrule
+Method & Budget & Units & $d \le 2$ (29) & $d=3$ (22) & $d \ge 4$ (20) & All (71) & OOD $<10^{-3}$ & Med.\ Test RMSE & P90 Test RMSE & Time (s) \\
+\midrule
+"""
+        + "\n".join(panel_a)
+        + r"""
+\bottomrule
+\end{tabular}%
+}
+\vspace{4pt}
+
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textbf{Panel B: Noise and Validation Robustness Across Four Regimes (15\,s Budget, 71 Equations Each)}} \\
+\midrule
+Regime & \texttt{AIF-BruteForce} & \texttt{AIF-SyCert} (No Units) & P90 RMSE & OOD $<10^{-2}$ & \texttt{AIF-SyCert} (With Units) & P90 RMSE & OOD $<10^{-2}$ \\
+\midrule
+"""
+        + "\n".join(panel_b)
+        + r"""
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+"""
+    )
+    (tab_dir / "tab_feynman71.tex").write_text(tex, encoding="utf-8")
+
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -1140,8 +1363,9 @@ def main(argv: list[str] | None = None) -> None:
     write_tab_studyC(args.results_dir, args.cert_dir, tab_dir)
     write_tab_studyD(args.results_dir, tab_dir)
     write_tab_semantic_and_decomp(args.results_dir, tab_dir)
+    write_tab_feynman71(args.results_dir, tab_dir)
     make_manuscript_figures(args.results_dir, fig_dir)
-    print(f"Generated 10 LaTeX tables in {tab_dir} and 3 figures in {fig_dir}.")
+    print(f"Generated 11 LaTeX tables in {tab_dir} and 4 figures in {fig_dir}.")
 
 
 if __name__ == "__main__":

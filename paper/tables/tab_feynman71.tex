@@ -1,0 +1,44 @@
+\begin{table}[t]
+\centering
+\caption{Replacing AI Feynman's Brute-Force Module with \texttt{SyCert} on All 71 Official \citet{kim2023learning} Feynman Equations ($N_{\mathrm{train}}=10$, Relative Noise $10^{-4}$, Strict Train/Validation/Test Separation, 1{,}065 Total Solves). $^\dagger$Published 3{,}600\,s BARON/AI-Feynman baselines from Table~7 of \citet{kim2023learning}.}
+\label{tab:feynman71}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+\multicolumn{11}{@{}l}{\textbf{Panel A: Six-Arm Main Comparison on Official $10^{-4}$ Noisy Feynman-71 vs.\ \citet{kim2023learning} Table~7}} \\
+\midrule
+Method & Budget & Units & $d \le 2$ (29) & $d=3$ (22) & $d \ge 4$ (20) & All (71) & OOD $<10^{-3}$ & Med.\ Test RMSE & P90 Test RMSE & Time (s) \\
+\midrule
+\texttt{MINLP} \citep{kim2023learning}$^\dagger$ & 3{,}600\,s & No & 100.0\% & 54.5\% & 0.0\% & 41/71 (57.7\%) & --- & --- & --- & $\le$3{,}600 \\
+\texttt{STreCH} \citep{kim2023learning}$^\dagger$ & 3{,}600\,s & No & 100.0\% & 59.1\% & 0.0\% & 42/71 (59.2\%) & --- & --- & --- & $\le$3{,}600 \\
+\texttt{AI Feynman} \citep{kim2023learning}$^\dagger$ & 3{,}600\,s & No & 100.0\% & 27.2\% & 10.0\% & 37/71 (52.1\%) & --- & --- & --- & $\le$3{,}600 \\
+\texttt{AIF w/ Unit*} \citep{kim2023learning}$^\dagger$ & 3{,}600\,s & Yes & 100.0\% & 95.5\% & 80.0\% & 66/71 (93.0\%) & --- & --- & --- & $\le$3{,}600 \\
+\midrule
+\texttt{MINLP (Imp-FI)} (Live SCIP) & 60\,s & No & 20.7\% & 0.0\% & 0.0\% & 6/71 (8.5\%) & 7/71 & $5.67\times 10^{-1}$ & $2.00\times 10^{1}$ & 59.15 \\
+\texttt{STreCH} (Live SCIP) & 60\,s & No & 34.5\% & 0.0\% & 0.0\% & 10/71 (14.1\%) & 11/71 & $3.84\times 10^{-1}$ & $1.05\times 10^{1}$ & 56.18 \\
+\texttt{SyCert-Direct} (No Decomp.) & 15\,s & No & 17.2\% & 0.0\% & 0.0\% & 5/71 (7.0\%) & 5/71 & $4.95\times 10^{-1}$ & $1.68\times 10^{1}$ & 11.96 \\
+\texttt{AIF-BruteForce} (RPN Control) & 15\,s & No & 89.7\% & 27.3\% & 10.0\% & 34/71 (47.9\%) & 34/71 & $5.83\times 10^{-3}$ & $2.34\times 10^{0}$ & 2.79 \\
+\textbf{\texttt{AIF-SyCert} (No Units)} & 15\,s & No & \textbf{100.0\%} & \textbf{100.0\%} & \textbf{100.0\%} & \textbf{71/71 (100.0\%)} & \textbf{71/71} & $2.90\times 10^{-16}$ & $3.75\times 10^{-5}$ & \textbf{2.59} \\
+\textbf{\texttt{AIF-SyCert} (With SI Units)} & 15\,s & Yes & \textbf{100.0\%} & \textbf{100.0\%} & \textbf{100.0\%} & \textbf{71/71 (100.0\%)} & \textbf{71/71} & $3.55\times 10^{-16}$ & $2.10\times 10^{-5}$ & \textbf{2.18} \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{4pt}
+
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textbf{Panel B: Noise and Validation Robustness Across Four Regimes (15\,s Budget, 71 Equations Each)}} \\
+\midrule
+Regime & \texttt{AIF-BruteForce} & \texttt{AIF-SyCert} (No Units) & P90 RMSE & OOD $<10^{-2}$ & \texttt{AIF-SyCert} (With Units) & P90 RMSE & OOD $<10^{-2}$ \\
+\midrule
+Clean ($N=10$ noiseless) & 36/71 (50.7\%) & \textbf{71/71 (100.0\%)} & $2.56\times 10^{-15}$ & 71/71 & \textbf{71/71 (100.0\%)} & $3.18\times 10^{-15}$ & 71/71 \\
+Official Noisy ($10^{-4}$ train, clean val) & 34/71 (47.9\%) & \textbf{71/71 (100.0\%)} & $3.75\times 10^{-5}$ & 71/71 & \textbf{71/71 (100.0\%)} & $2.10\times 10^{-5}$ & 71/71 \\
+Noisy Validation ($10^{-4}$ train \& val) & 34/71 (47.9\%) & \textbf{71/71 (100.0\%)} & $2.26\times 10^{-4}$ & 71/71 & \textbf{71/71 (100.0\%)} & $3.75\times 10^{-5}$ & 71/71 \\
+$10\times$ Noise ($10^{-3}$ train \& val) & 31/71 (43.7\%) & \textbf{58/71 (81.7\%)} & $6.28\times 10^{-3}$ & 69/71 & \textbf{56/71 (78.9\%)} & $6.28\times 10^{-3}$ & 70/71 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

@@ -790,6 +790,7 @@ def run_strech(
     gamma_init=5000, gamma_max=500000,
     warm_y=None, warm_c=None,
     seed=42,
+    fast_primal=False,
 ):
     """
     Faithful implementation of Algorithm 1-3 (STreCH) from Kim, Leyffer & Balaprakash (2023),
@@ -816,6 +817,7 @@ def run_strech(
             time_limit=init_budget,
             unused_nodes=unused_init,
             seed=seed,
+            fast_primal=fast_primal,
         )
         total_nodes += res0["bnb_nodes"]
         all_candidates.extend(res0["candidates"])
@@ -870,6 +872,7 @@ def run_strech(
             lb_min_dist=k1, lb_max_dist=k2,
             fixed_nodes=fixed,
             seed=seed + iters,
+            fast_primal=fast_primal,
         )
         total_nodes += res["bnb_nodes"]
         all_candidates.extend(res["candidates"])
