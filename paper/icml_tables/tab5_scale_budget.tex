@@ -1,0 +1,29 @@
+\begin{table*}[t]
+\centering
+\caption{Top: \textbf{Controlled Scale-Equivariance Intervention} across 20 fixed-structure equations stretched over inter-cluster spans $S\in\{10^0,\dots,10^{24}\}$ (reported as $\mathrm{NRMSE}{<}10^{-4}$ / $\mathrm{StructureExact}$ \%). Bottom: \textbf{Wall-Clock Budget Sweep} ($2\text{s} / 8\text{s} / 30\text{s}$, SRSD-120 seed 0).}
+\label{tab:scale_budget}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Scale Intervention ($M{=}20$) & $S=10^0$ & $S=10^4$ & $S=10^8$ & $S=10^{16}$ & $S=10^{24}$ \\
+\midrule
+\textbf{QIP-SR (Clustered)} & 85.0 / 15.0 & 80.0 / 30.0 & 80.0 / 30.0 & 80.0 / 30.0 & 80.0 / 25.0 \\
+QIP-SR (Independent) & 85.0 / 15.0 & 80.0 / 25.0 & 80.0 / 30.0 & 80.0 / 35.0 & 80.0 / 35.0 \\
+QIP-SR (Unscaled) & 85.0 / 15.0 & 85.0 / 20.0 & 80.0 / 15.0 & 65.0 / 20.0 & 45.0 / 20.0 \\
+PyOperon-Scaled & 75.0 / 0.0 & 90.0 / 0.0 & 90.0 / 0.0 & 90.0 / 0.0 & 90.0 / 0.0 \\
+PyOperon (raw) & 70.0 / 0.0 & 70.0 / 0.0 & 75.0 / 0.0 & 55.0 / 0.0 & 30.0 / 10.0 \\
+\bottomrule
+\end{tabular}}
+\vspace{6pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccc|ccc|ccc}
+\toprule
+ & \multicolumn{3}{c|}{\textbf{2s Hard Cap}} & \multicolumn{3}{c|}{\textbf{8s Hard Cap}} & \multicolumn{3}{c}{\textbf{30s Hard Cap}} \\
+Budget Sweep (SRSD-120, Seed 0) & $<10^{-4}$ & CoeffAppr & NED$\downarrow$ & $<10^{-4}$ & CoeffAppr & NED$\downarrow$ & $<10^{-4}$ & CoeffAppr & NED$\downarrow$ \\
+\midrule
+\textbf{QIP-SR (Ours)} & 70.0 & 31.7 & 0.476 & 75.0 & 31.7 & 0.457 & 75.0 & 31.7 & 0.460 \\
+PyOperon-Scaled & 54.2 & 10.0 & 0.770 & 65.0 & 12.5 & 0.743 & 67.5 & 11.7 & 0.739 \\
+PyOperon (raw) & 38.3 & 7.5 & 0.747 & 46.7 & 9.2 & 0.749 & 46.7 & 9.2 & 0.744 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\caption{\textbf{ODEBench-63} (\OdeValidCount{} systems, 3 seeds, train-only preprocessing $[0,0.75T]$ and raw-state validation $[0.75T,T]$). Top block: \emph{matched-library} comparison sharing the exact degree-3 polynomial + 1st-frequency Fourier basis. Bottom block: \emph{native} $\mathcal{G}_{\mathrm{elem}}$ weak library with and without QIP rational fallback. Reported as \% achieving RK45 rollout $R^2{>}0.90$ on unseen future $[T,1.5T]$ (Fut.) and unseen 2nd IC $\mathbf{x}_0^{(2)}$ (IC2).}
+\label{tab:odebench}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{0\% Noise (Clean)}} & \multicolumn{2}{c}{\textbf{1\% Noise}} & \multicolumn{2}{c}{\textbf{5\% Noise}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Method (Top: Matched Poly+Fourier; Bottom: Native $\mathcal{G}_{\mathrm{elem}}$) & Fut.\ (\%) & IC2 (\%) & Fut.\ (\%) & IC2 (\%) & Fut.\ (\%) & IC2 (\%) \\
+\midrule
+\textbf{Weak-QIP-Matched} & 79.4 & 76.2 & 51.9 & 47.6 & 34.4 & 35.4 \\
+PySINDy-Weak & 69.3 & 66.7 & 43.9 & 46.6 & 32.8 & 37.6 \\
+PySINDy-SmoothFD & 54.0 & 54.0 & 37.0 & 47.1 & 25.4 & 37.0 \\
+PySINDy-FD & 61.9 & 54.0 & 39.2 & 42.9 & 24.9 & 28.6 \\
+\midrule
+Weak-QIP-NoFallback & 82.5 & 77.8 & 53.4 & 46.6 & 32.3 & 32.3 \\
+\textbf{Weak-QIP-SR (Full)} & 82.5 & 77.8 & 53.4 & 46.6 & 31.7 & 31.7 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\caption{Mechanistic 10-arm controlled ablation isolating each individual component (scaling mode, 2-monomial tail solver, quotient peeling, ratio coordinates, pullbacks, constant snapping, deduplication, and LP-BP under identical tolerance schedule). Core arms evaluate 3 seeds (Full ref.\ 74.7\%); auxiliary arms marked $^\dagger$ evaluate seed 0 (Full ref.\ 75.0\%); every paired $\Delta$ is computed strictly on matched seeds vs.\ Full QIP-SR (pp) with equation-clustered asymmetric 95\% bootstrap CI and Holm-adjusted randomization $p$-value.}
+\label{tab:ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc|ccc}
+\toprule
+Ablation Arm & SRSD $<10^{-4}$ & $\Delta_{\mathrm{SRSD}}$ (pp) & $p_{\mathrm{Holm}}$ & NED$\downarrow$ & LLM Tr./Syn. Strict & $\Delta_{\mathrm{LLM}}$ (pp) & $p_{\mathrm{Holm}}$ \\
+\midrule
+\textbf{Full QIP-SR} & 74.7 & ref. & -- & 0.451 & 54.1 / 20.2 & ref. & -- \\
+Scale: independent (per-var) & 73.3 & -1.4 \scriptsize{[-3.9, 0.3]} & 1.00 & 0.460 & 54.1 / 21.7 & +0.8 \scriptsize{[-0.8, 2.5]} & 1.00 \\
+Scale: none (unscaled) & 67.8 & -6.9 \scriptsize{[-12.2, -2.2]} & 0.07 & 0.417 & 55.0 / 28.7 & +5.0 \scriptsize{[1.2, 8.8]} & 0.07 \\
+w/o 2-monomial tail solver & 72.5 & -2.2 \scriptsize{[-5.0, -0.3]} & 0.89 & 0.447 & 47.7 / 20.2 & -2.9 \scriptsize{[-5.4, -0.8]} & 0.09 \\
+w/o quotient factor peeling & 63.3 & -11.4 \scriptsize{[-17.2, -6.4]} & $<10^{-3}$ & 0.529 & 41.4 / 15.5 & -8.3 \scriptsize{[-12.1, -5.0]} & $<10^{-3}$ \\
+w/o ratio coordinates & 73.3$^\dagger$ & -1.7 \scriptsize{[-4.2, 0.0]} & 1.00 & 0.464 & 52.3 / 20.2 & -0.8 \scriptsize{[-2.1, 0.0]} & 1.00 \\
+w/o transcendental pullbacks & 68.3 & -6.4 \scriptsize{[-10.8, -2.5]} & 0.04 & 0.488 & 41.4 / 20.2 & -5.8 \scriptsize{[-9.2, -2.9]} & 0.002 \\
+w/o constant snapping & 75.0$^\dagger$ & +0.0 \scriptsize{[0.0, 0.0]} & 1.00 & 0.468 & 54.1 / 20.9 & +0.4 \scriptsize{[0.0, 1.2]} & 1.00 \\
+w/o collinear deduplication & 74.2$^\dagger$ & -0.8 \scriptsize{[-2.5, 0.0]} & 1.00 & 0.462 & 54.1 / 18.6 & -0.8 \scriptsize{[-2.5, 0.8]} & 1.00 \\
+w/o IRL1 (LP-BP, matched tol.) & 74.4 & -0.3 \scriptsize{[-0.8, 0.0]} & 1.00 & 0.452 & 54.1 / 18.6 & -0.8 \scriptsize{[-2.5, 0.8]} & 1.00 \\
+w/o LP/IRL1 (OMP + 2-term) & 74.2 & -0.6 \scriptsize{[-1.7, 0.0]} & 1.00 & 0.450 & 49.5 / 9.3 & -7.9 \scriptsize{[-11.2, -4.6]} & $<10^{-3}$ \\
+\bottomrule
+\end{tabular}}
+\end{table*}

@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\centering
+\caption{Strict single-core wall-clock compliance (exact $>\HardBudgetSec{}$s count with zero tolerance) and official \texttt{zss} NED evaluation audit across all main \HardBudgetSec{}s algebraic runs.}
+\label{tab:runtime}
+\begin{tabular}{lccccccc}
+\toprule
+Method & Runs & Median & Mean & P95 & Max & $>\HardBudgetSec{}$s (strict) & Official \texttt{zss} OK \\
+\midrule
+\textbf{QIP-SR (Ours)} & 990 & 0.97s & 1.96s & 6.52s & 7.856s & 0/990 & 990/990 \\
+PyOperon-Scaled & 990 & 7.16s & 6.90s & 7.37s & 7.649s & 0/990 & 990/990 \\
+PyOperon (raw) & 990 & 7.08s & 6.32s & 7.32s & 7.675s & 0/990 & 990/990 \\
+gplearn & 870 & 3.65s & 3.90s & 6.41s & 7.888s & 0/870 & 844/870 \\
+OMP-$\mathcal{G}_{\mathrm{elem}}$ & 870 & 0.02s & 0.03s & 0.10s & 0.300s & 0/870 & 870/870 \\
+\bottomrule
+\end{tabular}
+\end{table*}

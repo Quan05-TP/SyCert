@@ -1,0 +1,388 @@
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Official unmodified ICML 2026 conference style (double-blind review mode)
+\usepackage{icml2026}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Gelem}{\mathcal{G}_{\mathrm{elem}}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+
+% Auto-generated numeric macros (zero hand-transcribed values)
+\input{icml_tables/macros_metrics.tex}
+
+\icmltitlerunning{Quotient-Invariant Pullback Symbolic Regression}
+
+\begin{document}
+
+\twocolumn[
+\icmltitle{Quotient-Invariant Pullback Symbolic Regression:\\
+Efficient Equation Discovery Under Heterogeneous Physical Scales}
+
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous}{anonymous@example.com}
+\icmlkeywords{Symbolic Regression, Scale Equivariance, Sparse Recovery, Dynamical Systems}
+
+\vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+Scientific equations frequently mix physical quantities spanning tens of orders of magnitude without supplied units, combine multiplicative prefactors with additive or transcendental structure, and require compact closed-form discovery under tight compute budgets. We present \textbf{Quotient-Invariant Pullback Symbolic Regression (QIP-SR)}, a non-evolutionary solver operating over a fixed textbook elementary grammar $\Gelem$ through three algebraic reductions: (1) complete-linkage $\Delta$-decade \emph{scale-clustered equivariant normalization} that preserves monomial, rational, and intra-cluster additive invariants across arbitrary magnitude spans; (2) \emph{monomial quotient peeling} and a sign-separated log-tail estimator for opposite-sign two-monomial sums; and (3) \emph{invertible elementary pullbacks} paired with collinear-deduplicated iteratively reweighted $\ell_1$ (IRL1) recovery. We establish a scale-clustering column-norm dynamic-range bound (Theorem~\ref{thm:scale}), a finite-sample noisy recovery theorem for opposite-sign two-monomial sums (Theorem~\ref{thm:peel}) validated via synthetic phase-transition experiments, and an extension to disjoint-window weak-form ODE discovery (Theorem~\ref{thm:weak_var}). Across \TotalMethodEvals{} single-core evaluations under matched wall-clock budgets, QIP-SR achieves \QipSrsdClean{}\% exact numerical recovery (\QipSrsdCoeff{}\% structure+coefficient match, \QipSrsdNed{} official \texttt{zss} NED) on SRSD-Feynman~120 at \QipMedianSec{}s median runtime, maintains flat recovery across a $10^{24}$ controlled scale-equivariance intervention, and improves structural recovery over scale-normalized \texttt{PyOperon-Scaled} across 2s--30s budgets, while revealing trade-offs on unit-scale GP benchmarks, static additive noise, and out-of-distribution fitting.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Symbolic regression (SR) seeks compact, interpretable closed-form equations from numerical data \citep{udrescu2020aifeynman,lacava2021srbench}. While genetic programming (GP) engines such as \texttt{PyOperon} \citep{burlacu2020operon} and \texttt{PySR} \citep{cranmer2023pysr}, neural sequence models \citep{kamienny2022e2e,dascoli2024odeformer}, and LLM-driven search \citep{shojaee2025llmsr,shojaee2025llmsrbench} perform strongly on unit-scale synthetic benchmarks, real-world physical equations present a distinct structural bottleneck. In SRSD-Feynman \citep{matsubara2024srsd}, constants and variables span $10^{-34}$ to $10^{28}$ without supplied physical units, and laws routinely combine multiplicative prefactors, intra-cluster differences (such as $T_1 - T_2$ or $P_1 - P_2$), opposite-sign monomial sums ($c_1 M_1 - c_2 M_2$), and elementary compositions. Under heterogeneous scales, naive polynomial dictionaries suffer column-norm ratios exceeding $10^{60}$, single-precision GP engines overflow or underflow, and independent per-variable standardization destroys co-scaled additive relations.
+
+We address this regime with \textbf{Quotient-Invariant Pullback Symbolic Regression (QIP-SR)}, a deterministic algebraic solver over a fixed elementary grammar $\Gelem$. Rather than expanding evolutionary search trees or relying on supplied unit tables \citep{udrescu2020aifeynman}, QIP-SR combines three modular reductions: (i) diameter-bounded complete-linkage scale clustering (Pillar~1), (ii) sign-separated two-monomial recovery and quotient factor peeling (Pillar~2), and (iii) invertible elementary pullbacks with collinear-deduplicated iteratively reweighted $\ell_1$ (IRL1) recovery \citep{candes2008irl1} (Pillar~3), plus an optional disjoint-window weak-form extension for autonomous ODEs (\textbf{Weak-QIP-SR}).
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=1.4em,nosep]
+  \item \textbf{Algorithm and Complete Disclosure:} We formulate QIP-SR over a fixed elementary grammar $\Gelem$ (engine SHA-256 \texttt{\EngineShaShort}) and explicitly document all inductive biases, search schedules, and post-polishing steps (Section~\ref{sec:method}).
+  \item \textbf{Theoretical Guarantees:} We prove an exact column-norm dynamic-range bound for complete-linkage scale clustering (Theorem~\ref{thm:scale}), a finite-sample noisy recovery condition for opposite-sign two-monomial sums validated against empirical phase transitions (Theorem~\ref{thm:peel}), an IRL1 weight-contrast lemma (Lemma~\ref{lem:irl1}), and weak-form $C^{p-1}$ bump response-variance attenuation with exact rational constant $C_6 = 54054/7429$ (Theorem~\ref{thm:weak_var}).
+  \item \textbf{Controlled Empirical Evaluation:} Using scale-invariant relative metrics, zero-heuristic separated structural/identity evaluators, official task-level $\mathrm{ACC}_{0.1}$, equation-clustered paired inference with Holm multiplicity correction, and single-core wall-clock caps across 2s--30s, we evaluate QIP-SR across SRSD-Feynman~120, separated Classical-30 and RealScale-20 holdouts, a controlled $10^0$--$10^{24}$ scale-equivariance intervention, separated LLM-SRBench Transform/Synth splits, a 10-arm mechanistic ablation, and matched-library vs.\ native ODEBench-63 comparisons against \texttt{PyOperon}, \texttt{PyOperon-Scaled}, \texttt{gplearn}, and official \texttt{PySINDy}.
+\end{enumerate}
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Evolutionary, Neural, and LLM Symbolic Regression.}
+\texttt{PyOperon} \citep{burlacu2020operon}, \texttt{PySR} \citep{cranmer2023pysr}, and \texttt{gplearn} \citep{stephens2016gplearn} evolve expression trees via GP, with \texttt{PyOperon} coupling tournament selection and Levenberg--Marquardt (LM) constant tuning to lead SRBench \citep{lacava2021srbench}. Neural approaches train RL policies \citep{petersen2021dsr,mundhenk2021dsrgp}, transformers \citep{biggio2021nesymres,kamienny2022e2e}, or LLM code loops \citep{shojaee2025llmsr,shojaee2025llmsrbench}. These methods offer broad functional expressiveness on unit-scale curves, whereas QIP-SR targets fast, low-NED structural discovery under heterogeneous physical scales without offline pretraining or LLM calls.
+
+\paragraph{Structural Decomposition, Scaling, and Sparse Recovery.}
+Dimensional analysis \citep{buckingham1914pi} and AI~Feynman \citep{udrescu2020aifeynman} exploit physical units and neural symmetry checks to decompose formulas recursively. QIP-SR removes the need for unit metadata by inferring multiplicative magnitude clusters directly from data while preserving intra-cluster sums, and replaces brute-force enumeration with sign-separated log-tail estimation, quotient peeling, linearized rational search, and reweighted $\ell_1$ basis pursuit \citep{chen2001bp,candes2008irl1,tropp2007omp}. Unlike black-box neural decomposition, every QIP-SR reduction operates via exact closed-form algebraic pullbacks.
+
+\paragraph{Weak-Form Dynamical System Identification.}
+SINDy \citep{brunton2016sindy} and \texttt{PySINDy} \citep{kaptanoglu2022pysindy} recover ODEs via thresholded least squares (STLSQ) on estimated derivatives. Weak SINDy \citep{reinbold2020weak,messenger2021wsindy} and Ensemble-SINDy \citep{fasel2022ensemble} integrate against compactly supported test functions to attenuate derivative noise, while ODEFormer \citep{dascoli2024odeformer} uses pretrained transformers. We separate a matched-library algorithmic comparison (sharing the exact degree-3 polynomial + 1st-frequency Fourier basis with \texttt{PySINDy-Weak}) from a native $\Gelem$ comparison, enforcing train-only preprocessing and raw-state validation across all ODE comparators.
+
+\section{Methodology}
+\label{sec:method}
+
+Given disjoint training data $(\mathbf{X}_{\mathrm{tr}}, \mathbf{y}_{\mathrm{tr}})$ and validation data $(\mathbf{X}_{\mathrm{val}}, \mathbf{y}_{\mathrm{val}})$ with $\mathbf{X} \in \R^{n\times p}$, QIP-SR searches over elementary expressions built from $\Gelem = \{+, -, \times, \div, (\cdot)^k, \sqrt{\cdot},\allowbreak \sin, \cos, \exp, \log, \tanh, \sinh\}$ under a hard POSIX \texttt{SIGALRM} cap $T_{\max}$ (implemented via \texttt{BaseException} so internal handlers cannot swallow timeouts).
+
+\subsection{Pillar 1: Complete-Linkage Scale Clustering}
+\label{sec:pillar1}
+
+For each coordinate $j$ with nonzero entries, let $m_j = \mathrm{median}_i |x_{ij}|$ and $\ell_j = \log_{10}(m_j)$. Sorting $\{\ell_j\}$ in ascending order, we greedily partition variables into contiguous complete-linkage clusters $C_1,\dots,C_q$ of guaranteed diameter at most $\Delta = 1.5$ decades:
+\[
+  \max_{j \in C_r} \ell_j - \min_{j \in C_r} \ell_j \le \Delta.
+\]
+Unlike single-linkage chaining (where $10^4, 10^5, 10^6, 10^7, 10^8$ merge into a 4-decade cluster), complete linkage strictly bounds cluster span. Each cluster receives the shared power-of-ten midpoint scale
+\begin{equation}
+  e_r = \mathrm{round}\!\bigl(\tfrac{1}{2}(\min_{j \in C_r} \ell_j + \max_{j \in C_r} \ell_j)\bigr) \in \Z,\;
+  s_r = 10^{e_r},
+  \label{eq:cluster_scale}
+\end{equation}
+and the target receives $s_y = 10^{\mathrm{round}(\log_{10}\mathrm{median}_i |y_i|)}$. Note that unit-scale clusters centered near $10^0$ automatically receive $e_r = 0$ ($s_r = 1$). Normalized inputs $\tilde{x}_j = x_j / s_{r(j)}$ and $\tilde{y} = y / s_y$ pass to Pillars~2--3, and every candidate maps back via $\hat{f}(\mathbf{x}) = s_y \tilde{f}(x_1/s_{r(1)}, \dots, x_p/s_{r(p)})$. Model-free $k$-NN and $\ell_1$-LAD screening additionally proposes up to two pruned active-variable subsets alongside the full variable set.
+
+\subsection{Pillar 2: Opposite-Sign Tail Recovery and Quotient Peeling}
+\label{sec:pillar2}
+
+\paragraph{Sign-Invariant Monomials and Two-Monomial Sums.}
+For pure monomials $c \prod_j \tilde{x}_j^{\alpha_j}$, QIP-SR fits OLS and $\ell_1$-LAD on $(\log|\tilde{\mathbf{X}}|, \log|\tilde{\mathbf{y}}|)$ and rounds slopes to $\Z$ (or small rationals $\frac{1}{2}, \frac{1}{3}, \frac{1}{4}$ on positive features). For opposite-sign two-monomial sums $y = c_1 M_1(\mathbf{x}) - c_2 M_2(\mathbf{x})$ ($3 \le p \le 10$), global log-regression fails near sign-change cancellations. Pillar~2 isolates the upper 45\% magnitude tails of the positive subset $\{y_i > 0\}$ and negative subset $\{y_i < 0\}$ separately (plus global upper/lower 35\% quantiles), fits OLS and $\ell_1$-LAD log-slopes, rounds to $\frac{1}{2}\Z$ (positive coordinates) or $\Z$, forms up to 16 candidate monomials, and solves scale-normalized two-column OLS across candidate pairs plus one-step quotient residuals $y / M_1 - c_1$.
+
+\paragraph{Quotient Factor Peeling and Ratio Coordinates.}
+To handle compound laws $y = M(\mathbf{x}) g(\mathbf{x}_S)$, beam peeling (width 8, depth $\le 5$) iteratively divides $\tilde{y}$ by integer powers $\tilde{x}_j^a$ (and unary $\sin/\cos$ factors on bounded arguments) whenever the robust log-modulus spread of the residual decreases, delegating each lower-dimensional quotient to Pillar~3. When $2 \le p \le 4$ and no exact fit has been found, Stage~3 additionally tests pairwise ratio coordinates $\tilde{x}_i / \tilde{x}_j$.
+
+\subsection{Pillar 3: Elementary Pullbacks and Collinear-Deduplicated IRL1}
+\label{sec:pillar3}
+
+\paragraph{Elementary Dictionary and Inductive Biases.}
+To ensure full transparency, we enumerate every element of the fixed dictionary $\Gelem$:
+(i) algebraic basis $\Phi_{\mathrm{alg}}$: $\{1, \tilde{x}_i, \tilde{x}_i^2, \tilde{x}_i^{-1}, \tilde{x}_i^{-2}, \sqrt{\tilde{x}_i}\}$ plus pairwise products $\tilde{x}_i\tilde{x}_j$, squared differences $(\tilde{x}_i-\tilde{x}_j)^2$, ratios $\tilde{x}_i/\tilde{x}_j,\allowbreak (\tilde{x}_i/\tilde{x}_j)^2$ ($p\le 6$), univariate powers up to degree 6 ($p=1$), and full degree-3 monomials ($p\le 3$);
+(ii) transcendental basis $\Phi_{\mathrm{trans}}$ ($p\le 4$): $\sin, \cos, \exp(\pm u), \tanh, \log(u), \log(1+u)$ over single variables and pairwise sums/differences/products/ratios, plus $x_i\sin x_j,\allowbreak x_i\cos x_j,\allowbreak \sin u \cos v,\allowbreak x_i e^{-x_j}$ ($p\le 3$);
+(iii) linearized degree-$\le 2$ rational search $P(\tilde{\mathbf{x}}) - z Q(\tilde{\mathbf{x}}) \approx 0$ ($p\le 4$);
+(iv) outer invertible pullbacks $\{z^{-1}, z^2, z^{-2}, \log|z|,\allowbreak \exp(z), \mathrm{arcsin}(z), \mathrm{arctanh}(z), \mathrm{asinh}(z)\}$ whenever domain-valid;
+(v) optional Jacobian-scaled LM constant polishing (\texttt{scipy.optimize.least\_squares}, $\le 50$ evaluations on training data only) and minimal constant snapping to small integers, rationals $\{\pm\frac{1}{2}, \pm\frac{1}{3}, \frac{2}{3}, \frac{3}{2}, \pm\frac{1}{4}\}$, and $\{\pi, 2\pi, 4\pi,\allowbreak \frac{1}{2\pi}, \frac{1}{4\pi}, \frac{1}{\sqrt{2\pi}}\}$. All individual biases are ablated in Table~\ref{tab:ablation}.
+
+\paragraph{Deduplication and IRL1.}
+Normalized columns are greedily deduplicated at cosine threshold $\tau_{\mathrm{col}} = 0.9995$ (keeping simpler earlier atoms). Sparse supports are proposed by fast 5-start OMP, pairwise checks on top-16 correlated atoms, and 3-iteration Cand\`es--Wakin--Boyd IRL1 basis pursuit \citep{candes2008irl1} via HiGHS LP over tolerance schedule $\epsilon_{\mathrm{rel}} \in \{10^{-6}, 5\times 10^{-5}, 10^{-3}\}$ (with identical schedule used for 1-iteration LP-BP ablations):
+\begin{equation}
+  \mathbf{w}^{(t+1)} = \arg\min_{\mathbf{w}} \sum_{j} \gamma_j^{(t)} |w_j| \quad \text{s.t.} \quad \norm{\Phi \mathbf{w} - \mathbf{z}}_\infty \le \epsilon,
+  \label{eq:irl1}
+\end{equation}
+with $\gamma_j^{(t)} = (|w_j^{(t)}| + \delta_t)^{-1}$, $\delta_t = 0.01 \max_k |w_k^{(t)}|$. Candidates are selected strictly on $(\mathbf{X}_{\mathrm{val}}, \mathbf{y}_{\mathrm{val}})$ by parsimony-guided validation NRMSE.
+
+\subsection{Disjoint-Window Weak-QIP-SR for Autonomous ODEs}
+\label{sec:weak_ode}
+
+For noisy trajectories $\tilde{\mathbf{X}}(t_k)$ on $[0, T]$, we split chronologically into disjoint contiguous segments $[0, 0.75T]$ (train) and $[0.75T, T]$ (validation). Noise level estimation and optional Savitzky--Golay smoothing use \emph{exclusively} the training segment $\tilde{\mathbf{X}}_{[:\mathrm{cut}]}$ (zero validation observations touch preprocessing). Integration by parts against compactly supported $C^{p-1}$ polynomial bumps $\phi_k(t) = (1 - ((t-c_k)/H)^2)_+^p$ ($p=6$, hence $C^5$) yields linear weak matrices $(\mathbf{W}_\phi^{\mathrm{tr}}, \mathbf{W}_{\dot{\phi}}^{\mathrm{tr}})$ and $(\mathbf{W}_\phi^{\mathrm{val}}, \mathbf{W}_{\dot{\phi}}^{\mathrm{val}})$. We evaluate both \textbf{Weak-QIP-Matched} (exact degree-3 polynomial + 1st-frequency Fourier library matching \texttt{PySINDy-Weak}, zero fallback) and native \textbf{Weak-QIP-SR} ($\Gelem$ weak library with and without QIP rational fallback triggered strictly by training weak residual). Every ODE method is scored identically via BIC on raw validation states $\tilde{\mathbf{X}}_{[\mathrm{cut}:]}$.
+
+\section{Theoretical Analysis}
+\label{sec:theory}
+
+Complete proofs of all results appear in Appendix~\ref{app:proofs}.
+
+\begin{theorem}[Complete-Linkage Scale-Clustered Dynamic Range]
+\label{thm:scale}
+Assume each coordinate $j$ satisfies bounded relative spread $c_1 m_j \le |x_{ij}| \le c_2 m_j$ ($0 < c_1 \le c_2$) around its median $m_j > 0$ on $\mathcal{D}_{\mathrm{tr}}$, with raw scale span $S = \max_j m_j / \min_j m_j$. Under complete-linkage $\Delta$-decade clustering with midpoint power-of-ten scales \eqref{eq:cluster_scale}:
+\begin{enumerate}[leftmargin=1.4em,nosep]
+  \item \textbf{(Invariant Preservation)} Every intra-cluster linear form $\sum_{j\in C_r} a_j x_j$ transforms as $s_r \sum_{j\in C_r} a_j \tilde{x}_j$ with identical relative weights, and every monomial $c\prod_j x_j^{\alpha_j}$ maps to $\tilde{c}\prod_j \tilde{x}_j^{\alpha_j}$ with $S$-independent coefficient bounds
+  \[
+    |\tilde{c}|^{\pm 1} \le
+    \Bigl(\frac{c_2}{c_1}\Bigr)^{\|\boldsymbol{\alpha}\|_1} 10^{(\|\boldsymbol{\alpha}\|_1+1)\frac{\Delta+1}{2}}.
+  \]
+  \item \textbf{(Column-Norm Dynamic Range)} For a homogeneous degree-$d$ monomial matrix $\Phi_d$, the raw column-norm ratio satisfies $\max_k \norm{\phi_k}_2 / \min_k \norm{\phi_k}_2 \ge (c_1/c_2)^d S^d$, whereas the cluster-normalized matrix $\tilde{\Phi}_d$ satisfies
+  \[
+    \frac{\max_k \norm{\tilde{\phi}_k}_2}{\min_k \norm{\tilde{\phi}_k}_2} \le \left(\frac{c_2}{c_1}\right)^d 10^{d(\Delta + 1)},
+  \]
+  independent of $S$. (If normalized columns further have spectral condition number $\kappa_2(\hat{\Phi}_d)$, then $\kappa_2(\tilde{\Phi}_d) \le (c_2/c_1)^d 10^{d(\Delta+1)} \kappa_2(\hat{\Phi}_d)$.)
+\end{enumerate}
+\end{theorem}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{icml_figs/fig1_scale_intervention.pdf}
+  \caption{Controlled Scale-Equivariance Intervention across 20 fixed-structure multi-variable equations stretched over inter-cluster spans $S \in \{10^0, \dots, 10^{24}\}$. (a) Exact numerical recovery ($\mathrm{NRMSE}<10^{-4}$) across scale span $S$: clustered and independent QIP-SR remain flat (with \QipSiStructTwFour{}\% \texttt{StructureExact}), unscaled QIP-SR and raw \texttt{PyOperon} collapse at large $S$, while \texttt{PyOperon-Scaled} reaches \OpScSiTwFour{}\% numerical fit at \OpScSiStructTwFour{}\% \texttt{StructureExact}. (b) Median degree-2 design condition number $\kappa_2$ and column-norm ratio before and after complete-linkage clustering.}
+  \label{fig:scale_int}
+\end{figure*}
+
+Our main theoretical result provides finite-sample noisy recovery guarantees for Pillar~2's opposite-sign two-monomial estimator.
+
+\begin{theorem}[Finite-Sample Noisy Two-Monomial Tail Recovery]
+\label{thm:peel}
+Consider noisy observations $y_i = (c_1 M_1(\mathbf{x}_i) - c_2 M_2(\mathbf{x}_i))(1 + \delta_i)$ on $\mathbf{x}_i \in \R_{>0}^p$ with $c_1, c_2 > 0$, distinct exponents $\boldsymbol{\alpha}_1 \neq \boldsymbol{\alpha}_2 \in \frac{1}{2}\Z^p$, and bounded relative noise $|\delta_i| \le \eta < 1$. Let $\mathcal{I}_+ \subset \{i : c_1 M_1(\mathbf{x}_i) > c_2 M_2(\mathbf{x}_i)\}$ and $\mathcal{I}_- \subset \{i : c_2 M_2(\mathbf{x}_i) > c_1 M_1(\mathbf{x}_i)\}$ be positive and negative tail subsets with respective dominance ratios
+\[
+  \bar{\rho}_+ = \max_{i \in \mathcal{I}_+} \frac{c_2 M_2(\mathbf{x}_i)}{c_1 M_1(\mathbf{x}_i)} < 1,
+  \;\;
+  \bar{\rho}_- = \max_{i \in \mathcal{I}_-} \frac{c_1 M_1(\mathbf{x}_i)}{c_2 M_2(\mathbf{x}_i)} < 1,
+\]
+and full-rank centered log-design matrices $\mathbf{L}_\pm = \mathbf{P}_c \log \mathbf{X}_{\mathcal{I}_\pm}$ with $\sigma_{\min}(\mathbf{L}_\pm) > 0$. Then the OLS log-slope estimates $(\hat{\boldsymbol{\alpha}}_1, \hat{\boldsymbol{\alpha}}_2)$ on $(\mathcal{I}_+, \mathcal{I}_-)$ satisfy
+\begin{equation}
+  \norm{\hat{\boldsymbol{\alpha}}_a - \boldsymbol{\alpha}_a}_\infty \le \frac{\sqrt{|\mathcal{I}_{s_a}|}}{\sigma_{\min}(\mathbf{L}_{s_a})} \left(\frac{\bar{\rho}_{s_a}}{1 - \bar{\rho}_{s_a}} + \frac{\eta}{1 - \eta}\right),
+  \label{eq:thm2_bound}
+\end{equation}
+where $s_1 = +$, $s_2 = -$. Whenever the right-hand side of \eqref{eq:thm2_bound} is strictly less than $\frac{1}{4}$ for both $a \in \{1, 2\}$, half-integer lattice rounding recovers $(\boldsymbol{\alpha}_1, \boldsymbol{\alpha}_2)$ \emph{exactly}; given linearly independent $[M_1(\mathbf{X}), M_2(\mathbf{X})]$, two-column OLS recovers $(c_1, -c_2)$ with error $O(\eta)$ (zero when $\eta = 0$). Furthermore, if $M_1, M_2$ satisfy $\min_{i\in \mathcal{I}_+}(\Delta\boldsymbol{\alpha}^\top \log\mathbf{x}_i + \log(c_1/c_2)) \ge \log(1/\bar{\rho}_+)$ with $\Delta\boldsymbol{\alpha} = \boldsymbol{\alpha}_1 - \boldsymbol{\alpha}_2$, then $\bar{\rho}_+$ holds deterministically on $\mathcal{I}_+$.
+\end{theorem}
+
+\begin{proposition}[Quotient Dictionary Reduction]
+\label{prop:dimred}
+Suppose $f(\mathbf{x}) = M(\mathbf{x}) g(\mathbf{x}_S)$ where $g$ depends functionally only on $S \subsetneq \{1,\dots,p\}$ of size $p' = |S| < p$. Given exact peeling of $M$ on nonzero inputs and identification of $S$, the degree-$\le d$ multivariate polynomial basis shrinks by exact factor $\binom{p+d}{d}/\binom{p'+d}{d} = \prod_{r=1}^d \frac{p+r}{p'+r}$, scaling as $\Theta((p/p')^d)$ for fixed $d$ and $\Theta(d^{p-p'})$ for fixed $p, p'$.
+\end{proposition}
+
+\begin{lemma}[IRL1 Weight Contrast Under Support Separation]
+\label{lem:irl1}
+Unit-norm deduplication at $\tau_{\mathrm{col}}$ guarantees $\mu(\Phi_{\mathcal{K}}) \le \tau_{\mathrm{col}}$. Conditioned on iteration $t$ of \eqref{eq:irl1} achieving separation $\min_{j \in S} |w_j^{(t)}| \ge w_{\min} > \varepsilon_{\mathrm{off}} \ge \max_{k \notin S} |w_k^{(t)}|$, the next weights satisfy $\max_{j\in S}\gamma_j^{(t+1)} / \min_{k\notin S}\gamma_k^{(t+1)} \le (\varepsilon_{\mathrm{off}} + \delta_t)/(w_{\min} + \delta_t) < 1$, reducing active relative to inactive $\ell_1$ penalties compared to unweighted basis pursuit.
+\end{lemma}
+
+\begin{theorem}[Weak-Form $C^{p-1}$ Response-Variance Attenuation]
+\label{thm:weak_var}
+Under i.i.d.\ zero-mean observation noise $\mathrm{Var}(\eta_{dm}) = \sigma^2$ on a uniform grid of step $\Delta t$, centered finite differences incur derivative noise variance $\frac{\sigma^2}{2\Delta t^2}$, whereas the normalized weak-derivative operator $\mathbf{W}_{\dot{\phi}}$ induced by the $C^{p-1}$ polynomial bump $\phi_k(t) = (1 - ((t-c_k)/H)^2)_+^p$ ($p \ge 2$, half-width $H \gg \Delta t$) satisfies
+\begin{equation}
+  \mathrm{Var}\!\left(\sum_m W_{\dot{\phi}, km}\,\eta_{dm}\right) = C_p \frac{\sigma^2 \Delta t}{H^3} + O\!\left(\frac{\sigma^2 \Delta t^2}{H^4}\right),
+  \label{eq:weak_var}
+\end{equation}
+with $C_p = \frac{4p^2 B(3/2, 2p-1)}{B(1/2, p+1)^2}$ ($C_6 = \frac{54054}{7429} \approx 7.2761$ for our $C^5$ bump $p=6$), attenuating weak-response noise variance by $2 C_p (\Delta t/H)^3$ relative to finite differences.
+\end{theorem}
+
+\section{Experimental Protocol}
+\label{sec:protocol}
+
+\input{icml_tables/tab1_srsd_holdout.tex}
+
+We evaluate all methods on matched training/validation/test splits on a single Linux server (32 independent single-threaded workers, \texttt{OMP/OPENBLAS/MKL\_NUM\_THREADS=1}, complete software/hardware/checksum manifest archived in \texttt{results/icml2026\_frozen\_results.json}) under a shared \HardBudgetSec{}s single-core hard cap (plus 2s and 30s budget sweeps).
+
+\paragraph{Scale-Invariant Metrics and Separated Symbolic Tiers.}
+All relative numerical metrics ($\mathrm{NRMSE}$, $R^2$, $\mathrm{NMSE}$) pre-normalize targets by $\max_i |y_i|$ before squaring, guaranteeing exact invariance from $10^{-68}$ to $10^{68}$ (e.g., predicting $0$ on a $10^{-68}$ target yields $\mathrm{NRMSE}=1.0$, $R^2\le 0$). We replace heuristic symbolic matching with explicit separated categories:
+(i) \texttt{ExactIdentity}: zero-tolerance unrounded SymPy simplification $\hat{f} - f^\star = 0$ with matching active variables;
+(ii) \texttt{StructureExact}: official Matsubara \texttt{zss} normalized tree edit distance $\mathrm{NED} = 0$ \citep{zhang1989zss,matsubara2024srsd} with identical active variables and zero/nonzero parity;
+(iii) \texttt{CoeffAppr}: \texttt{StructureExact} plus scale-invariant $\mathrm{NRMSE}<10^{-4}$;
+(iv) \texttt{StrictNum}: scale-invariant $\mathrm{NRMSE}<10^{-4}$.
+On LLM-SRBench \citep{shojaee2025llmsrbench} (HuggingFace release \texttt{nnheui/llm-srbench}, 240 tasks: 111 ID-only \texttt{LSR-Transform} and 129 ID+OOD \texttt{LSR-Synth} with 44 physics tasks), we report official task-level $\mathrm{ACC}_{0.1} = \mathbf{1}[\max_i |\hat{y}_i - y_i|/|y_i| \le 0.1]$ alongside pointwise coverage $\mathrm{Cov}_{0.1}$, separating the two populations strictly.
+
+\paragraph{External Comparators.}
+We evaluate \texttt{PyOperon} \citep{burlacu2020operon} (population 300, 200 generations, 10 LM iterations, single thread, validation Pareto selection, \texttt{precision=12} SymPy export), \texttt{PyOperon-Scaled} (exact power-of-10 multiplicative rescaling to keep internal 32-bit float within dynamic range), \texttt{gplearn} \citep{stephens2016gplearn} (warm-start anytime loop evaluated via native \texttt{execute()} predictions to preserve protected \texttt{div}/\texttt{log} semantics), \texttt{OMP}-$\Gelem$ (unscaled greedy baseline), and official \texttt{PySINDy} 2.1.0 \citep{kaptanoglu2022pysindy} (\texttt{WeakPDELibrary} with deterministic seeding, \texttt{SmoothedFiniteDifference}, and \texttt{FiniteDifference}).
+
+\paragraph{Statistical Inference.}
+To avoid repeated-seed pseudoreplication, all uncertainty intervals use equation/system-clustered bootstrap ($B=5{,}000$, asymmetric 95\% percentile intervals), and hypothesis tests use equation-clustered paired sign-flip randomization ($B=20{,}000$) with Holm--Bonferroni family-wise adjustment ($p_{\mathrm{Holm}}$).
+
+\section{Experimental Results}
+\label{sec:results}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{icml_figs/fig2_budget_and_thm2.pdf}
+  \caption{(a) Anytime wall-clock budget sweep (2s, 8s, 30s) on SRSD-120 (seed 0) contrasting numerical recovery ($<10^{-4}$, solid) and structural \texttt{CoeffAppr} ($\mathrm{NED}{=}0$ + $<10^{-4}$, dashed). (b) Finite-sample validation of Theorem~\ref{thm:peel} across 900 two-regime synthetic trials: empirical exact exponent-pair recovery of \texttt{fit\_two\_monomial\_sum} (internal residual gate $\mathrm{NRMSE}<0.015$) vs.\ mean tail dominance ratio $\bar{\rho}$ across relative noise $\eta \in \{0\%, 0.5\%, 1.5\%, 2.2\%\}$, compared with Theorem~\ref{thm:peel}'s analytical certificate.}
+  \label{fig:budget_thm2}
+\end{figure*}
+
+\subsection{Controlled Scale-Equivariance Intervention}
+\label{sec:res_scale}
+
+Figure~\ref{fig:scale_int} and Table~\ref{tab:scale_budget} (Appendix~\ref{app:extra}) isolate scale equivariance on 20 fixed-structure multi-variable equations stretched across inter-cluster spans $S \in \{10^0, 10^4, 10^8, 10^{16}, 10^{24}\}$ while holding functional form fixed. Complete-linkage clustered QIP-SR remains flat from $S=10^0$ (\QipSiZero{}\%) to $S=10^{24}$ (\QipSiTwFour{}\%, with \QipSiStructTwFour{}\% \texttt{StructureExact}), collapsing median degree-2 $\kappa_2(\Phi_2)$ and column-norm ratios from $>10^{24}$ to $O(10^2)$ (Figure~\ref{fig:scale_int}b). In contrast, unscaled QIP-SR drops from \QipUnSiZero{}\% to \QipUnSiTwFour{}\% and raw \texttt{PyOperon} drops from \OpRawSiZero{}\% to \OpRawSiTwFour{}\%. Independent per-variable scaling matches clustered scaling on this intervention (\QipIndSiTwFour{}\%) because co-scaled intra-cluster variables share the same power-of-10 decade under synthetic stretching, whereas heterogeneous SRSD-120 separates them slightly (Table~\ref{tab:ablation}). Notably, \texttt{PyOperon-Scaled} reaches \OpScSiTwFour{}\% numerical $<10^{-4}$ recovery across large spans, yet achieves \textbf{\OpScSiStructTwFour{}\% \texttt{StructureExact}} at every span, highlighting QIP-SR's structural-fidelity advantage.
+
+\subsection{SRSD-Feynman 120, Holdout Suites, and Budget Sweep}
+\label{sec:res_main}
+
+\input{icml_tables/tab2_llmsrbench.tex}
+
+Table~\ref{tab:main_srsd_holdout} compares all methods on SRSD-Feynman~120 and the separated Classical-30 (Keijzer-15, Vladislavleva-8, Korns-7; 27 unique symbolic targets, Appendix~\ref{app:holdout}) and author-constructed RealScale-20 holdouts.
+
+\paragraph{SRSD-Feynman 120.}
+On 3-seed clean SRSD-120 under strictly scale-invariant metrics, QIP-SR achieves \textbf{\QipSrsdClean{}\%} exact numerical recovery ($\mathrm{NRMSE}<10^{-4}$), \textbf{\QipSrsdExactId{}\%} zero-tolerance \texttt{ExactIdentity} (vs.\ \OpScSrsdExactId{}\% for \texttt{PyOperon-Scaled}), \textbf{\QipSrsdCoeff{}\%} \texttt{CoeffAppr} (equal to \texttt{StructureExact}, vs.\ \OpScSrsdCoeff{}\%), and \textbf{\QipSrsdNed{}} official \texttt{zss} NED (vs.\ \OpScSrsdNed{}) at \textbf{\QipMedianSec{}s} median runtime (\QipOverStrict{} strict overruns $>8.0$s; Table~\ref{tab:runtime}). Equipping \texttt{PyOperon} with power-of-10 scaling lifts it from \OpRawSrsdClean{}\% to \OpScSrsdClean{}\%, yet QIP-SR maintains a significant lead in numerical recovery ($p_{\mathrm{Holm}}=0.05$), structural fidelity ($3.2\times$ higher \texttt{CoeffAppr}), and speed (\QipMedianSec{}s vs.\ \OpScMedianSec{}s). Under Matsubara's $10^{[-32,32]}$ dummy variables, QIP-SR retains \QipSrsdDummy{}\% vs.\ \OpScSrsdDummy{}\% for \texttt{PyOperon-Scaled}. Under $1\%$ static Gaussian noise, \texttt{PyOperon-Scaled} outperforms QIP-SR on $R^2>0.999$ (\OpScSrsdNoiseOne{}\% vs.\ \QipSrsdNoiseOne{}\%), exposing QIP-SR's static-noise sensitivity in log-tail and rational steps.
+
+\paragraph{Classical-30 vs.\ RealScale-20.}
+Separating the two holdout populations reveals a clear domain boundary: on unit-scale \textbf{Classical-30}, \texttt{PyOperon} (\OpRawClClean{}\%) and \texttt{PyOperon-Scaled} (\OpScClClean{}\%) outperform QIP-SR (\QipClClean{}\%) on numerical accuracy (though QIP-SR retains lower NED, \QipClNed{}). On heterogeneous-scale \textbf{RealScale-20}, QIP-SR achieves \textbf{\QipRsClean{}\%} (NED \QipRsNed{}) vs.\ \OpScRsClean{}\% for \texttt{PyOperon-Scaled} and \OpRawRsClean{}\% for raw \texttt{PyOperon}.
+
+\paragraph{Budget Sweep (2s / 8s / 30s) and Theorem~2 Phase Transition.}
+Figure~\ref{fig:budget_thm2}(a) and Table~\ref{tab:scale_budget} sweep hard single-core caps from 2s to 30s on SRSD-120 (seed 0). At 2s, QIP-SR already reaches \QipBudTwo{}\% vs.\ \OpScBudTwo{}\% for \texttt{PyOperon-Scaled}. Extending to 30s narrows the numerical gap (\QipBudThirty{}\% vs.\ \OpScBudThirty{}\%), yet QIP-SR preserves a large structural margin in \texttt{CoeffAppr} (\QipBudThirtyCoeff{}\% vs.\ \OpScBudThirtyCoeff{}\%), confirming its structural advantage is not an 8s artifact. Figure~\ref{fig:budget_thm2}(b) validates Theorem~\ref{thm:peel} across 900 controlled two-regime synthetic opposite-sign two-monomial trials: wherever Theorem~\ref{thm:peel}'s analytical certificate holds ($\mathrm{RHS}<\frac{1}{4}$ within the solver's $\mathrm{NRMSE}<0.015$ residual gate), \texttt{fit\_two\_monomial\_sum} achieves $100\%$ exact exponent-pair recovery, with smooth empirical phase transitions as $\bar{\rho}$ approaches $1$ and noise $\eta$ grows.
+
+\subsection{LLM-SRBench (Separated Transform vs.\ Synth)}
+\label{sec:res_llmsr}
+
+\input{icml_tables/tab3_ablation.tex}
+
+Table~\ref{tab:llmsrbench} separates \texttt{LSR-Transform} (111 ID-only tasks) from \texttt{LSR-Synth} (129 ID+OOD tasks) under official task-level $\mathrm{ACC}_{0.1}$. On \textbf{LSR-Transform}, QIP-SR leads on every metric (\QipLlmTrAcc{}\% vs.\ \OpScLlmTrAcc{}\% task-level $\mathrm{ACC}_{0.1}$, \QipLlmTrStrict{}\% vs.\ \OpScLlmTrStrict{}\% strict, \QipLlmTrCoeff{}\% vs.\ \OpScLlmTrCoeff{}\% \texttt{CoeffAppr}, \QipLlmTrNed{} vs.\ \OpScLlmTrNed{} NED). On \textbf{LSR-Synth}, where targets contain uninstantiated symbolic parameters and complex non-elementary kinetics evaluated out-of-distribution, \texttt{PyOperon-Scaled} and \texttt{PyOperon} outperform QIP-SR on OOD task-level $\mathrm{ACC}_{0.1}$ (\OpScLlmSyOodAcc{}\% vs.\ \QipLlmSyOodAcc{}\%) and ID+OOD strict recovery (\OpScLlmSyStrict{}\% vs.\ \QipLlmSyStrict{}\%), while QIP-SR keeps slightly lower NED (\QipLlmSyNed{} vs.\ \OpScLlmSyNed{}).
+
+\subsection{Mechanistic 10-Arm Ablation}
+\label{sec:res_ablation}
+
+\input{icml_tables/tab4_odebench.tex}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{icml_figs/fig3_odebench_matched.pdf}
+  \caption{ODEBench-63 trajectory generalization ($R^2>0.90$, 3 seeds, train-only preprocessing and raw-state validation) across 0\%, 1\%, and 5\% noise, contrasting matched-library comparators (solid/dotted) and native $\Gelem$ variants with/without QIP fallback (dashed).}
+  \label{fig:ode}
+\end{figure*}
+
+Table~\ref{tab:ablation} isolates every algorithmic component under matched-seed Holm-adjusted randomization tests (with identical LP feasibility tolerances between IRL1 and LP-BP). The strongest Holm-significant drivers are quotient factor peeling (\AblQpeelSrsdDelta{} pp SRSD, \AblQpeelLlmDelta{} pp LLM, $p_{\mathrm{Holm}}<10^{-3}$), transcendental pullbacks (\AblPullSrsdDelta{} pp SRSD, \AblPullLlmDelta{} pp LLM), and convex LP over greedy OMP on LLM-SRBench (\AblOmpLlmDelta{} pp, $p_{\mathrm{Holm}}<10^{-3}$), alongside the 2-monomial tail solver. Interestingly, \texttt{Scale: none} hurts heterogeneous SRSD-120 (\AblScaleNoneSrsdDelta{} pp, $p_{\mathrm{Holm}}=0.07$) yet improves unit-scale \texttt{LSR-Synth} (\AblScaleNoneLlmDelta{} pp to \AblScaleNoneLlmSyn{}\% strict, $p_{\mathrm{Holm}}=0.07$), because rounding $e_r \in \{\pm 1\}$ on unit-scale transcendental laws shifts $\sin/\exp$ arguments by $10\times$---motivating a simple $|e_r| \ge 2$ activation guard on unit-scale data. Under matched LP tolerances, 3-iteration IRL1 differs only slightly from 1-iteration LP-BP (\AblIrlSrsdDelta{} pp SRSD, \AblIrlLlmDelta{} pp LLM), confirming that convex LP recovery rather than multi-step reweighting provides the primary sparse-recovery gain. Finally, removing constant snapping changes numerical recovery by \AblSnapSrsdDelta{} pp while slightly raising NED (\QipSrsdNed{} to \AblSnapSrsdNed{}), proving snapping cleans symbolic form without inflating numerical scores.
+
+\subsection{ODEBench-63: Matched-Library vs.\ Native Comparison}
+\label{sec:res_ode}
+
+Table~\ref{tab:odebench} and Figure~\ref{fig:ode} separate the \emph{matched-library} comparison (exact degree-3 polynomial + 1st-frequency Fourier basis) from the \emph{native} $\Gelem$ comparison on all \OdeValidCount{} ODEBench systems under strictly train-only preprocessing and raw-state validation BIC. Within the identical polynomial--Fourier library, \textbf{Weak-QIP-Matched} outperforms \texttt{PySINDy-Weak}, \texttt{PySINDy-SmoothFD}, and \texttt{PySINDy-FD} on clean future (\OdeMatchZeroFut{}\% vs.\ \OdePsWeakZeroFut{}\%), clean IC2 (\OdeMatchZeroIc{}\% vs.\ \OdePsWeakZeroIc{}\%), 1\% future (\OdeMatchOneFut{}\% vs.\ \OdePsWeakOneFut{}\%), 1\% IC2 (\OdeMatchOneIc{}\% vs.\ \OdePsWeakOneIc{}\%), and 5\% future (\OdeMatchFiveFut{}\% vs.\ \OdePsWeakFiveFut{}\%), while narrowing the 5\% IC2 gap to \OdeMatchFiveIc{}\% vs.\ \OdePsWeakFiveIc{}\%. Expanding to the native $\Gelem$ dictionary raises clean future recovery to \OdeFullZeroFut{}\% (IC2 \OdeFullZeroIc{}\%). At 5\% noise, \texttt{Weak-QIP-NoFallback} (\OdeNoFbFiveIc{}\% IC2) and \texttt{Weak-QIP-SR (Full)} (\OdeFullFiveIc{}\% IC2) both trail \texttt{Weak-QIP-Matched} (\OdeMatchFiveIc{}\%), indicating that the slightly lower 5\% unseen-IC stability stems mainly from higher estimation variance in the larger $\Gelem$ library rather than rational fallback alone.
+
+\section{Limitations and Conclusion}
+\label{sec:conclusion}
+
+Our experiments delineate clear operating boundaries for QIP-SR: (1) on unit-scale classical GP benchmarks (\texttt{Classical-30}) and complex non-elementary OOD kinetics (\texttt{LSR-Synth}), evolutionary GP+LM (\texttt{PyOperon-Scaled}) achieves higher numerical approximation rates than our fixed elementary grammar; (2) under $1\%$ static additive noise on SRSD-120, \texttt{PyOperon-Scaled} outperforms QIP-SR on $R^2>0.999$, motivating noise-robust log-tail and rational estimators; (3) on unit-scale transcendental tasks (\texttt{LSR-Synth}), gating scale clustering to $|e_r|\ge 2$ avoids unnecessary $10\times$ argument shifts, while on 5\% noisy ODEs compact polynomial--Fourier weak libraries retain slightly better distant-IC stability than the larger native $\Gelem$ dictionary; and (4) an independently authored, chronologically sealed physical-scale holdout remains valuable future verification alongside our controlled scale-equivariance intervention.
+
+Within its target domain of \textbf{fast, interpretable equation discovery under heterogeneous physical scales}, QIP-SR demonstrates that complete-linkage scale clustering, finite-sample opposite-sign monomial peeling, and elementary pullbacks yield substantial gains in exact structural recovery and wall-clock efficiency over evolutionary and standard sparse regression baselines.
+
+\section*{Impact Statement}
+This paper presents methodology for automated scientific equation discovery from numerical observations. By accelerating compact symbolic discovery on a single CPU core, the approach can lower computational cost and improve model interpretability across physical sciences. Discovered equations should always be audited by domain experts before use in safety-critical engineering or clinical applications.
+
+\bibliography{icml2026_refs}
+\bibliographystyle{icml2026}
+
+\clearpage
+\appendix
+\onecolumn
+
+\section{Complete Theoretical Proofs}
+\label{app:proofs}
+
+\subsection{Proof of Theorem~\ref{thm:scale} (Complete-Linkage Scale-Clustered Dynamic Range)}
+\begin{proof}
+\textbf{Part 1 (Invariant Preservation).}
+Let $C_1,\dots,C_q$ be the complete-linkage clusters of $\{\ell_j = \log_{10} m_j\}$ satisfying $\max_{u\in C_r} \ell_u - \min_{u\in C_r} \ell_u \le \Delta$. Because $e_r = \mathrm{round}\bigl(\frac{1}{2}(\min_{u\in C_r}\ell_u + \max_{u\in C_r}\ell_u)\bigr)$ rounds the cluster midpoint to the nearest integer (rounding error $\le \frac{1}{2}$), every $j \in C_r$ satisfies
+\begin{equation}
+  |\ell_j - e_r| \le \frac{\Delta}{2} + \frac{1}{2} = \frac{\Delta + 1}{2}
+  \implies
+  10^{-(\Delta+1)/2} \le \frac{m_j}{s_r} \le 10^{(\Delta+1)/2}.
+  \label{eq:app_cluster_bound}
+\end{equation}
+For any intra-cluster linear form $\sum_{j\in C_r} a_j x_j$, substituting $x_j = s_r \tilde{x}_j$ gives $s_r \sum_{j\in C_r} a_j \tilde{x}_j$ with unchanged relative weights. For any monomial $y = c \prod_j x_j^{\alpha_j}$ with $c \neq 0$, under $c_1 m_j \le |x_{ij}| \le c_2 m_j$, we have $c_1^{\|\boldsymbol{\alpha}\|_1} |c| \prod_j m_j^{\alpha_j} \le |y_i| \le c_2^{\|\boldsymbol{\alpha}\|_1} |c| \prod_j m_j^{\alpha_j}$ for all $i$ (taking $|\alpha_j|$ exponents on the bounds $c_1, c_2$), so $m_y = \mathrm{median}_i |y_i|$ lies in the same interval. Since $|\log_{10}(m_y / s_y)| \le \frac{1}{2} \le \frac{\Delta+1}{2}$ and $|\log_{10}(m_j / s_{r(j)})| \le \frac{\Delta+1}{2}$, the transformed coefficient $\tilde{c} = c s_y^{-1} \prod_j s_{r(j)}^{\alpha_j}$ satisfies the stated $S$-independent bounds.
+
+\textbf{Part 2 (Column-Norm Dynamic Range).}
+Let $m_{\max} = \max_j m_j$, $m_{\min} = \min_j m_j$, and $S = m_{\max}/m_{\min}$. For homogeneous degree-$d$ monomials ($\alpha_j \in \Z_{\ge 0}$, $\sum_j \alpha_j = d$), the raw columns $x_{j_{\max}}^d$ and $x_{j_{\min}}^d$ satisfy $\norm{x_{j_{\max}}^d}_2 \ge \sqrt{n}\, c_1^d m_{\max}^d$ and $\norm{x_{j_{\min}}^d}_2 \le \sqrt{n}\, c_2^d m_{\min}^d$, yielding raw column-norm ratio $\ge (c_1/c_2)^d S^d$. In cluster-normalized coordinates, combining \eqref{eq:app_cluster_bound} with $c_1 m_j \le |x_{ij}| \le c_2 m_j$ yields $c_1 10^{-(\Delta+1)/2} \le |\tilde{x}_{ij}| \le c_2 10^{(\Delta+1)/2}$ for every $i, j$. Thus every degree-$d$ column $\tilde{\phi}_{\boldsymbol{\alpha}}$ satisfies
+\[
+  \sqrt{n}\, c_1^d 10^{-d(\Delta+1)/2} \le \norm{\tilde{\phi}_{\boldsymbol{\alpha}}}_2 \le \sqrt{n}\, c_2^d 10^{d(\Delta+1)/2},
+\]
+so $\max_k \norm{\tilde{\phi}_k}_2 / \min_k \norm{\tilde{\phi}_k}_2 \le (c_2/c_1)^d 10^{d(\Delta+1)}$, independent of $S$. Writing $\tilde{\Phi}_d = \hat{\Phi}_d \mathbf{D}$ where $\hat{\Phi}_d$ has unit-norm columns and $\mathbf{D} = \mathrm{diag}(\norm{\tilde{\phi}_k}_2)$, submultiplicativity gives $\kappa_2(\tilde{\Phi}_d) \le \kappa_2(\mathbf{D}) \kappa_2(\hat{\Phi}_d) \le (c_2/c_1)^d 10^{d(\Delta+1)} \kappa_2(\hat{\Phi}_d)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:peel} (Finite-Sample Noisy Two-Monomial Tail Recovery)}
+\begin{proof}
+On the positive tail $\mathcal{I}_+$, we have $y_i = c_1 M_1(\mathbf{x}_i)(1 - \rho_i)(1 + \delta_i)$ where $0 < \rho_i = \frac{c_2 M_2(\mathbf{x}_i)}{c_1 M_1(\mathbf{x}_i)} \le \bar{\rho}_+ < 1$ and $|\delta_i| \le \eta < 1$. Since $1 - \rho_i > 0$ and $1 + \delta_i > 0$, taking natural logarithms gives
+\[
+  \log y_i = \log c_1 + \boldsymbol{\alpha}_1^\top \log \mathbf{x}_i + \xi_i + \zeta_i,
+  \qquad \xi_i = \log(1 - \rho_i), \quad \zeta_i = \log(1 + \delta_i).
+\]
+By concavity of $\log$ (specifically $\log(1 + u) \le u$ for all $u > -1$):
+(i) $0 \ge \xi_i = -\log\bigl(1 + \frac{\rho_i}{1-\rho_i}\bigr) \ge -\frac{\rho_i}{1-\rho_i} \ge -\frac{\bar{\rho}_+}{1-\bar{\rho}_+}$, so $|\xi_i| \le \frac{\bar{\rho}_+}{1-\bar{\rho}_+}$;
+(ii) if $\delta_i \ge 0$, $|\zeta_i| = \log(1+\delta_i) \le \delta_i \le \frac{\eta}{1-\eta}$; if $\delta_i < 0$, $|\zeta_i| = -\log(1 - |\delta_i|) = \log\bigl(1 + \frac{|\delta_i|}{1-|\delta_i|}\bigr) \le \frac{|\delta_i|}{1-|\delta_i|} \le \frac{\eta}{1-\eta}$.
+Hence every entry of the perturbation vector $\mathbf{e} = \boldsymbol{\xi} + \boldsymbol{\zeta}$ satisfies $|e_i| \le \frac{\bar{\rho}_+}{1-\bar{\rho}_+} + \frac{\eta}{1-\eta}$.
+
+Let $\mathbf{P}_c = \mathbf{I} - \frac{1}{m_+}\mathbf{1}\mathbf{1}^\top$ ($m_+ = |\mathcal{I}_+|$), so $\mathbf{L}_+ = \mathbf{P}_c \log \mathbf{X}_{\mathcal{I}_+}$ and $\mathbf{P}_c \log \mathbf{y}_{\mathcal{I}_+} = \mathbf{L}_+ \boldsymbol{\alpha}_1 + \mathbf{P}_c \mathbf{e}$. Because $\sigma_{\min}(\mathbf{L}_+) > 0$ and $\norm{\mathbf{P}_c}_2 \le 1$, the OLS slope estimator $\hat{\boldsymbol{\alpha}}_1 = \mathbf{L}_+^\dagger \mathbf{P}_c \log \mathbf{y}_{\mathcal{I}_+}$ satisfies
+\[
+  \norm{\hat{\boldsymbol{\alpha}}_1 - \boldsymbol{\alpha}_1}_\infty
+  \le \norm{\hat{\boldsymbol{\alpha}}_1 - \boldsymbol{\alpha}_1}_2
+  = \norm{\mathbf{L}_+^\dagger \mathbf{P}_c \mathbf{e}}_2
+  \le \frac{\norm{\mathbf{e}}_2}{\sigma_{\min}(\mathbf{L}_+)}
+  \le \frac{\sqrt{|\mathcal{I}_+|}}{\sigma_{\min}(\mathbf{L}_+)} \left(\frac{\bar{\rho}_+}{1-\bar{\rho}_+} + \frac{\eta}{1-\eta}\right).
+\]
+Replacing $y_i$ with $-y_i$ on $\mathcal{I}_-$ yields the symmetric bound for $\hat{\boldsymbol{\alpha}}_2$ with $(\mathcal{I}_-, \bar{\rho}_-, \mathbf{L}_-)$. Because the lattice $\frac{1}{2}\Z^p$ has $\ell_\infty$ rounding radius $\frac{1}{4}$, strict inequality $< \frac{1}{4}$ on both tails guarantees exact recovery of $(\boldsymbol{\alpha}_1, \boldsymbol{\alpha}_2)$. Given linearly independent columns $\mathbf{A}_2 = [M_1(\mathbf{X}), M_2(\mathbf{X})]$, ordinary least squares solves $\min_{\mathbf{w}} \norm{\mathbf{A}_2 \mathbf{w} - \mathbf{y}}_2$ for $\mathbf{w}^\star = (c_1, -c_2)^\top$ with residual $\norm{\mathbf{A}_2 \mathbf{w}^\star - \mathbf{y}}_2 \le \eta \norm{\mathbf{y}_{\mathrm{clean}}}_2$, yielding exact $(c_1, -c_2)$ when $\eta = 0$ and $O(\eta)$ perturbation otherwise. Finally, $\Delta\boldsymbol{\alpha}^\top \log \mathbf{x}_i + \log(c_1/c_2) = \log\frac{c_1 M_1(\mathbf{x}_i)}{c_2 M_2(\mathbf{x}_i)} \ge \log(1/\bar{\rho}_+)$ rearranges directly to $\rho_i \le \bar{\rho}_+$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:dimred}, Lemma~\ref{lem:irl1}, and Theorem~\ref{thm:weak_var}}
+\begin{proof}[Proof of Proposition~\ref{prop:dimred}]
+The number of multivariate monomials of total degree at most $d$ in $p$ variables is $\binom{p+d}{d}$, so restricting to $p'$ active variables after exact peeling of $M$ reduces dictionary size by exact ratio $\binom{p+d}{d}/\binom{p'+d}{d} = \prod_{r=1}^d \frac{p+r}{p'+r}$, which is $\Theta((p/p')^d)$ for fixed $d$ and $\sim \frac{p'!}{p!} d^{p-p'}$ for fixed $p, p'$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:irl1}]
+Greedy deduplication retains $\mathcal{K}$ satisfying $|\langle \hat{\phi}_j, \hat{\phi}_k \rangle| \le \tau_{\mathrm{col}}$ for distinct $j, k \in \mathcal{K}$, so $\mu(\Phi_{\mathcal{K}}) \le \tau_{\mathrm{col}}$. Under $\min_{j\in S}|w_j^{(t)}| \ge w_{\min} > \varepsilon_{\mathrm{off}} \ge \max_{k\notin S}|w_k^{(t)}|$, for all $j\in S, k\notin S$:
+$\gamma_j^{(t+1)} / \gamma_k^{(t+1)} = (|w_k^{(t)}|+\delta_t)/(|w_j^{(t)}|+\delta_t) \le (\varepsilon_{\mathrm{off}}+\delta_t)/(w_{\min}+\delta_t) < 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:weak_var}]
+For centered finite differences $\widehat{\dot{x}}_d^{\mathrm{FD}}(t_m) = (\tilde{x}_d(t_{m+1}) - \tilde{x}_d(t_{m-1}))/(2\Delta t)$ under i.i.d.\ noise $\mathrm{Var}(\eta_{dm}) = \sigma^2$, $\mathrm{Var}(\widehat{\dot{x}}_d^{\mathrm{FD}}) = 2\sigma^2 / (4\Delta t^2) = \frac{\sigma^2}{2\Delta t^2}$. For the $C^{p-1}$ bump $\phi_k(t) = (1 - u^2)_+^p$ ($u = (t-c_k)/H$, $p \ge 2$), $\dot{\phi}_k(t) = -\frac{2p}{H} u(1 - u^2)_+^{p-1}$ vanishes at $u = \pm 1$. Substituting $v = u^2$ gives
+\[
+  I_0(p) = \int_{-1}^1 (1 - u^2)^p\,du = B\!\left(\tfrac{1}{2}, p+1\right),
+  \qquad
+  I_1(p) = \int_{-1}^1 \bigl(2p u (1 - u^2)^{p-1}\bigr)^2 du = 4p^2 B\!\left(\tfrac{3}{2}, 2p-1\right).
+\]
+Uniform Riemann summation yields $\sum_m \phi_k(t_m)\Delta t = H I_0(p) + O(\Delta t^2/H)$ and $\sum_m \dot{\phi}_k(t_m)^2 \Delta t^2 = \frac{\Delta t}{H} I_1(p) + O(\Delta t^2/H^2)$. By independence of $\{\eta_{dm}\}$,
+\[
+  \mathrm{Var}\!\left(\sum_m W_{\dot{\phi}, km}\eta_{dm}\right)
+  = \sigma^2 \frac{\sum_m \dot{\phi}_k(t_m)^2 \Delta t^2}{\bigl(\sum_m \phi_k(t_m)\Delta t\bigr)^2}
+  = \frac{I_1(p)}{I_0(p)^2} \cdot \frac{\sigma^2 \Delta t}{H^3} + O\!\left(\frac{\sigma^2 \Delta t^2}{H^4}\right).
+\]
+For $p = 6$ ($C^5$ bump), $I_0(6) = \frac{2048}{3003}$ and $I_1(6) = \frac{25165824}{7436429}$, giving $C_6 = \frac{I_1(6)}{I_0(6)^2} = \frac{54054}{7429} \approx 7.2761$ and variance ratio $2 C_p (\Delta t/H)^3$ against finite differences. Note that this bounds weak-derivative response variance rather than full nonlinear dictionary bias or chaotic rollout amplification.
+\end{proof}
+
+\section{Scale Intervention, Budget Sweep, and Strict Runtime Audit}
+\label{app:extra}
+
+Table~\ref{tab:scale_budget} provides numerical tables for both the controlled $10^0$--$10^{24}$ scale-equivariance intervention and the 2s / 8s / 30s SRSD-120 budget sweep. Table~\ref{tab:runtime} audits exact single-core wall-clock compliance (strict $>8.000$s count with zero tolerance) and official \texttt{zss} NED status across all main 8s algebraic evaluations.
+
+\input{icml_tables/tab5_scale_budget.tex}
+\input{icml_tables/tab6_runtime.tex}
+
+\section{Holdout Suite Documentation and Reproducibility Manifest}
+\label{app:holdout}
+
+\paragraph{Holdout-50 Composition (\texttt{src/sycert/blind\_suite.py}).}
+\textbf{Classical-30} comprises Keijzer-15 \citep{keijzer2003improving}, Vladislavleva-8 \citep{vladislavleva2009order}, and Korns-7 \citep{korns2011accuracy}. As in the published literature, three formula pairs share identical symbolic targets across different intervals or benchmark suites (\texttt{Keijzer-1/2}, \texttt{Keijzer-4/Vlad-2}, \texttt{Keijzer-13/Vlad-6}, leaving 27 distinct symbolic targets), and \texttt{Keijzer-3} uses the $x_0^2 + \sin(x_0)$ variant. \textbf{RealScale-20} comprises 20 author-constructed multi-variable physical/engineering equations spanning $10^{-20}$ to $10^{20}$ across fluid mechanics, astrophysics, thermodynamics, acoustics, electromagnetism, optics, biochemistry, epidemiology, and materials. Because RealScale-20 was authored by the same team and evaluated across iterative development, we explicitly separate it from Classical-30 and pair it with the controlled scale-equivariance intervention (Section~\ref{sec:res_scale}).
+
+\paragraph{Audit Record.}
+An earlier evaluation pass (\texttt{results/icml2026\_r1\_superseded\_summary.json}) contained a scale-dependent NRMSE denominator floor ($10^{-30}$), heuristic symbolic rounding, pointwise rather than task-level $\mathrm{ACC}_{0.1}$, full-trajectory ODE noise estimation, and single-linkage scale clustering. All results in this paper come strictly from the repaired, committed v2 pipeline archived with complete SHA-256 source hashes, CPU/OS/package metadata, and 12 automated regression tests (\texttt{tests/test\_qip\_sr\_frozen.py}).
+
+\end{document}

@@ -207,6 +207,123 @@ def zhang_shasha_ted(t1: _TreeNode, t2: _TreeNode) -> int:
     return td[m - 1][k - 1]
 
 
+def calc_official_nmse(y_true: np.ndarray, y_pred: np.ndarray | None) -> float:
+    """Scale-invariant official LLM-SRBench variance-normalized MSE: MSE(y_pred, y_true) / Var(y_true)."""
+    if y_pred is None:
+        return 1e6
+    yt_raw = np.asarray(y_true, dtype=float)
+    yp_raw = np.asarray(y_pred, dtype=float)
+    if yt_raw.shape != yp_raw.shape or not (np.all(np.isfinite(yt_raw)) and np.all(np.isfinite(yp_raw))):
+        return 1e6
+    s = float(np.max(np.abs(yt_raw)))
+    if s == 0.0:
+        return 0.0 if float(np.max(np.abs(yp_raw))) == 0.0 else 1e6
+    yt = yt_raw / s
+    yp = yp_raw / s
+    yc = yt - float(np.mean(yt))
+    var = float(np.mean(yc * yc))
+    mse = float(np.mean((yp - yt) ** 2))
+    if var <= 0.0:
+        return 0.0 if mse == 0.0 else 1e6
+    return float(min(mse / var, 1e6))
+
+
+def calc_official_acc_tau(y_true: np.ndarray, y_pred: np.ndarray | None, tau: float = 0.1) -> float:
+    """Official Shojaee et al. (ICML 2025) task-level all-points accuracy-to-tolerance:
+        ACC_tau = 1[ max_i |y_pred_i - y_true_i| / |y_true_i| <= tau ].
+    Scale-invariant across arbitrary physical magnitudes.
+    """
+    if y_pred is None:
+        return 0.0
+    yt = np.asarray(y_true, dtype=float)
+    yp = np.asarray(y_pred, dtype=float)
+    if yt.shape != yp.shape or not (np.all(np.isfinite(yt)) and np.all(np.isfinite(yp))):
+        return 0.0
+    nz = np.abs(yt) > 0.0
+    if np.any(~nz):
+        if np.any(np.abs(yp[~nz]) > 0.0):
+            return 0.0
+    if not np.any(nz):
+        return 1.0
+    rel = np.abs(yp[nz] - yt[nz]) / np.abs(yt[nz])
+    return 1.0 if float(np.max(rel)) <= tau else 0.0
+
+
+def calc_pointwise_coverage_tau(y_true: np.ndarray, y_pred: np.ndarray | None, tau: float = 0.1) -> float:
+    """Scale-invariant pointwise fraction of test samples within relative error tau."""
+    if y_pred is None:
+        return 0.0
+    yt = np.asarray(y_true, dtype=float)
+    yp = np.asarray(y_pred, dtype=float)
+    if yt.shape != yp.shape or not (np.all(np.isfinite(yt)) and np.all(np.isfinite(yp))):
+        return 0.0
+    passed = np.zeros(len(yt), dtype=bool)
+    nz = np.abs(yt) > 0.0
+    if np.any(nz):
+        passed[nz] = (np.abs(yp[nz] - yt[nz]) / np.abs(yt[nz])) <= tau
+    if np.any(~nz):
+        passed[~nz] = np.abs(yp[~nz]) == 0.0
+    return float(np.mean(passed))
+
+
+def srsd_official_ned_detail(pred_expr: sp.Expr | None, true_expr: sp.Expr | None) -> tuple[float, str, str]:
+    """Exact Matsubara et al. (srsd-benchmark/eq/eval.py) NED with backend & status accounting.
+
+    Returns (ned, backend, status) where:
+      - ned in [0.0, 1.0]: min(TED(T_pred, T_gt), |T_gt|) / |T_gt|
+      - backend in {'zss', 'fallback', 'none'}
+      - status in {'ok', 'too_large', 'invalid'}
+    """
+    if pred_expr is None or true_expr is None:
+        return 1.0, "none", "invalid"
+    try:
+        from sympy.utilities.misc import func_name
+        p_e = pred_expr.evalf()
+        t_e = true_expr.evalf()
+        if sp.count_ops(p_e) > 120 or sp.count_ops(t_e) > 120:
+            return 1.0, "none", "too_large"
+
+        def _build_local(nd: sp.Basic) -> _TreeNode:
+            if nd.is_number:
+                lbl = "Const"
+            elif isinstance(nd, sp.Symbol):
+                lbl = str(nd)
+            else:
+                lbl = func_name(nd)
+            return _TreeNode(lbl, [_build_local(c) for c in nd.args])
+
+        try:
+            from zss import Node as ZNode, simple_distance
+
+            def _build_zss(nd: sp.Basic):
+                lbl = "Const" if nd.is_number else (str(nd) if isinstance(nd, sp.Symbol) else func_name(nd))
+                z = ZNode(lbl)
+                for c in nd.args:
+                    z.addkid(_build_zss(c))
+                return z
+
+            def _count_z(zn) -> int:
+                return 1 + sum(_count_z(c) for c in zn.children)
+
+            zp, zt = _build_zss(p_e), _build_zss(t_e)
+            n_gt = max(_count_z(zt), 1)
+            dist = simple_distance(zp, zt)
+            return float(min(dist, n_gt) / n_gt), "zss", "ok"
+        except ImportError:
+            tp, tt = _build_local(p_e), _build_local(t_e)
+            n_gt = max(_tree_size(tt), 1)
+            dist = zhang_shasha_ted(tp, tt)
+            return float(min(dist, n_gt) / n_gt), "fallback", "ok"
+    except Exception:
+        return 1.0, "none", "invalid"
+
+
+def srsd_official_ned(pred_expr: sp.Expr | None, true_expr: sp.Expr | None) -> float:
+    """Exact Matsubara et al. Normalized Edit Distance (scalar convenience wrapper)."""
+    ned, _, _ = srsd_official_ned_detail(pred_expr, true_expr)
+    return ned
+
+
 def normalized_edit_distance(pred_expr: sp.Expr | None, true_expr: sp.Expr | None) -> float:
     """Matsubara et al. Normalized Edit Distance: min(1.0, TED(T_pred, T_true) / max(|T_pred|, |T_true|))."""
     if pred_expr is None or true_expr is None:
@@ -328,6 +445,18 @@ def _strip_symbolic_params_to_const(expr: sp.Expr, n_vars: int) -> sp.Expr:
     return _replace_nums(out)
 
 
+def _is_identically_zero_expr(expr: sp.Expr) -> bool:
+    if expr is sp.S.Zero or expr == 0:
+        return True
+    if expr.is_number:
+        try:
+            v = complex(expr.evalf())
+            return abs(v) == 0.0
+        except Exception:
+            return False
+    return False
+
+
 def symbolic_equivalence_check(
     pred_expr: sp.Expr | None,
     true_expr: sp.Expr | None,
@@ -336,78 +465,75 @@ def symbolic_equivalence_check(
     id_nrmse: float | None = None,
     ood_nrmse: float | None = None,
 ) -> dict:
-    """Strict, non-heuristic symbolic equivalence breakdown (zero polynomial-degree false positives).
+    """Zero-heuristic separated symbolic equivalence classifier.
 
-    Separates four distinct tiers transparently:
-      - algebraic_exact: True ONLY when true_expr has numeric parameters and SymPy proves
-        exact algebraic identity (rounded diff == 0, constant residual < 1e-3, or ratio == 1 +/- 2e-3).
-      - tree_skeleton_exact: True ONLY when canonicalized constant-collapsed expression trees
-        match identically (Zhang-Shasha NED == 0.0) AND active variable sets match.
-      - strict_num: True when ID NRMSE < 1e-4 and (if present) OOD NRMSE < 1e-3.
-      - ned: exact Zhang-Shasha Normalized Edit Distance in [0, 1].
+    Eliminates ALL term-dropping, float-rounding, and absolute-epsilon shortcuts.
+    Separates five explicit tiers:
+      - exact_identity: True ONLY when true_expr has no uninstantiated symbolic parameters,
+        active variable sets match, zero/nonzero parity matches, and unrounded SymPy proves
+        exact algebraic identity sp.simplify(sp.together(pred - true)) == 0.
+      - structure_exact: True ONLY when official Matsubara zss NED == 0.0 (status == 'ok'),
+        active variable sets match identically, and zero/nonzero parity matches.
+      - coeff_approx: True ONLY when structure_exact AND scale-invariant id_nrmse < 1e-4
+        (and ood_nrmse < 1e-3 if present) — explicit symbolic-structure + coefficient match.
+      - strict_num: True when scale-invariant id_nrmse < 1e-4 and (ood_nrmse is None or ood_nrmse < 1e-3).
+      - unknown_reason: records 'symbolic_params' / 'too_large' / 'invalid' transparently.
     """
     if pred_expr is None or true_expr is None:
         return dict(
-            algebraic_exact=False,
-            tree_skeleton_exact=False,
-            sym_exact_algebraic=False,
-            sym_skeleton_match=False,
+            exact_identity=False,
+            structure_exact=False,
+            coeff_approx=False,
             strict_num=False,
             ned=1.0,
-            reason="none",
+            ned_backend="none",
+            ned_status="invalid",
+            unknown_reason="invalid",
         )
 
-    p_clean = _drop_tiny_terms(pred_expr, rel_tol=1e-4)
-    ned = normalized_edit_distance(p_clean, true_expr)
+    ned, ned_backend, ned_status = srsd_official_ned_detail(pred_expr, true_expr)
 
     var_names = {f"x{j}" for j in range(n_vars)}
-    p_vars = {s.name for s in p_clean.free_symbols if s.name in var_names}
+    p_vars = {s.name for s in pred_expr.free_symbols if s.name in var_names}
     t_vars = {s.name for s in true_expr.free_symbols if s.name in var_names}
     true_has_symbolic_params = any(s.name not in var_names for s in true_expr.free_symbols)
-    strict_num = (id_nrmse is not None and id_nrmse < 1e-4) and (ood_nrmse is None or ood_nrmse < 1e-3)
-    tree_skel = bool(ned == 0.0 and p_vars == t_vars)
 
-    # Pure SymPy algebraic equivalence (only when true_expr has no uninstantiated symbolic parameters)
-    alg_exact = False
-    reason = "mismatch"
-    num_plausible = id_nrmse is None or id_nrmse <= 0.05
-    if (
-        not true_has_symbolic_params
-        and num_plausible
-        and sp.count_ops(p_clean) <= 30
-        and sp.count_ops(true_expr) <= 30
-        and len(str(p_clean)) <= 200
-    ):
+    p_zero = _is_identically_zero_expr(pred_expr)
+    t_zero = _is_identically_zero_expr(true_expr)
+    zero_consistent = (p_zero == t_zero)
+
+    strict_num = (
+        id_nrmse is not None
+        and math.isfinite(id_nrmse)
+        and id_nrmse < 1e-4
+        and (ood_nrmse is None or (math.isfinite(ood_nrmse) and ood_nrmse < 1e-3))
+    )
+    structure_exact = bool(ned_status == "ok" and ned == 0.0 and p_vars == t_vars and zero_consistent)
+    coeff_approx = bool(structure_exact and strict_num)
+
+    # Strictly unrounded, zero-tolerance SymPy identity proof (only when all constants are concrete)
+    exact_identity = False
+    unknown_reason = "none"
+    if true_has_symbolic_params:
+        unknown_reason = "symbolic_params"
+    elif ned_status != "ok":
+        unknown_reason = ned_status
+    elif p_vars == t_vars and zero_consistent and sp.count_ops(pred_expr) <= 35 and sp.count_ops(true_expr) <= 35:
         try:
             with _sympy_time_guard(2):
-                diff = sp.simplify(sp.together(_round_floats(p_clean, 4) - _round_floats(true_expr, 4)))
+                diff = sp.simplify(sp.together(pred_expr - true_expr))
                 if diff == 0:
-                    alg_exact, reason = True, "sympy_diff_zero"
-                else:
-                    diff_exp = sp.expand(p_clean - true_expr)
-                    if isinstance(diff_exp, sp.Number) and abs(float(diff_exp.evalf())) < 1e-3:
-                        alg_exact, reason = True, "sympy_const_eps"
-                    else:
-                        ratio = sp.simplify(sp.cancel(p_clean / true_expr))
-                        if ratio.is_number:
-                            rv = complex(ratio.evalf())
-                            if abs(rv.imag) < 1e-6 and abs(rv.real - 1.0) < 2e-3:
-                                alg_exact, reason = True, "sympy_ratio_one"
+                    exact_identity = True
         except Exception:
-            pass
-
-    if not alg_exact and tree_skel:
-        reason = "tree_skeleton_ned_zero"
-    elif not alg_exact and strict_num:
-        reason = "strict_num_only"
+            unknown_reason = "sympy_timeout"
 
     return dict(
-        algebraic_exact=alg_exact,
-        tree_skeleton_exact=tree_skel,
-        # Backwards-compatible strict alias: NEVER triggers on heuristic operator-set matching!
-        sym_exact_algebraic=bool(alg_exact or tree_skel),
-        sym_skeleton_match=tree_skel,
+        exact_identity=exact_identity,
+        structure_exact=structure_exact,
+        coeff_approx=coeff_approx,
         strict_num=strict_num,
-        ned=ned,
-        reason=reason,
+        ned=float(ned),
+        ned_backend=ned_backend,
+        ned_status=ned_status,
+        unknown_reason=unknown_reason,
     )
